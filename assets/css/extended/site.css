@@ -625,3 +625,57 @@ html{scroll-padding-top:84px}
 .node>.done-mark{position:absolute;top:10px;right:10px}
 .node:has(>.done-mark)>.id{padding-right:28px}
 .d-head .done-mark{width:28px;height:28px;font-size:16px;align-self:center}
+
+/* ── 길이 줄이기 + 분류 포인트 색 (2026-11) ───────────────────────────
+   분류(인프라·서비스·연구)마다 포인트 색을 하나씩 두고, 지도 칸 머리와 카드 윗선에 쓴다.
+   홈랩 안 VM 상자는 두 줄 격자로 붙여 세로 길이를 줄인다. */
+:root{--cat1:#1F5FA8;--cat1-bg:#E3EEF9;--cat2:var(--accent);--cat2-bg:var(--accent-bg);--cat3:#1E6B43;--cat3-bg:#E6F3EB}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cat1:#6FA8E8;--cat1-bg:#12304D;--cat3:#5CC28C;--cat3-bg:#0F2B20}}
+:root[data-theme="dark"]{--cat1:#6FA8E8;--cat1-bg:#12304D;--cat3:#5CC28C;--cat3-bg:#0F2B20}
+.branches>.col:nth-child(1){--cat:var(--cat1);--cat-bg:var(--cat1-bg)}
+.branches>.col:nth-child(2){--cat:var(--cat2);--cat-bg:var(--cat2-bg)}
+.branches>.col:nth-child(3){--cat:var(--cat3);--cat-bg:var(--cat3-bg)}
+.branches>.col>h3{background:var(--cat);border-color:var(--cat);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .branches>.col>h3{color:#0A1722}}
+:root[data-theme="dark"] .branches>.col>h3{color:#0A1722}
+.branches>.col .stack>.node,.branches>.col .stack>.host{border-top:5px solid var(--cat)}
+.branches>.col .stack>.host>.node{border-top-width:2px}
+.branches>.col .node .rk{color:var(--cat)}
+
+/* 홈랩 VM 상자: 두 줄 격자, 작게 */
+.host .inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.host .inner>.node:not(.ref){grid-column:1/-1}
+.host .inner>.node.ref{padding:8px 10px;gap:2px}
+.host .inner>.node.ref h4{font-size:14px;line-height:1.35}
+.host .inner>.node.ref .id{font-size:11px}
+.host .inner>.node.ref .rel{margin-top:4px}
+.host .inner>.node.ref .vmtag{font-size:11px;padding:0 6px}
+
+/* 지도 카드 여백 조금 줄이기 */
+.branches .node{padding:12px 14px}
+.branches .node h4{font-size:16px}
+
+@media (max-width:860px){
+  /* 배운 점 카드는 모바일에서 2개만 (전체 보기 링크가 바로 아래에 있음) */
+  .lcards .lcard:not([hidden])~.lcard:not([hidden])~.lcard:not([hidden]){display:none}
+  .lcards{grid-template-columns:1fr}
+  .way{grid-template-columns:1fr;gap:8px}
+  .way li{font-size:15px}
+  /* 기술 스택 타일: 한 줄에 4개 */
+  .bom-panel li{width:calc((100% - 24px)/4);min-height:72px;padding:8px 4px;font-size:11px;gap:6px}
+  .bom-panel .ico{width:26px;height:26px}
+  .branches .node{padding:10px 12px}
+  .branches .node p{font-size:13px}
+}
+
+/* 넓은 화면: 카드가 가장 많은 가운데(서비스) 칸을 두 배로 넓혀 두 줄로 놓는다 → 지도 높이가 절반 가까이 줄어듦 */
+@media (min-width:1081px){
+  .branches[style*="--cols:3"]{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}
+  .branches>.col:nth-child(2) .stack{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* 완료 표시: 카드 오른쪽 위 모서리에 붙은 남색 '완료' 띠 (도면 라벨처럼) */
+.done-mark{width:auto;height:auto;border-radius:0;background:var(--ink);color:var(--node);border:0;padding:1px 8px;font-size:11px;font-weight:700;letter-spacing:.08em;line-height:1.6}
+.node>.done-mark{top:0;right:0}
+.node:has(>.done-mark)>.id{padding-right:44px}
+.d-head .done-mark{font-size:13px;padding:2px 10px}
