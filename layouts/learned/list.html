@@ -17,6 +17,7 @@
 {{ partial "how-written.html" . }}
 <nav class="switch" aria-label="{{ i18n "viewSwitch" }}"><a href="{{ "/notes/" | relURL }}">{{ i18n "viewAll" }}</a><a href="{{ "/learned/" | relURL }}" aria-current="page">{{ i18n "viewLearned" }}</a></nav>
 <p class="learned-hint">{{ i18n "learnedHint" }} <span class="badge">{{ i18n "learnedBadge" }}</span></p>
+<p class="learned-all"><button type="button" class="btn-line" data-open="{{ i18n "learnedOpenAll" }}" data-close="{{ i18n "learnedCloseAll" }}">{{ i18n "learnedOpenAll" }}</button></p>
 <div class="learned-layout">
 <aside class="learned-toc" aria-label="{{ i18n "toc" }}">
   <details class="toc-box" open>
@@ -37,10 +38,13 @@
     <h2 id="lh-{{ $slug }}"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
     <p>{{ i18n "learnedOf" (dict "n" (len $mine) "all" .all) }}</p>
     {{ range $mine }}
+    {{- $lm := .Resources.GetMatch "learned.md" }}
     <article class="learned-step" id="s-{{ .File.ContentBaseName }}">
-      <h3>{{ .Title }}</h3>
-      <div class="learned-body prose">{{ (.Resources.GetMatch "learned.md").Content }}</div>
-      <p class="src"><a href="{{ .RelPermalink }}">{{ i18n "learnedToNote" }}</a></p>
+      <details>
+        <summary><h3>{{ .Title }}</h3><span class="peek">{{ $lm.Plain | htmlUnescape | strings.TrimSpace | truncate 90 }}</span></summary>
+        <div class="learned-body prose">{{ $lm.Content }}</div>
+        <p class="src"><a href="{{ .RelPermalink }}">{{ i18n "learnedToNote" }}</a></p>
+      </details>
     </article>
     {{ end }}
   </section>
@@ -48,6 +52,14 @@
 </div>
 </div>
 <script>
+/* 배운 점은 제목과 앞부분만 보이게 접어 둔다. 목차·주소(#)로 들어오면 그 단계를 펼치고, 버튼으로 전부 펼치거나 접는다 */
+(function(){
+  var steps=[].slice.call(document.querySelectorAll('.learned-step>details'));
+  function openHash(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t){var d=t.querySelector(':scope>details');if(d){d.open=true;t.scrollIntoView()}}}
+  window.addEventListener('hashchange',openHash);openHash();
+  var b=document.querySelector('.learned-all button');if(!b)return;
+  b.addEventListener('click',function(){var all=steps.some(function(d){return !d.open});steps.forEach(function(d){d.open=all});b.textContent=all?b.dataset.close:b.dataset.open});
+})();
 /* 목차: 지금 읽는 단계를 표시하고, 좁은 화면에서는 목차를 접어 둔다 */
 (function(){
   var box=document.querySelector('.toc-box');if(!box)return;
