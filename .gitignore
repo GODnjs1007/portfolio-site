@@ -2,3 +2,5 @@ public/
 resources/_gen/
 .hugo_build.lock
 infra/monitoring/prometheus/targets.local.yml
+infra/chatbot/.env
+infra/chatbot/data/

@@ -243,3 +243,57 @@ other = "모두 펼치기"
 
 [learnedCloseAll]
 other = "모두 접기"
+
+# ── 챗봇 ─────────────────────────────
+[chatOpen]
+other = "포트폴리오 챗봇"
+[chatClose]
+other = "닫기"
+[chatTitle]
+other = "이해원 포트폴리오 챗봇"
+[chatIntro]
+other = "사이트에 적힌 프로젝트와 경력으로 답합니다. 사이트에 없는 내용은 모른다고 답해요."
+[chatHowTitle]
+other = "이 챗봇은 어디서 돌아가나요?"
+[chatHowBody]
+other = "질문은 집에 있는 미니PC의 AI 게이트웨이로 갑니다. 게이트웨이는 켜져 있는 맥북이나 데스크톱으로 보내고, 둘 다 꺼져 있으면 Claude API로 넘깁니다. 답 아래에 어느 장비가 답했는지 표시됩니다."
+[chatHowLink]
+other = "구조와 기록 보기 →"
+[chatNow]
+other = "지금 켜진 장비"
+[chatOn]
+other = "켜짐"
+[chatOff]
+other = "꺼짐"
+[chatFallback]
+other = "둘 다 꺼져 있어서 Claude가 답합니다"
+[chatNodeMac]
+other = "맥북 (qwen3.5:9b)"
+[chatNodeDesktop]
+other = "데스크톱 (qwen3:8b)"
+[chatNodeClaude]
+other = "Claude API"
+[chatAnsweredBy]
+other = "답한 곳"
+[chatPlaceholder]
+other = "질문을 입력하세요 (300자 이내)"
+[chatSend]
+other = "보내기"
+[chatLeft]
+other = "오늘 남은 질문"
+[chatWait]
+other = "답을 만드는 중"
+[chatErrLimit]
+other = "오늘 질문 수를 다 썼어요. 내일 다시 물어봐 주세요."
+[chatErrGlobal]
+other = "오늘 사이트 전체 질문 수가 다 찼어요. 내일 다시 물어봐 주세요."
+[chatErrLong]
+other = "질문은 300자 이내로 써 주세요."
+[chatErrUpstream]
+other = "지금은 답할 수 없어요. 잠시 뒤 다시 시도해 주세요."
+[chatAsk1]
+other = "어떤 프로젝트를 했나요?"
+[chatAsk2]
+other = "인프라 운영 경험을 알려주세요"
+[chatAsk3]
+other = "수상 이력이 있나요?"

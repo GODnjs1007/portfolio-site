@@ -1,0 +1,16 @@
+# portfolio VM에서: cd ~/portfolio-site/infra/chatbot && docker compose up -d --build
+services:
+  chatbot:
+    build: .
+    env_file: .env                 # LITELLM_MASTER_KEY (깃에 안 올라감)
+    environment:
+      GATEWAY_URL: http://gateway:4000   # Tailscale MagicDNS 이름
+      CONTENT_DIR: /content
+      DB_PATH: /data/chat.db
+      PER_IP_DAILY: "10"
+      GLOBAL_DAILY: "200"
+    volumes:
+      - ../../content:/content:ro  # 사이트 글을 읽어 챗봇 자료로 씀 (재시작 시 반영)
+      - ./data:/data               # 질문 수 기록 (깃에 안 올라감)
+    network_mode: host             # 호스트 DNS로 Tailscale 이름(gateway)을 찾기 위해
+    restart: unless-stopped
