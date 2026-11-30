@@ -700,3 +700,5 @@ html{scroll-padding-top:84px}
 .learned-step>details[open]>summary h3::before{content:"−"}
 .learned-step>details>summary .peek{font-size:14px;color:var(--muted);padding-left:18px}
 .learned-step>details[open]>summary .peek{display:none}
+/* 확인한 결과가 없는 프로젝트는 '내가 한 일'이 폭 전체를 쓴다 */
+.brief .cols>div:only-child{grid-column:1/-1}
