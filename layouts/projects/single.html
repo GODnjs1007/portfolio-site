@@ -19,8 +19,8 @@
       <h2 id="h-brief">{{ i18n "briefTitle" }}</h2>
       {{ with .why }}<p class="why">{{ . }}</p>{{ end }}
       <div class="cols">
-        {{ with .did }}<div><h3>{{ i18n "briefDid" }}</h3><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}
-        {{ with .verified }}<div class="verified"><h3>{{ i18n "briefVerified" }}</h3><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}
+        {{ with .did }}<div><h3>{{ i18n "briefDid" }}</h3><ul>{{ range first 3 . }}<li>{{ . }}</li>{{ end }}</ul>{{ if gt (len .) 3 }}<details class="more"><summary>{{ i18n "briefMore" (dict "n" (sub (len .) 3)) }}</summary><ul>{{ range after 3 . }}<li>{{ . }}</li>{{ end }}</ul></details>{{ end }}</div>{{ end }}
+        {{ with .verified }}<div class="verified"><h3>{{ i18n "briefVerified" }}</h3><ul>{{ range first 3 . }}<li>{{ . }}</li>{{ end }}</ul>{{ if gt (len .) 3 }}<details class="more"><summary>{{ i18n "briefMore" (dict "n" (sub (len .) 3)) }}</summary><ul>{{ range after 3 . }}<li>{{ . }}</li>{{ end }}</ul></details>{{ end }}</div>{{ end }}
       </div>
     </section>
     {{ end }}

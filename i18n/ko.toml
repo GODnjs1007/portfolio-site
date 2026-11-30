@@ -234,3 +234,12 @@ other = "수상"
 
 [aboutPapers]
 other = "논문"
+
+[briefMore]
+other = "{{ .n }}개 더 보기"
+
+[learnedOpenAll]
+other = "모두 펼치기"
+
+[learnedCloseAll]
+other = "모두 접기"

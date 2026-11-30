@@ -679,3 +679,24 @@ html{scroll-padding-top:84px}
 .node>.done-mark{top:0;right:0}
 .node:has(>.done-mark)>.id{padding-right:44px}
 .d-head .done-mark{font-size:13px;padding:2px 10px}
+
+/* 프로젝트 요약: 한 일·확인한 결과는 3개만 보이고 나머지는 '더 보기'로 접는다 */
+.brief details.more{margin-top:6px}
+.brief details.more>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);list-style:none;display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid var(--hair);padding-bottom:1px}
+.brief details.more>summary::-webkit-details-marker{display:none}
+.brief details.more>summary::before{content:"+";font-family:var(--mono);font-weight:700}
+.brief details.more[open]>summary::before{content:"−"}
+.brief details.more>ul{margin-top:8px}
+/* 진행 단계 목록 촘촘하게 */
+.progress li{padding-block:5px;font-size:14px}
+
+/* 배운 점 모아보기: 단계마다 제목 + 앞부분만, 누르면 펼침 */
+.learned-all{margin:0 0 12px}
+.btn-line{font:inherit;font-size:14px;font-weight:600;background:var(--node);color:var(--ink);border:1px solid var(--ink);padding:4px 12px;cursor:pointer}
+.learned-step>details>summary{cursor:pointer;list-style:none;display:grid;gap:4px;padding-block:4px}
+.learned-step>details>summary::-webkit-details-marker{display:none}
+.learned-step>details>summary h3{margin:0;display:flex;gap:8px;align-items:baseline}
+.learned-step>details>summary h3::before{content:"+";font-family:var(--mono);color:var(--muted);flex:none}
+.learned-step>details[open]>summary h3::before{content:"−"}
+.learned-step>details>summary .peek{font-size:14px;color:var(--muted);padding-left:18px}
+.learned-step>details[open]>summary .peek{display:none}
