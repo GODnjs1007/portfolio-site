@@ -87,26 +87,26 @@ func _process(delta):
 ### 1. GodotSteam이 Asset Library에 안 뜸
 
 - **증상**: Godot 에디터 내장 Asset Library에서 "GodotSteam" 검색 결과 0건
-- **확인한 것**: 인터넷 연결은 정상, 다른 애드온은 검색됨
+- 확인한 것: 인터넷 연결은 정상, 다른 애드온은 검색됨
 - **원인**: GodotSteam이 2026-09-04에 GitHub에서 Codeberg로 저장소를 이전하면서 GitHub 저장소가 archived 처리됨 → Asset Library 색인이 끊김
 - **해결**: Asset Library를 거치지 않고 [codeberg.org/godotsteam/godotsteam](https://codeberg.org/godotsteam/godotsteam) Releases 페이지에서 직접 다운로드
-- **재발 방지**: 특정 애드온이 Asset Library에 안 보이면, 그 프로젝트의 공식 저장소가 이전·보관(archive) 상태인지부터 확인
+- 재발 방지: 특정 애드온이 Asset Library에 안 보이면, 그 프로젝트의 공식 저장소가 이전·보관(archive) 상태인지부터 확인
 
 ### 2. macOS "앱이 손상되었기 때문에 열 수 없습니다"
 
 - **증상**: GodotSteam 에디터 앱, Steam 설치 파일을 열 때마다 동일한 Gatekeeper 차단 에러 반복
-- **확인한 것**: 우클릭 → 열기, 시스템 설정 → 보안에서 "그래도 열기" 허용 옵션까지 시도했지만 일부는 통과 안 됨
+- 확인한 것: 우클릭 → 열기, 시스템 설정 → 보안에서 "그래도 열기" 허용 옵션까지 시도했지만 일부는 통과 안 됨
 - **원인**: 미서명(또는 서명이 검증되지 않은) 바이너리를 Gatekeeper가 차단
 - **해결**:
   1. `xattr -cr <경로>` 로 격리 속성 제거 시도
   2. `sudo spctl --master-disable` 시도 (최신 macOS는 시스템 설정에서 "모든 곳(Anywhere)" 허용을 별도로 확인해줘야 함)
   3. 최종적으로 Homebrew cask로 재설치: `brew install --cask steam --force` (기존에 깨진 /Applications/Steam.app가 남아있어 `--force` 필요) → 성공
-- **재발 방지**: brew로 설치 가능한 앱은 직접 다운로드보다 brew cask를 먼저 시도
+- 재발 방지: brew로 설치 가능한 앱은 직접 다운로드보다 brew cask를 먼저 시도
 
 ### 3. 로비 생성 콜백(lobby_created)이 안 옴
 
 - **증상**: `Steam.createLobby()` 호출 후 `Steam.steamInit()`과 로그인은 성공했는데 `lobby_created` 콜백이 전혀 발생하지 않음
-- **확인한 것**: 코드 자체의 로직 오류는 없어 보임 (콜백 연결 코드 정상)
+- 확인한 것: 코드 자체의 로직 오류는 없어 보임 (콜백 연결 코드 정상)
 - **원인**: GodotSteam은 Steamworks의 비동기 이벤트를 받으려면 매 프레임 `Steam.run_callbacks()`를 호출해줘야 하는데, 이 호출이 스크립트에 없었음
 - **해결**: `_process(delta)` 함수를 추가하고 그 안에서 `Steam.run_callbacks()` 호출 → 즉시 로비 생성 성공 확인
-- **재발 방지**: Steamworks(또는 GodotSteam) 콜백 기반 기능을 쓸 때는 항상 pump 로직(`run_callbacks` 같은)이 매 프레임 돌고 있는지 먼저 확인
+- 재발 방지: Steamworks(또는 GodotSteam) 콜백 기반 기능을 쓸 때는 항상 pump 로직(`run_callbacks` 같은)이 매 프레임 돌고 있는지 먼저 확인

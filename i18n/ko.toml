@@ -126,11 +126,11 @@ other = "직접 작성"
 [rowParts]
 other = "이 글에 담긴 것"
 [rowLearned]
-other = "직접 쓴 배운 점"
+other = "배운 점"
 [learnedBadgeSmall]
 other = "배운 점"
 [learnedFlag]
-other = "진행 과정은 실습 내용을 AI와 함께 정리했고, 배운 점은 그걸 보고 제가 이해한 대로 직접 썼습니다."
+other = "진행 과정은 실습 내용을 AI와 함께 정리했고, 배운 점은 그걸 보고 제가 이해한 대로 썼습니다."
 [learnedJump]
 other = "배운 점 바로가기 ↓"
 [learnedTitle]
@@ -209,7 +209,7 @@ other = "전체"
 [filterTs]
 other = "트러블슈팅 있는 단계"
 [filterMine]
-other = "직접 쓴 배운 점 있는 단계"
+other = "배운 점 있는 단계"
 [filterEmpty]
 other = "조건에 맞는 단계가 없습니다."
 [groupPlanned]

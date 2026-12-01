@@ -8,8 +8,8 @@ enableRobotsTXT = true
 [params]
   author = "이해원"
   description = "클라우드·인프라 운영을 준비하는 이해원의 프로젝트와 기록"
-  intro = "세우고, 지키고, 기록합니다"
-  introSub = "클라우드·인프라 운영 직무를 준비하고 있습니다. AWS 인프라 실습 뒤 Proxmox 홈랩을 만들어 팀 프로젝트 서버를 올리고 있습니다."
+  intro = "서버를 띄우고 운영한 기록"
+  introSub = "클라우드·인프라 운영 직무를 준비하고 있습니다. AWS로 인프라를 실습했고, 지금은 집에 만든 Proxmox 홈랩에서 팀 프로젝트 서버와 이 사이트를 운영합니다."
   github = "https://github.com/GODnjs1007"
   categories = ["인프라", "서비스", "연구"]
 

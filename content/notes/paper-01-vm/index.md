@@ -18,7 +18,7 @@ draft: false
 ## A. VM 생성과 원격 접속
 
 1. Proxmox에서 VM 102 `paper` 생성 (2코어, 메모리 1024MB, 디스크 20GB, Ubuntu 26.04 ISO)
-2. Ubuntu Server 설치 — 설치 중 **Install OpenSSH server** 체크
+2. Ubuntu Server 설치, 설치 중 Install OpenSSH server 체크
 3. VM 안에 Tailscale 설치 후 로그인
 
 ```bash
@@ -34,7 +34,7 @@ tailscale ip -4
 ## B. 메모리 조정
 
 - 설치 때 2GB로 올렸던 메모리를 1GB로 내림 (설치 후 사용률 약 17%)
-- Proxmox에서 메모리 변경은 VM을 **완전히 껐다 켜야** 적용됨 (주황색 글씨 = 대기 중인 변경). Revert는 변경 취소 버튼
+- Proxmox에서 메모리 변경은 VM을 완전히 껐다 켜야 적용됨 (주황색 글씨 = 대기 중인 변경). Revert는 변경 취소 버튼
 
 ## 트러블슈팅
 

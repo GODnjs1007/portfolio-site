@@ -226,17 +226,17 @@ systemctl status qemu-guest-agent
 permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
 ```
 
-- **확인한 것**: `groups` 결과에 `docker`가 없음
+- 확인한 것: `groups` 결과에 `docker`가 없음
 - **원인**: `usermod -aG docker` 명령이 적용되지 않음
 - **해결**: `sudo usermod -aG docker $USER` 재실행 → `exit` 후 다시 SSH 접속 → `docker run hello-world` 성공
-- **재발 방지**: 그룹 변경 후에는 반드시 재로그인. 확인은 `groups`로
+- 재발 방지: 그룹 변경 후에는 반드시 재로그인. 확인은 `groups`로
 
 ### 3. 디스크를 40GiB 줬는데 18.5GB만 잡힘
 
 - **증상**: portfolio 로그인 화면에 `Usage of /: ... of 18.53GB`
 - **원인**: Ubuntu Server 설치 시 LVM을 쓰면 기본으로 디스크의 일부만 루트 볼륨에 할당하고 나머지는 비워둠
 - **해결**: `lvextend -l +100%FREE -r`로 남은 공간을 루트에 붙임 → 38GB
-- **재발 방지**: 산학 VM은 설치 단계에서 LVM을 꺼서 처음부터 전체 할당
+- 재발 방지: 산학 VM은 설치 단계에서 LVM을 꺼서 처음부터 전체 할당
 
 ### 4. tailscale: command not found
 
@@ -248,10 +248,10 @@ permission denied while trying to connect to the docker API at unix:///var/run/d
 - **SSH** : 다른 컴퓨터의 터미널에 암호화된 통로로 접속하는 방식. `ssh 아이디@주소`
 - **noVNC** : Proxmox가 브라우저로 보여주는 VM 화면. 모니터를 직접 연결한 것과 같아서 복붙이 안 됨
 - **sudo** : 명령 하나를 관리자 권한으로 실행
-- **apt update / upgrade** : update는 설치 가능한 목록을 새로 받아오기, upgrade는 실제로 설치된 프로그램을 최신 버전으로 교체
-- **그룹 (group)** : 사용자를 묶어 권한을 주는 단위. docker 그룹에 있으면 sudo 없이 docker 명령을 쓸 수 있음
-- **docker.sock** : docker 명령이 Docker 데몬에 요청을 보내는 통로 파일. 여기 접근 권한이 없으면 permission denied
+- apt update / upgrade : update는 설치 가능한 목록을 새로 받아오기, upgrade는 실제로 설치된 프로그램을 최신 버전으로 교체
+- 그룹 (group) : 사용자를 묶어 권한을 주는 단위. docker 그룹에 있으면 sudo 없이 docker 명령을 쓸 수 있음
+- docker.sock : docker 명령이 Docker 데몬에 요청을 보내는 통로 파일. 여기 접근 권한이 없으면 permission denied
 - **LVM** : 디스크를 한 번 더 추상화해서 볼륨 크기를 나중에 늘리거나 나눌 수 있게 해주는 방식
 - **lvextend** : LVM 논리 볼륨의 크기를 늘리는 명령
-- **파일시스템 (ext4)** : 디스크 공간에 파일을 어떻게 저장할지 정한 구조. 볼륨을 늘려도 파일시스템까지 늘려야 실제로 쓸 수 있음
-- **df -h** : 디스크 사용량을 사람이 읽기 쉬운 단위(GB)로 보여주는 명령
+- 파일시스템 (ext4) : 디스크 공간에 파일을 어떻게 저장할지 정한 구조. 볼륨을 늘려도 파일시스템까지 늘려야 실제로 쓸 수 있음
+- df -h : 디스크 사용량을 사람이 읽기 쉬운 단위(GB)로 보여주는 명령

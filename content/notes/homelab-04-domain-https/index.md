@@ -20,7 +20,7 @@ Tailscale 사설망에서만 보이던 포트폴리오 사이트를 도메인([i
 방문자 → https://ihaewon.com → Cloudflare(HTTPS·DNS) ⇄ 터널 ⇄ cloudflared(portfolio VM) → localhost:80 → Nginx 컨테이너
 ```
 
-- VM이 Cloudflare 쪽으로 **먼저 연결을 열어두는** 방식(아웃바운드)이라 집 공유기에 들어오는 포트를 열 필요가 없음
+- VM이 Cloudflare 쪽으로 먼저 연결을 열어두는 방식(아웃바운드)이라 집 공유기에 들어오는 포트를 열 필요가 없음
 - HTTPS 인증서는 Cloudflare가 자동 관리
 
 ## A. 도메인 구매
@@ -50,7 +50,7 @@ cloudflared tunnel create portfolio
 ```
 
 - `login` : 브라우저에서 ihaewon.com 승인 → VM에 인증서(cert.pem) 저장
-- `create` : 터널 생성 + 터널 인증 파일(.json) 생성. **.json은 터널 비밀번호라 외부 공유 금지**
+- `create` : 터널 생성 + 터널 인증 파일(.json) 생성. .json은 터널 비밀번호라 외부 공유 금지
 
 설정 파일 `/etc/cloudflared/config.yml`
 

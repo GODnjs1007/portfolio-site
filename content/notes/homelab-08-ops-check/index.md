@@ -30,7 +30,7 @@ docker ps --format "{{.Names}} | {{.Image}} | {{.Ports}}"'; done
 ```
 
 - VM 사양(코어·메모리·디스크·스냅샷)은 Proxmox 호스트 Shell에서 `qm`으로 확인
-  - `qm`: Proxmox에서 VM을 다루는 명령어. VM 안이나 Mac이 아니라 **pve 호스트**에서만 동작함
+  - `qm`: Proxmox에서 VM을 다루는 명령어. VM 안이나 Mac이 아니라 pve 호스트에서만 동작함
 
 ```bash
 for i in 100 103 104 105; do echo "=== $i"; qm config $i | grep -E '^(name|cores|memory|scsi0|net0|agent)'; qm listsnapshot $i; done
@@ -47,7 +47,7 @@ for i in 100 103 104 105; do echo "=== $i"; qm config $i | grep -E '^(name|cores
 | cloudflared | 2026.10.0 | 2026.10.5 | 2026.10.7 |
 | 대기 중 업데이트 | 48개 + 재시작 필요 | 18개 | 0개 |
 
-- 정리한 결과로 각 프로젝트 페이지에 **서버 구성** 표를 추가함
+- 정리한 결과로 각 프로젝트 페이지에 서버 구성 표를 추가함
 - 발견한 점 (급하지 않음)
   - portfolio의 Grafana(3000)·Prometheus(9090), careernavi·yeoulmok의 API(8000)가 `0.0.0.0`으로 열려 있음 → 같은 공유기(LAN) 안에서 바로 접속 가능
   - 터널로만 쓰면 되니 나중에 `127.0.0.1`로 묶는 게 안전함
@@ -106,7 +106,7 @@ sudo apt update && sudo apt upgrade -y && sudo reboot
 ```
 
 - 커널: OS의 핵심. 커널이 바뀌면 재부팅해야 새 버전이 적용됨
-- `*** System restart required ***`: 업데이트는 됐는데 재부팅해야 적용된다는 표시
+- `* System restart required *`: 업데이트는 됐는데 재부팅해야 적용된다는 표시
 - 재부팅 후 확인한 것
   - 커널 버전, 컨테이너가 자동으로 다시 떴는지
 
@@ -142,7 +142,7 @@ docker ps         # 모든 컨테이너 Up
   - careernavi는 약 1분 뒤 정상 복구됨 (db / web / api Up, 커널 7.0.0-42로 업데이트됨)
   - `exit`로 Mac에 돌아온 뒤 portfolio에 다시 접속해서 업데이트·재부팅함
 - 재발 방지
-  - 재부팅·삭제처럼 되돌리기 어려운 명령 전에는 **프롬프트 확인** 또는 `hostname` 실행
+  - 재부팅·삭제처럼 되돌리기 어려운 명령 전에는 프롬프트 확인 또는 `hostname` 실행
   - 다른 서버로 갈 땐 서버 안에서 또 ssh하지 말고, `exit`로 Mac에 돌아와서 접속
   - ssh와 위험한 명령을 한 번에 붙여넣지 않기
 

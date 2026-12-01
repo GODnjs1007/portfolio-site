@@ -37,7 +37,7 @@ terraform --version
 
 - 사용자명 `terraform-user`
 - 권한 `AdministratorAccess` (실습용. 9단계 비용·보안 최적화에서 최소 권한으로 축소 예정)
-- `aws configure`로 자격 증명 등록 — 리전 `ap-northeast-2`, 출력 형식 `json`
+- `aws configure`로 자격 증명 등록: 리전 `ap-northeast-2`, 출력 형식 `json`
 
 #### 연결 확인
 
@@ -57,11 +57,11 @@ pwd
 
 - 경로: `/Users/<사용자>/terraform/step6`
 
-Terraform은 **현재 폴더에 있는 모든 `.tf` 파일**을 하나의 인프라 단위로 읽는다. 폴더가 곧 프로젝트의 경계이므로 단계별로 분리해서 작업한다.
+Terraform은 현재 폴더에 있는 모든 `.tf` 파일을 하나의 인프라 단위로 읽는다. 폴더가 곧 프로젝트의 경계이므로 단계별로 분리해서 작업한다.
 
 ### main.tf 작성
 
-첫 파일은 의도적으로 **리소스를 하나도 생성하지 않는 코드**로 작성했다. AWS에 아무 영향을 주지 않는 상태에서 문법과 연결만 검증하기 위해서다.
+첫 파일은 의도적으로 리소스를 하나도 생성하지 않는 코드로 작성했다. AWS에 아무 영향을 주지 않는 상태에서 문법과 연결만 검증하기 위해서다.
 
 ```hcl
 terraform {
@@ -114,19 +114,19 @@ terraform init
 terraform plan
 ```
 
-- **적용하면 무엇이 어떻게 바뀌는지 미리 보여주는 단계.** AWS에는 아무 변경도 가하지 않는다
+- 적용하면 무엇이 어떻게 바뀌는지 미리 보여주는 단계. AWS에는 아무 변경도 가하지 않는다
 - 출력: `Changes to Outputs: + account_id = "<계정 ID>"`
-- `without changing any real infrastructure` — 실제 인프라 변경 없음을 Terraform이 명시
+- `without changing any real infrastructure`: 실제 인프라 변경 없음을 Terraform이 명시
 - 리소스를 생성하는 코드였다면 `Plan: n to add, ...` 형태로 표시된다
 
 ##### 실행 순서
 
-plan은 **data를 먼저 처리하고 그 다음 resource를 계산**한다. resource가 data 결과를 참조하므로, 조회값을 모르면 무엇을 만들지 계산할 수 없기 때문이다.
+plan은 data를 먼저 처리하고 그 다음 resource를 계산한다. resource가 data 결과를 참조하므로, 조회값을 모르면 무엇을 만들지 계산할 수 없기 때문이다.
 
 | 블록 | plan 때 동작 |
 | --- | --- |
-| data | **실제로 AWS에 조회한다.** 읽기만 하므로 안전하며, 그래서 조회 결과가 실제 값으로 찍힌다 |
-| resource | **계산만 한다.** 실제로 만들지 않고 "이렇게 될 것"만 보여준다 |
+| data | 실제로 AWS에 조회한다. 읽기만 하므로 안전하며, 그래서 조회 결과가 실제 값으로 찍힌다 |
+| resource | 계산만 한다. 실제로 만들지 않고 "이렇게 될 것"만 보여준다 |
 
 이것이 plan이 AWS에 아무 변경을 주지 않는 이유다.
 
@@ -138,7 +138,7 @@ plan은 **data를 먼저 처리하고 그 다음 resource를 계산**한다. res
 terraform apply
 ```
 
-- **코드대로 실제 리소스를 생성·변경·삭제한다.**
+- 코드대로 실제 리소스를 생성·변경·삭제한다.
 - 확인 프롬프트에 소문자 `yes` 입력
 - 결과: `Apply complete! Resources: 0 added, 0 changed, 0 destroyed.`
 - `terraform.tfstate` 생성됨
@@ -156,7 +156,7 @@ ls -la
 | main.tf | 작성한 인프라 코드 | О |
 | .terraform.lock.hcl | provider 버전 고정 파일 | О |
 | .terraform/ | 내려받은 플러그인. init으로 재생성 가능 | X |
-| terraform.tfstate | 생성한 리소스의 기록(장부) | X — 절대 금지 |
+| terraform.tfstate | 생성한 리소스의 기록(장부) | X: 절대 금지 |
 
 `.` 으로 시작하는 파일은 숨김 파일이다. 평소에는 보이지 않으며 `ls -la`의 `-a` 옵션을 붙여야 나타난다. 설정 파일이나 도구가 자동으로 생성하는 파일을 숨겨두는 관례다.
 Git 업로드 기준은 "다른 사람이 이 코드를 받아 동일하게 재현할 수 있는가"이다. `.terraform/`은 용량이 크고 `init`으로 다시 받을 수 있어 제외하고, `terraform.tfstate`는 리소스 속성이 평문으로 저장되므로 반드시 제외한다
@@ -167,7 +167,7 @@ state 파일에는 생성한 리소스의 식별자와 속성이 그대로 저�
 
 #### state 파일이 로컬에만 있다는 것의 의미
 
-Terraform은 `코드 ↔ state ↔ 실제 AWS` 세 가지를 비교해 차이만큼만 작업한다. state가 없는 다른 컴퓨터에서 같은 코드로 apply하면 "아직 아무것도 만들지 않았다"고 판단해 **리소스를 중복 생성**한다. 6단계는 한 대의 장비에서만 진행한다.
+Terraform은 `코드 ↔ state ↔ 실제 AWS` 세 가지를 비교해 차이만큼만 작업한다. state가 없는 다른 컴퓨터에서 같은 코드로 apply하면 "아직 아무것도 만들지 않았다"고 판단해 리소스를 중복 생성한다. 6단계는 한 대의 장비에서만 진행한다.
 
 ### .gitignore 작성
 
@@ -225,12 +225,12 @@ terraform init
 ```
 
 - `.terraform/`은 용량이 크고 `init`으로 재생성되므로 삭제 후 재설치했다
-- 재설치 시 `Reusing previous version ... from the dependency lock file` 출력 — `.terraform.lock.hcl`이 provider 버전을 5.100.0으로 고정하고 있음을 확인
+- 재설치 시 `Reusing previous version ... from the dependency lock file` 출력: `.terraform.lock.hcl`이 provider 버전을 5.100.0으로 고정하고 있음을 확인
 
 #### 로컬 state의 한계
 
 state 파일은 "실제로 무엇을 만들었는가"의 기록이다. Terraform은 apply 시 `코드 ↔ state ↔ 실제 AWS`를 비교해 차이만큼만 작업한다.
-state가 한 컴퓨터에만 있으면 다른 컴퓨터에서는 "아직 아무것도 만들지 않았다"고 판단해 리소스를 중복 생성한다. 키가 같아도 마찬가지다 — 키는 권한이고 state는 기록이므로 별개의 문제다.
+state가 한 컴퓨터에만 있으면 다른 컴퓨터에서는 "아직 아무것도 만들지 않았다"고 판단해 리소스를 중복 생성한다. 키가 같아도 마찬가지다, 키는 권한이고 state는 기록이므로 별개의 문제다.
 구글 드라이브는 동기화에 시차가 있고 동시 작업을 막는 잠금 기능이 없다. 단시간 내에 두 기기를 번갈아 쓰지 않는 사용 패턴이라 현재는 감수하고, 추후 S3 원격 백엔드로 전환할 예정이다.
 작업 전 확인 사항:
 
@@ -283,7 +283,7 @@ resource "aws_security_group" "web" {
 | 상태 저장(stateful) | 들어온 요청에 대한 응답은 자동으로 나갈 수 있다. 그래서 egress를 따로 손대지 않아도 웹이 동작한다 |
 | 소스에 보안 그룹 지정 가능 | 허용 대상을 IP가 아니라 다른 보안 그룹으로 지정할 수 있다. 그 그룹에 속한 리소스가 자동으로 대상이 되므로, 서버가 늘어나도 규칙을 고치지 않아도 된다 (7단계 RDS에서 사용) |
 
-#### 코드 입력 방식 — heredoc
+#### 코드 입력 방식: heredoc
 
 ```javascript
 cat >> main.tf << 'EOF'
@@ -307,9 +307,9 @@ EOF
 resource "aws_security_group" "web" {
 ```
 
-앞의 `aws_security_group`은 **무엇을 만드는지**(리소스 타입), 뒤의 `"web"`은 **그것을 부를 이름**이다.
+앞의 `aws_security_group`은 무엇을 만드는지(리소스 타입), 뒤의 `"web"`은 그것을 부를 이름이다.
 이름표는 AWS에 전달되지 않고 Terraform 내부에서만 쓰인다. AWS 콘솔에 보이는 이름은 블록 안의 `name`이나 `tags`로 지정한다.
-이번 단계에서는 리소스가 하나뿐이라 이름표를 쓸 일이 없었다. **C 구간에서 EC2가 이 이름을 불러다 쓰면서** 이름표의 역할이 드러난다.
+이번 단계에서는 리소스가 하나뿐이라 이름표를 쓸 일이 없었다. C 구간에서 EC2가 이 이름을 불러다 쓰면서 이름표의 역할이 드러난다.
 
 ### plan
 
@@ -320,7 +320,7 @@ terraform plan
 결과: `Plan: 1 to add, 0 to change, 0 to destroy.`
 
 - `+ create` 표시로 생성될 항목이 전부 출력된다
-- `(known after apply)` — `arn`, `id`, `vpc_id`, `owner_id`는 AWS가 생성 시 부여하는 값이므로 아직 알 수 없다
+- `(known after apply)`: `arn`, `id`, `vpc_id`, `owner_id`는 AWS가 생성 시 부여하는 값이므로 아직 알 수 없다
 - 직접 작성하지 않은 항목(`ipv6_cidr_blocks`, `self`, `prefix_list_ids` 등)도 함께 표시된다. Terraform이 기본값을 채운 것으로, 콘솔에서는 보이지 않던 설정까지 모두 드러난다
 
 ![보안 그룹 terraform plan 결과 (Plan: 1 to add, known after apply 항목)](img-index-04.webp)
@@ -367,10 +367,10 @@ terraform destroy
 
 - `- destroy` 표시로 삭제될 항목을 먼저 보여준다
 - 모든 속성이 `-> null`로 표시된다
-- `There is no undo` 경고 — 되돌릴 수 없으므로 실행 전 반드시 내용을 확인해야 한다
+- `There is no undo` 경고: 되돌릴 수 없으므로 실행 전 반드시 내용을 확인해야 한다
 - output도 함께 제거된다
 
-삭제 후 콘솔에는 기존 보안 그룹 3개(`default`, `alb-sg`, `launch-wizard-1`)만 남았다. Terraform은 **자신의 state에 기록된 리소스만** 삭제하며, 콘솔로 만든 다른 리소스는 건드리지 않는다.
+삭제 후 콘솔에는 기존 보안 그룹 3개(`default`, `alb-sg`, `launch-wizard-1`)만 남았다. Terraform은 자신의 state에 기록된 리소스만 삭제하며, 콘솔로 만든 다른 리소스는 건드리지 않는다.
 
 ![terraform destroy 실행 결과 (Resources: 1 destroyed)](img-index-07.webp)
 ![삭제 후 콘솔 보안 그룹 목록 (default, alb-sg, launch-wizard-1만 남음)](img-index-08.webp)
@@ -387,7 +387,7 @@ Terraform 작업의 기본 단위이며, 이후 모든 리소스 작업에 동�
 
 ### 목표
 
-보안 그룹에 이어 EC2를 코드로 생성하고, 리소스 간 **참조**와 **의존성 자동 해결**을 확인한다.
+보안 그룹에 이어 EC2를 코드로 생성하고, 리소스 간 **참조**와 의존성 자동 해결을 확인한다.
 
 ### AMI 조회 (data)
 
@@ -413,7 +413,7 @@ data "aws_ami" "amazon_linux" {
 
 #### AMI ID를 직접 쓰지 않는 이유
 
-AMI ID(`ami-072139fac78f90345`)는 **리전마다 다르고, 이미지가 갱신될 때마다 바뀜다.** 코드에 고정해두면 시간이 지난 뒤 사용할 수 없거나 다른 리전에서 동작하지 않는다.
+AMI ID(`ami-072139fac78f90345`)는 리전마다 다르고, 이미지가 갱신될 때마다 바뀜다. 코드에 고정해두면 시간이 지난 뒤 사용할 수 없거나 다른 리전에서 동작하지 않는다.
 `data`로 조회하면 apply 시점의 최신 이미지를 자동으로 찾아서 쓴다.
 
 #### data 블록은 조회 대상마다 하나씩
@@ -422,8 +422,8 @@ AMI ID(`ami-072139fac78f90345`)는 **리전마다 다르고, 이미지가 갱신
 
 | 블록 | 물어보는 것 | 조건 |
 | --- | --- | --- |
-| data "aws_caller_identity" "current" | 내 계정 정보 | 없음 — 내 계정은 하나뿐이라 답이 하나다 |
-| data "aws_ami" "amazon_linux" | 최신 Amazon Linux AMI | 있음 — AMI는 후보가 수천 개라 필터로 걸러야 한다 |
+| data "aws_caller_identity" "current" | 내 계정 정보 | 없음: 내 계정은 하나뿐이라 답이 하나다 |
+| data "aws_ami" "amazon_linux" | 최신 Amazon Linux AMI | 있음: AMI는 후보가 수천 개라 필터로 걸러야 한다 |
 
 구조는 `resource`와 동일하게 `data "타입" "이름표" { 조건 }` 형태다. 조회할 대상이 다르면 블록도 따로 작성한다.
 AWS provider에는 이 외에도 `aws_vpc`, `aws_subnet`, `aws_availability_zones`, `aws_region` 등 조회용 타입이 많다.
@@ -448,8 +448,8 @@ output "instance_public_ip" {
 
 #### 참조 (reference)
 
-값을 직접 적지 않고 **다른 블록을 가리키는 방식**이다.
-B 구간에서 보안 그룹에 `"web"`이라는 이름표를 붙였다. 여기서는 그 이름을 **불러다 쓴다.**
+값을 직접 적지 않고 다른 블록을 가리키는 방식이다.
+B 구간에서 보안 그룹에 `"web"`이라는 이름표를 붙였다. 여기서는 그 이름을 불러다 쓴다.
 
 | 구분 | 하는 일 |
 | --- | --- |
@@ -465,7 +465,7 @@ B 구간에서 보안 그룹에 `"web"`이라는 이름표를 붙였다. 여기�
 **장점**
 
 - 리소스 ID를 알 필요가 없다. 삭제 후 재생성해 ID가 바뀌어도 코드는 그대로 동작한다
-- Terraform이 참조 관계를 보고 **생성·삭제 순서를 자동으로 결정**한다
+- Terraform이 참조 관계를 보고 생성·삭제 순서를 자동으로 결정한다
 
 #### 참조를 안 쓰면 생기는 문제
 
@@ -475,7 +475,7 @@ B 구간에서 보안 그룹에 `"web"`이라는 이름표를 붙였다. 여기�
 vpc_security_group_ids = ["sg-0e0fb182ce5db6f51"]
 ```
 
-- 이 ID는 **apply 전에는 존재하지 않는다.** AWS가 생성하면서 부여하는 값이다
+- 이 ID는 apply 전에는 존재하지 않는다. AWS가 생성하면서 부여하는 값이다
 - destroy 후 다시 만들면 ID가 바뀌어 코드를 고쳐야 한다
 
 참조를 쓰면 `"web이라는 보안 그룹의 ID, 그게 뭐든"`을 의미하므로 ID를 몰라도 되고 바뀌어도 상관없다.
@@ -510,7 +510,7 @@ Terraform will perform the following actions:
 ```
 
 필터 조건으로 검색한 AMI ID가 실제로 조회되어 EC2의 `ami` 값으로 들어갔다.
-**plan은 data를 먼저 처리하고 그 다음 resource를 계산한다.** resource가 data 결과를 참조하므로, AMI ID를 모르면 EC2를 어떻게 만들지 계산할 수 없기 때문이다.
+plan은 data를 먼저 처리하고 그 다음 resource를 계산한다. resource가 data 결과를 참조하므로, AMI ID를 모르면 EC2를 어떻게 만들지 계산할 수 없기 때문이다.
 
 | 블록 | plan 때 동작 |
 | --- | --- |
@@ -520,11 +520,11 @@ Terraform will perform the following actions:
 #### 관찰된 것
 
 - EC2는 속성이 50개 이상으로 보안 그룹보다 훨씬 많다. 콘솔에서는 보이지 않던 기본 설정까지 전부 드러난다
-- `vpc_security_group_ids = (known after apply)` — 보안 그룹이 아직 생성되지 않아 ID를 알 수 없는 상태
-- `instance_public_ip = (known after apply)` — EC2 생성 시 AWS가 부여하는 값
+- `vpc_security_group_ids = (known after apply)`: 보안 그룹이 아직 생성되지 않아 ID를 알 수 없는 상태
+- `instance_public_ip = (known after apply)`: EC2 생성 시 AWS가 부여하는 값
 
-![EC2 terraform plan 결과 — data 조회와 aws_instance 생성 계획](img-index-09.webp)
-![EC2 terraform plan 결과 — Plan: 2 to add, known after apply 항목](img-index-10.webp)
+![EC2 terraform plan 결과, data 조회와 aws_instance 생성 계획](img-index-09.webp)
+![EC2 terraform plan 결과, Plan: 2 to add, known after apply 항목](img-index-10.webp)
 
 ### apply
 
@@ -550,7 +550,7 @@ instance_public_ip = "<퍼블릭 IP>"
 
 #### 생성 순서
 
-**보안 그룹 → EC2** 순서로 생성됐다. 코드에 순서를 명시하지 않았지만, EC2가 `aws_security_group.web.id`를 참조하므로 Terraform이 보안 그룹을 먼저 만들어야 함을 판단한 것이다.
+보안 그룹 → EC2 순서로 생성됐다. 코드에 순서를 명시하지 않았지만, EC2가 `aws_security_group.web.id`를 참조하므로 Terraform이 보안 그룹을 먼저 만들어야 함을 판단한 것이다.
 콘솔에서 수동으로 작업할 때는 사용자가 순서를 기억해야 했던 부분이다.
 
 ![EC2 terraform apply 결과 (보안 그룹 → EC2 순서로 생성, Resources: 2 added)](img-index-11.webp)
@@ -589,9 +589,9 @@ Destroy complete! Resources: 2 destroyed.
 
 #### 삭제 순서
 
-**EC2 → 보안 그룹** 순서로, 생성과 정확히 반대다. 보안 그룹이 EC2에 연결되어 있으므로 EC2가 먼저 제거되어야 보안 그룹을 삭제할 수 있다.
+EC2 → 보안 그룹 순서로, 생성과 정확히 반대다. 보안 그룹이 EC2에 연결되어 있으므로 EC2가 먼저 제거되어야 보안 그룹을 삭제할 수 있다.
 Terraform은 참조 관계를 보고 생성 순서를 정한 뒤, 삭제 시에는 그 역순으로 진행한다.
-소요 시간도 다르다 — EC2는 실제 서버를 종료하므로 30초, 보안 그룹은 1초.
+소요 시간도 다르다, EC2는 실제 서버를 종료하므로 30초, 보안 그룹은 1초.
 
 ![EC2 terraform destroy 결과 (EC2 → 보안 그룹 순서로 삭제, Resources: 2 destroyed)](img-index-13.webp)
 
@@ -653,7 +653,7 @@ Secret Access Key는 발급 시점에 단 한 번만 표시되는 값이며, 이
 
 Terraform은 apply 시 `코드 ↔ state ↔ 실제 AWS` 세 가지를 비교해 차이만큼만 작업한다. 이때 state(`terraform.tfstate`)는 "실제로 무엇을 만들었는가"의 기록 역할을 한다.
 state가 한 컴퓨터에만 있으면, 다른 컴퓨터에서는 기록이 없으므로 "아직 아무것도 만들지 않았다"고 판단해 동일한 리소스를 다시 생성한다.
-**키가 같아도 해결되지 않는다.** 키는 AWS에 접근할 수 있는 권한이고, state는 무엇을 만들었는지에 대한 기록이므로 별개의 문제다.
+키가 같아도 해결되지 않는다. 키는 AWS에 접근할 수 있는 권한이고, state는 무엇을 만들었는지에 대한 기록이므로 별개의 문제다.
 발생 가능한 문제:
 
 - 리소스 중복 생성 → 요금 증가
@@ -678,7 +678,7 @@ terraform init
 
 #### 근본 해결책 (예정)
 
-state를 S3 버킷에 두는 **원격 백엔드**로 전환한다.
+state를 S3 버킷에 두는 원격 백엔드로 전환한다.
 
 | 구분 | 방식 | 시차 | 동시 작업 방지 |
 | --- | --- | --- | --- |
@@ -695,7 +695,7 @@ S3 백엔드는 apply 시마다 최신 state를 직접 가져오므로 사본이
 
 ## 6단계 용어
 
-6단계에서 새로 나온 개념과 명령어. **A → B → C 진행 순서대로** 정리했다.
+6단계에서 새로 나온 개념과 명령어. A → B → C 진행 순서대로 정리했다.
 
 ### A. 환경 구성 및 AWS 연결
 
@@ -718,7 +718,7 @@ S3 백엔드는 apply 시마다 최신 state를 직접 가져오므로 사본이
 
 자격 증명은 Terraform이 아니라 AWS CLI가 `~/.aws/credentials`에 저장한다. 그래서 `.tf` 파일에는 키가 들어가지 않는다.
 
-#### 명령어 — 설치·인증
+#### 명령어: 설치·인증
 
 | 명령어 | 뜻 |
 | --- | --- |
@@ -726,7 +726,7 @@ S3 백엔드는 apply 시마다 최신 state를 직접 가져오므로 사본이
 | aws configure | AWS CLI에 액세스 키·리전·출력 형식을 등록 |
 | aws sts get-caller-identity | 현재 자격 증명으로 AWS에 정상 연결되는지 확인 |
 
-#### 명령어 — 폴더·파일 작업
+#### 명령어: 폴더·파일 작업
 
 | 명령어 | 뜻 |
 | --- | --- |
@@ -739,7 +739,7 @@ S3 백엔드는 apply 시마다 최신 state를 직접 가져오므로 사본이
 | cat &gt; 파일 &lt;&lt; 'EOF' | 여러 줄 내용을 한 번에 파일로 작성 (덮어쓰기) |
 | cat &gt;&gt; 파일 &lt;&lt; 'EOF' | 기존 내용 뒤에 이어붙이기 |
 
-#### 핵심 명령어 3종
+#### 자주 쓰는 명령어 3개
 
 | 명령어 | 뜻 | AWS 변화 |
 | --- | --- | --- |

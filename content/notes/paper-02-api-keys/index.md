@@ -17,7 +17,7 @@ draft: false
 ## A. OpenAI 결제와 키 발급
 
 1. OpenAI 플랫폼에서 API 크레딧 $5 선불 충전 (ChatGPT 구독과 API 결제는 별개)
-   - 자동 충전(auto-reload)은 끔 — 켜두면 잔액이 떨어질 때마다 자동 결제됨
+   - 자동 충전(auto-reload)은 끔: 켜두면 잔액이 떨어질 때마다 자동 결제됨
 2. API 키 발급: 이름 `paper`, 만료 30일 (측정이 끝나면 키가 알아서 무효화되도록)
 
 ## B. VM에 키 보관

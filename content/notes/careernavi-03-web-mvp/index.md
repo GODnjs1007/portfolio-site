@@ -81,7 +81,7 @@ docker exec -it db psql -U postgres -c "SELECT extversion FROM pg_extension WHER
   - 볼륨(pgdata): 컨테이너를 지워도 DB 데이터가 남는 저장 공간
   - psql: PostgreSQL 명령줄 도구
 
-### 코드 (backend/main.py 핵심)
+### 코드 (backend/main.py 주요 부분)
 
 #### 엔진 연결 + 실패 처리
 
@@ -289,7 +289,7 @@ docker restart web
 
 - [x] 엔진 실패 처리 (PR #6)
 - [x] 체험 모드 `/demo` + 체험용 QR (PR #7)
-- [ ] 팀원과 `docs/api.md` JSON 형식 확정 (`ncs_code`·`score_gain` 계산 가능 여부, 11/3까지) — 2단계에서 넘어옴
+- [ ] 팀원과 `docs/api.md` JSON 형식 확정 (`ncs_code`·`score_gain` 계산 가능 여부, 11/3까지): 2단계에서 넘어옴
 - [ ] `/demo` 서버 반영 → 핸드폰으로 체험 QR 찍어서 확인
 - [ ] 팀원 PR #3(공고 역량 추출 Claude API) 리뷰·merge → 서버 반영(`git pull` + `docker restart api`) → Nginx `proxy_read_timeout 120s` → 동작 확인
   - 팀원에게 확인할 것: 모델이 Opus(고가). 역량 추출은 Sonnet으로 충분한지

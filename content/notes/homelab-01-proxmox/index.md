@@ -152,13 +152,13 @@ tailscale ip -4
 ### 1. USB로 부팅해도 윈도우로 넘어감
 
 - **증상**: BIOS에서 Boot Option #1이 USB인데도 윈도우 복구 화면이 뜨거나 윈도우로 부팅됨. Use a device로 USB를 골라도 동일
-- **확인한 것**
+- 확인한 것
   - BIOS Boot 탭에 USB(UEFI)는 정상 인식됨 → 부팅 순서 문제 아님
   - Secure Boot 비활성화 후에도 동일
   - USB를 데스크톱에 꼽아보니 기존 파일이 그대로 보임
 - **원인**: ISO를 USB에 파일로 복사만 하고 굽지 않음. USB 안에 파일 하나가 들어간 것일 뿐 부팅 가능한 디스크가 아니었음
 - **해결**: balenaEtcher로 ISO를 USB에 구움 → Proxmox 설치 화면 진입
-- **재발 방지**: 제대로 구운 USB는 윈도우에서 열리지 않고 포맷 요청이 뜨는 게 정상. 기존 파일이 보이면 굽기가 안 된 것
+- 재발 방지: 제대로 구운 USB는 윈도우에서 열리지 않고 포맷 요청이 뜨는 게 정상. 기존 파일이 보이면 굽기가 안 된 것
 
 ### 2. 설치 직후 apt-get update 실패
 
@@ -175,7 +175,7 @@ Err:5 http://download.proxmox.com/debian/pve trixie Release
   Cannot initiate the connection to download.proxmox.com:80 (<퍼블릭 IP>). - connect (101: Network is unreachable)
 ```
 
-- **확인한 것**: Debian 저장소([deb.debian.org](http://deb.debian.org), [security.debian.org](http://security.debian.org))는 정상으로 받아짐. Proxmox 저장소만 IPv6 주소(2400:...)로 접속을 시도하다 실패
+- 확인한 것: Debian 저장소([deb.debian.org](http://deb.debian.org), [security.debian.org](http://security.debian.org))는 정상으로 받아짐. Proxmox 저장소만 IPv6 주소(2400:...)로 접속을 시도하다 실패
 - **원인**: 집 네트워크에 IPv6 경로가 없는데 apt가 IPv6로 접속을 시도함
 - **해결**: apt가 IPv4만 쓰도록 설정 파일 추가
 
@@ -195,21 +195,21 @@ apt update
 
 ## 1단계 용어
 
-- **Proxmox VE** : 물리 서버 한 대 위에서 VM과 컨테이너를 만들고 관리하는 가상화 플랫폼. Debian 기반
+- Proxmox VE : 물리 서버 한 대 위에서 VM과 컨테이너를 만들고 관리하는 가상화 플랫폼. Debian 기반
 - **하이퍼바이저** : 물리 컴퓨터의 자원(CPU, 메모리, 디스크)을 나눠 여러 VM에 나눠주는 소프트웨어. AWS에서 EC2를 띄울 때도 뒤에서 하이퍼바이저가 돌고 있다
 - **VM** : 컴퓨터 안에 만든 가상 컴퓨터. 자기 OS를 통째로 가진다
 - **ISO** : OS 설치 디스크를 파일 하나로 만든 것
-- **굽기 (Flash)** : ISO를 USB에 썬서 USB 자체를 부팅 가능한 설치 디스크로 만드는 것. 파일 복사와 다르다
-- **BIOS / UEFI** : 컴퓨터를 켜면 OS보다 먼저 실행되는 설정 화면. 부팅 순서, 하드웨어 기능을 여기서 켜고 끈다
-- **VT-x (VMX)** : Intel CPU의 가상화 지원 기능. 꺼져 있으면 VM이 뜨지 않는다
-- **Secure Boot** : 인증된 부팅 프로그램만 실행하게 막는 BIOS 보안 기능
-- **저장소 (Repository)** : 패키지(프로그램)를 받아오는 서버. apt가 여기서 업데이트를 받는다
+- 굽기 (Flash) : ISO를 USB에 썬서 USB 자체를 부팅 가능한 설치 디스크로 만드는 것. 파일 복사와 다르다
+- BIOS / UEFI : 컴퓨터를 켜면 OS보다 먼저 실행되는 설정 화면. 부팅 순서, 하드웨어 기능을 여기서 켜고 끈다
+- VT-x (VMX) : Intel CPU의 가상화 지원 기능. 꺼져 있으면 VM이 뜨지 않는다
+- Secure Boot : 인증된 부팅 프로그램만 실행하게 막는 BIOS 보안 기능
+- 저장소 (Repository) : 패키지(프로그램)를 받아오는 서버. apt가 여기서 업데이트를 받는다
 - **apt** : Debian/Ubuntu의 패키지 관리 도구. 설치·업데이트·삭제를 담당
-- **IPv4 / IPv6** : 인터넷 주소 체계. IPv4는 192.168.x.x 같은 형식, IPv6는 2400:... 같은 긴 형식
-- **사설 IP** : 집·회사 네트워크 안에서만 통하는 주소 (192.168.x.x 등). 밖에서는 접속할 수 없다
+- IPv4 / IPv6 : 인터넷 주소 체계. IPv4는 192.168.x.x 같은 형식, IPv6는 2400:... 같은 긴 형식
+- 사설 IP : 집·회사 네트워크 안에서만 통하는 주소 (192.168.x.x 등). 밖에서는 접속할 수 없다
 - **DHCP** : 공유기가 기기에 IP를 자동으로 나눠주는 방식
-- **자체 서명 인증서** : 공인 기관이 아니라 서버가 스스로 만든 HTTPS 인증서. 암호화는 되지만 브라우저가 경고를 띄운다
-- **Tailscale** : 내 기기끼리만 연결되는 VPN. 포트포워딩 없이 밖에서 집 서버에 접속할 수 있게 해준다
+- 자체 서명 인증서 : 공인 기관이 아니라 서버가 스스로 만든 HTTPS 인증서. 암호화는 되지만 브라우저가 경고를 띄운다
+- Tailscale : 내 기기끼리만 연결되는 VPN. 포트포워딩 없이 밖에서 집 서버에 접속할 수 있게 해준다
 - **vmbr0** : Proxmox의 가상 네트워크 브리지. VM을 집 공유기 네트워크에 연결해주는 가상 스위치
 - **VirtIO** : VM용으로 만든 가상 장치 방식. 실제 하드웨어를 흉내 내는 것보다 빠르다
 - **SSH** : 다른 컴퓨터의 터미널에 암호화된 통로로 접속하는 방식. OpenSSH는 그 서버 프로그램

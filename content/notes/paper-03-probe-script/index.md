@@ -106,7 +106,7 @@ if __name__ == "__main__":
 <details><summary>코드 부분별 설명</summary>
 
 - `timed_post`: 요청 하나를 보내고 걸린 시간을 잰다. `time.perf_counter()`는 시계 바늘이 아니라 경과 시간 측정용 타이머라 정확함
-- `try / except`: 실패해도 프로그램이 죽지 않고 "실패했다"는 기록을 남기게 함. 장애를 재는 실험이라 실패 기록이 오히려 핵심 데이터
+- `try / except`: 실패해도 프로그램이 죽지 않고 "실패했다"는 기록을 남기게 함. 장애를 재는 실험이라 실패 기록이 오히려 중요한 데이터
 - `requests.Timeout`: 60초 안에 응답이 없으면 timeout으로 기록
 - `ThreadPoolExecutor(max_workers=2)`: 일꾼 2명을 둬서 Gemini 쪽과 OpenAI 쪽을 동시에 실행
 - `.jsonl`: 한 줄에 JSON 하나. 계속 줄만 추가하면 되고, 나중에 한 줄씩 읽어 분석하기 쉬움
