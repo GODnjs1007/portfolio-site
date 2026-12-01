@@ -20,11 +20,11 @@ other = "프로젝트 지도"
 [homeList]
 other = "목록으로 보기"
 [homeToAbout]
-other = "역량별로 보기 →"
+other = "역량별로 보기"
 [homeRecent]
 other = "최근 실습 로그"
 [homeAllNotes]
-other = "실습 로그 전체 보기 →"
+other = "실습 로그 전체 보기"
 [homeAbout]
 other = "소개"
 [homeAboutLink]
@@ -54,7 +54,7 @@ other = "ihaewon.com"
 [legendPreview]
 other = "진행 중 · 상세 준비 중"
 [nodeRef]
-other = "→ {{ .cat }} 칸 '{{ .name }}' 카드와 같은 페이지"
+other = "{{ .cat }} 칸 '{{ .name }}' 카드와 같은 페이지"
 
 # ── 프로젝트 목록 ─────────────────────
 [projectsMap]
@@ -136,7 +136,7 @@ other = "배운 점"
 [learnedFlag]
 other = "진행 과정은 실습 내용을 AI와 함께 정리했고, 배운 점은 그걸 보고 제가 이해한 대로 썼습니다."
 [learnedJump]
-other = "배운 점 바로가기 ↓"
+other = "배운 점 바로가기"
 [learnedTitle]
 other = "배운 점"
 [learnedHint]
@@ -146,13 +146,13 @@ other = "프로젝트별 바로가기"
 [learnedStepCount]
 other = "{{ .Count }}개 단계"
 [projLearnedJump]
-other = "배운 점 {{ .Count }}편 바로가기 ↓"
+other = "배운 점 {{ .Count }}편 바로가기"
 [learnedCount]
 other = "{{ .Count }}편"
 [homeLearnedAll]
-other = "배운 점 {{ .Count }}편 전체 보기 →"
+other = "배운 점 {{ .Count }}편 전체 보기"
 [learnedToNote]
-other = "이 단계의 진행 과정 보기 →"
+other = "이 단계의 진행 과정 보기"
 
 # ── 소개 ─────────────────────────────
 [aboutStatsLabel]
@@ -185,7 +185,7 @@ other = "생성 예정"
 [profilePhotoAlt]
 other = "이해원 프로필 사진"
 [profileMore]
-other = "자세히 보기 →"
+other = "자세히 보기"
 [profileStack]
 other = "기술 스택"
 [aboutTimeline]
@@ -221,7 +221,7 @@ other = "계획 전체 {{ .Count }}단계"
 [groupLast]
 other = "최근 기록"
 [groupToProject]
-other = "프로젝트 페이지 보기 →"
+other = "프로젝트 페이지 보기"
 [olderShow]
 other = "이전 단계 {{ .Count }}개 더 보기"
 [olderHide]
@@ -262,7 +262,7 @@ other = "이 챗봇은 어디서 돌아가나요?"
 [chatHowBody]
 other = "질문은 집에 있는 미니PC의 AI 게이트웨이로 갑니다. 게이트웨이는 켜져 있는 맥북이나 데스크톱으로 보내고, 둘 다 꺼져 있으면 Claude API로 넘깁니다. 답 아래에 어느 장비가 답했는지 표시됩니다."
 [chatHowLink]
-other = "구조와 기록 보기 →"
+other = "구조와 기록 보기"
 [chatNow]
 other = "지금 켜진 장비"
 [chatSub]
@@ -284,7 +284,7 @@ other = "답한 곳"
 [chatPlaceholder]
 other = "질문을 입력하세요 (300자 이내)"
 [chatOpenPage]
-other = "보기 →"
+other = "보기"
 [chatSend]
 other = "보내기"
 [chatLeft]

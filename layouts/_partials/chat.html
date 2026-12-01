@@ -48,7 +48,7 @@
   var $=function(id){return document.getElementById(id)};
   var launch=$('chat-launch'),panel=$('chat-panel'),log=$('chat-log'),form=$('chat-form'),input=$('chat-input'),send=$('chat-send');
   if(!launch||!window.fetch)return;
-  launch.hidden=false;document.body.classList.add('has-chat');
+  launch.hidden=false;document.body.classList.add('has-chat');setTimeout(function(){launch.classList.add('quiet')},6000);
   var history=[],busy=false;
 
   function status(){

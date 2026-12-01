@@ -758,3 +758,37 @@ html{scroll-padding-top:84px}
 @media (max-width:640px){.chat-launch-label{display:none}}
 @media (max-width:480px){.chat-panel{right:8px;left:8px;width:auto;height:calc(100vh - 100px)}}
 @media print{.chat-launch,.chat-panel{display:none}}
+
+/* ── 2026.12.01 정리: 색과 테두리를 줄이고, 강조는 청사진 첫 화면 하나에만 ──
+   빨강은 '진행 중'과 주요 버튼에만, 초록은 '배운 점'에만 쓴다. 나머지 칩·카드는 잉크색 한 가지 */
+.node{border-width:1px}
+.branches>.col .stack>.node,.branches>.col .stack>.host{border-top-width:3px}
+.branches>.col .stack>.host>.node{border-top-width:1px}
+.node.awarded{box-shadow:none;border-color:var(--ink)}
+.flag{border-width:1px}
+.flag.award{background:none;border:1px solid var(--accent);color:var(--accent)}
+.vmtag{background:var(--node);color:var(--ink);border-color:var(--hair)}
+.vmtag b{color:var(--muted)}
+.vmtag:hover{border-color:var(--ink)}
+.cover .tblock{box-shadow:none;margin:0}
+.tblock{border-width:1px}
+.tb-who>div{border-left-width:1px}
+.here,.vm.here{box-shadow:inset 3px 0 0 var(--accent)}
+.stat-row{gap:8px 24px}
+.stat-row div{border:0;background:none;padding:0;display:flex;align-items:baseline;gap:6px}
+.stat-row b{display:inline;font-size:22px}
+/* 기술스택: 브랜드 색 로고 타일 대신 청사진 위 흰 선 아이콘 */
+.bom-panel{border-color:rgba(255,255,255,.14)}
+.bom-panel ul{gap:8px}
+.bom-panel li{width:auto;min-height:0;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;background:none;border:1px solid rgba(255,255,255,.28);border-radius:0;color:#fff;font-size:14px}
+.bom-panel .ico{width:18px;height:18px;color:#fff}
+@media (max-width:860px){.cover .tblock{box-shadow:none;margin:0}}
+/* 챗봇 버튼 이름표는 처음 몇 초만 보여주고 접는다 (지도 카드를 가리지 않게) */
+.chat-launch-label{transition:opacity .4s,transform .4s}
+.chat-launch.quiet .chat-launch-label{opacity:0;transform:translateX(8px);pointer-events:none}
+.chat-launch.quiet:hover .chat-launch-label,.chat-launch.quiet:focus-visible .chat-launch-label{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.chat-launch-label{transition:none}}
+/* 배운 점 카드: 긴 경로·영문이 카드 밖으로 넘치지 않게 */
+.lcard,.lcard *{min-width:0}
+.lcard h3,.lcard blockquote{overflow-wrap:anywhere}
+.lcard blockquote{overflow:hidden}
