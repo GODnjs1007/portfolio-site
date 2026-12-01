@@ -4,3 +4,4 @@ resources/_gen/
 infra/monitoring/prometheus/targets.local.yml
 infra/chatbot/.env
 infra/chatbot/data/
+infra/chatbot/__pycache__/

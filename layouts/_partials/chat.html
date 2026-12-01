@@ -1,38 +1,43 @@
 {{- /* 포트폴리오 챗봇. /api/chat 은 portfolio VM의 중계 서버(infra/chatbot)가 받는다.
      스크립트가 없거나 서버가 꺼져 있으면 버튼만 보이고 사이트는 그대로 읽힌다 */ -}}
-<button type="button" class="chat-launch" id="chat-launch" aria-expanded="false" aria-controls="chat-panel" hidden>{{ i18n "chatOpen" }}</button>
-<section class="chat-panel" id="chat-panel" role="dialog" aria-label="{{ i18n "chatTitle" }}" hidden>
+<button type="button" class="chat-launch" id="chat-launch" aria-expanded="false" aria-controls="chat-panel" aria-label="{{ i18n "chatOpen" }}" hidden>
+  <span class="chat-launch-label">{{ i18n "chatOpen" }}</span>
+  <span class="chat-launch-face">{{ partial "whale.html" . }}</span>
+</button>
+<section class="chat-panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" hidden>
   <header class="chat-head">
-    <h2>{{ i18n "chatTitle" }}</h2>
-    <button type="button" class="chat-x" id="chat-close">{{ i18n "chatClose" }}</button>
+    <span class="chat-avatar">{{ partial "whale.html" . }}</span>
+    <div class="chat-head-text">
+      <h2 id="chat-title">{{ i18n "chatTitle" }} <small>{{ i18n "chatSub" }}</small></h2>
+      <p class="chat-nodes" id="chat-nodes">
+        <span class="chat-node" data-node="mac"><i></i>{{ i18n "chatNodeMac" }} <b>…</b></span>
+        <span class="chat-node" data-node="desktop"><i></i>{{ i18n "chatNodeDesktop" }} <b>…</b></span>
+        <span class="chat-fb" id="chat-fb" hidden>{{ i18n "chatFallback" }}</span>
+      </p>
+    </div>
+    <button type="button" class="chat-x" id="chat-close" aria-label="{{ i18n "chatClose" }}">&times;</button>
   </header>
-  <div class="chat-nodes" id="chat-nodes">
-    <span class="chat-nodes-k">{{ i18n "chatNow" }}</span>
-    <span class="chat-node" data-node="mac">{{ i18n "chatNodeMac" }} <b>…</b></span>
-    <span class="chat-node" data-node="desktop">{{ i18n "chatNodeDesktop" }} <b>…</b></span>
-    <span class="chat-fb" id="chat-fb" hidden>{{ i18n "chatFallback" }}</span>
-  </div>
-  <details class="chat-how">
-    <summary>{{ i18n "chatHowTitle" }}</summary>
-    <p>{{ i18n "chatHowBody" }}</p>
-    <a href="{{ "/projects/local-ai-gateway/" | relURL }}">{{ i18n "chatHowLink" }}</a>
-  </details>
   <div class="chat-log" id="chat-log" aria-live="polite">
-    <p class="chat-intro">{{ i18n "chatIntro" }}</p>
+    <div class="chat-row-ai"><span class="chat-mini">{{ partial "whale.html" . }}</span><p class="chat-msg ai">{{ i18n "chatIntro" }}</p></div>
     <div class="chat-asks" id="chat-asks">
       <button type="button">{{ i18n "chatAsk1" }}</button>
       <button type="button">{{ i18n "chatAsk2" }}</button>
       <button type="button">{{ i18n "chatAsk3" }}</button>
     </div>
+    <details class="chat-how">
+      <summary>{{ i18n "chatHowTitle" }}</summary>
+      <p>{{ i18n "chatHowBody" }} <a href="{{ "/projects/local-ai-gateway/" | relURL }}">{{ i18n "chatHowLink" }}</a></p>
+    </details>
   </div>
   <form class="chat-form" id="chat-form">
     <label class="sr-only" for="chat-input">{{ i18n "chatPlaceholder" }}</label>
-    <textarea id="chat-input" rows="2" maxlength="300" placeholder="{{ i18n "chatPlaceholder" }}"></textarea>
-    <div class="chat-row">
-      <span class="chat-left">{{ i18n "chatLeft" }} <b id="chat-left">-</b></span>
+    <div class="chat-input-row">
+      <textarea id="chat-input" rows="1" maxlength="300" placeholder="{{ i18n "chatPlaceholder" }}"></textarea>
       <button type="submit" id="chat-send">{{ i18n "chatSend" }}</button>
     </div>
+    <p class="chat-left">{{ i18n "chatLeft" }} <b id="chat-left">-</b></p>
   </form>
+  <template id="chat-mini">{{ partial "whale.html" . }}</template>
 </section>
 <script>
 (function(){
@@ -58,12 +63,14 @@
   $('chat-close').addEventListener('click',function(){open(false)});
   panel.addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
 
-  function bubble(cls,text){var p=document.createElement('div');p.className='chat-msg '+cls;p.textContent=text;log.appendChild(p);log.scrollTop=log.scrollHeight;return p}
+  function bubble(cls,text){var p=document.createElement('p');p.className='chat-msg '+cls;p.textContent=text;var box=p;
+    if(cls==='ai'){box=document.createElement('div');box.className='chat-row-ai';var a=document.createElement('span');a.className='chat-mini';a.appendChild($('chat-mini').content.cloneNode(true));box.appendChild(a);box.appendChild(p)}
+    log.appendChild(box);log.scrollTop=log.scrollHeight;return p}
   function ask(q){
     q=q.trim();if(!q||busy)return;busy=true;send.disabled=true;
-    var a=$('chat-asks');if(a)a.remove();
+    var a=$('chat-asks');if(a)a.remove();var h=panel.querySelector('.chat-how');if(h)h.remove();
     bubble('me',q);input.value='';
-    var out=bubble('ai',L.wait+'…');out.classList.add('wait');
+    var out=bubble('ai',L.wait+'…');out.classList.add('wait');panel.classList.add('busy');
     var t0=Date.now(),node='';
     fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,history:history})})
     .then(function(r){
@@ -71,17 +78,17 @@
         var k=j.error==='limit'?(j.scope==='global'?'global':'limit'):(j.error==='too_long'?'too_long':'upstream');throw k});
       node=r.headers.get('X-Answered-By')||'';var left=r.headers.get('X-Remaining');
       if(left!==null)$('chat-left').textContent=left+' / '+$('chat-left').textContent.split('/ ').pop();
-      var rd=r.body.getReader(),dec=new TextDecoder(),txt='';out.textContent='';out.classList.remove('wait');
+      var rd=r.body.getReader(),dec=new TextDecoder(),txt='';out.textContent='';out.classList.remove('wait');panel.classList.remove('busy');
       return(function pump(){return rd.read().then(function(c){
         if(c.done)return txt;txt+=dec.decode(c.value,{stream:true});out.textContent=txt;log.scrollTop=log.scrollHeight;return pump()})})();
     })
     .then(function(txt){
       history.push({role:'user',content:q},{role:'assistant',content:txt});history=history.slice(-6);
       var m=document.createElement('p');m.className='chat-by';
-      m.textContent=L.by+': '+(L.node[node]||node)+' · '+((Date.now()-t0)/1000).toFixed(1)+'s';out.after(m);
+      m.textContent=L.by+': '+(L.node[node]||node)+' · '+((Date.now()-t0)/1000).toFixed(1)+'s';out.parentNode.after(m);
     })
     .catch(function(k){out.classList.remove('wait');out.classList.add('err');out.textContent=L.err[k]||L.err.upstream})
-    .then(function(){busy=false;send.disabled=false;log.scrollTop=log.scrollHeight});
+    .then(function(){panel.classList.remove('busy');busy=false;send.disabled=false;log.scrollTop=log.scrollHeight});
   }
   form.addEventListener('submit',function(e){e.preventDefault();ask(input.value)});
   input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(input.value)}});

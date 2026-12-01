@@ -246,13 +246,13 @@ other = "모두 접기"
 
 # ── 챗봇 ─────────────────────────────
 [chatOpen]
-other = "포트폴리오 챗봇"
+other = "해원봇에게 물어보기"
 [chatClose]
 other = "닫기"
 [chatTitle]
-other = "이해원 포트폴리오 챗봇"
+other = "해원봇"
 [chatIntro]
-other = "사이트에 적힌 프로젝트와 경력으로 답합니다. 사이트에 없는 내용은 모른다고 답해요."
+other = "안녕하세요, 해원봇이에요. 이해원 님의 프로젝트와 경력을 사이트에 적힌 내용으로 안내해요. 사이트에 없는 건 모른다고 할게요."
 [chatHowTitle]
 other = "이 챗봇은 어디서 돌아가나요?"
 [chatHowBody]
@@ -261,6 +261,8 @@ other = "질문은 집에 있는 미니PC의 AI 게이트웨이로 갑니다. �
 other = "구조와 기록 보기 →"
 [chatNow]
 other = "지금 켜진 장비"
+[chatSub]
+other = "이해원 포트폴리오 안내"
 [chatOn]
 other = "켜짐"
 [chatOff]
