@@ -3,8 +3,8 @@
 <div class="sheet">
   <section class="cover">
     <div class="cover-text">
-      <h1>{{ site.Params.intro }}</h1>
-      <p>{{ site.Params.introSub }}</p>
+      <h1>{{ i18n "homeIntro" }}</h1>
+      <p>{{ i18n "homeIntroSub" }}</p>
       <p class="cover-go"><a class="btn" href="#h-map">{{ i18n "homeGoMap" }}</a><a href="{{ "/notes/" | relURL }}">{{ i18n "homeGoNotes" }}</a></p>
     </div>
     {{ with $about }}{{ partial "title-block.html" . }}{{ end }}

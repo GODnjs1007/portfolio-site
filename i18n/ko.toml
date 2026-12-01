@@ -11,6 +11,10 @@ other = "주 메뉴"
 other = "Hugo로 만들어 Proxmox 홈랩 VM 100(Docker Nginx)에서 운영합니다. 상태 표시는 수동으로 갱신합니다."
 
 # ── 홈 ───────────────────────────────
+[homeIntro]
+other = "서버를 띄우고 운영한 기록"
+[homeIntroSub]
+other = "클라우드·인프라 운영 직무를 준비하고 있습니다. AWS로 인프라를 실습했고, 지금은 집에 만든 Proxmox 홈랩에서 팀 프로젝트 서버와 이 사이트를 운영합니다."
 [homeMap]
 other = "프로젝트 지도"
 [homeList]
