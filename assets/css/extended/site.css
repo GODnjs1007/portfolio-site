@@ -703,7 +703,7 @@ html{scroll-padding-top:84px}
 /* 확인한 결과가 없는 프로젝트는 '내가 한 일'이 폭 전체를 쓴다 */
 .brief .cols>div:only-child{grid-column:1/-1}
 
-/* 해원봇 챗봇 (layouts/_partials/chat.html, whale.html) */
+/* 포트폴리오 챗봇 (layouts/_partials/chat.html, whale.html) */
 .has-chat .to-top{bottom:calc(clamp(12px,2vw,28px) + 76px)}
 .whale{display:block;width:100%;height:100%}
 .chat-launch,.chat-panel button,.chat-panel textarea{font:inherit}
@@ -738,9 +738,9 @@ html{scroll-padding-top:84px}
 .chat-msg.wait{color:var(--muted)}
 .chat-msg.err{border-color:var(--accent)}
 .chat-by{margin:-6px 0 0 36px;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
-.chat-asks{display:flex;flex-wrap:wrap;gap:6px;padding-left:36px}
-.chat-asks button{font-size:12.5px;color:var(--ink);background:var(--node);border:1px solid var(--hair);padding:5px 10px;cursor:pointer}
-.chat-asks button:hover{border-color:var(--ink)}
+.chat-links{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 0 36px}
+.chat-links a{font-size:12.5px;font-weight:500;color:var(--ink);background:var(--node);border:1px solid var(--ink);padding:5px 10px;text-decoration:none}
+.chat-links a:hover{background:var(--ink);color:var(--on-ink)}
 .chat-how{margin-left:36px;font-size:12px;line-height:1.6;color:var(--muted)}
 .chat-how summary{cursor:pointer}
 .chat-how p{margin:4px 0 0}

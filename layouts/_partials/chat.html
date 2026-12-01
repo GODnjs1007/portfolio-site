@@ -19,11 +19,6 @@
   </header>
   <div class="chat-log" id="chat-log" aria-live="polite">
     <div class="chat-row-ai"><span class="chat-mini">{{ partial "whale.html" . }}</span><p class="chat-msg ai">{{ i18n "chatIntro" }}</p></div>
-    <div class="chat-asks" id="chat-asks">
-      <button type="button">{{ i18n "chatAsk1" }}</button>
-      <button type="button">{{ i18n "chatAsk2" }}</button>
-      <button type="button">{{ i18n "chatAsk3" }}</button>
-    </div>
     <details class="chat-how">
       <summary>{{ i18n "chatHowTitle" }}</summary>
       <p>{{ i18n "chatHowBody" }} <a href="{{ "/projects/local-ai-gateway/" | relURL }}">{{ i18n "chatHowLink" }}</a></p>
@@ -39,8 +34,14 @@
   </form>
   <template id="chat-mini">{{ partial "whale.html" . }}</template>
 </section>
+{{- $pages := dict -}}
+{{- range where site.RegularPages "Section" "in" (slice "projects" "notes") -}}{{- $pages = merge $pages (dict .RelPermalink .Title) -}}{{- end -}}
 <script>
 (function(){
+  var PAGES={{ $pages | jsonify | safeJS }},OPEN={{ i18n "chatOpenPage" }};
+  var RE=/\s*\(?\/(?:projects|notes)\/[a-z0-9-]+\/?\)?/g;
+  function clean(t){return t.replace(RE,'').replace(/[`*]/g,'')}
+  function links(t){var seen={},out=[];(t.match(/\/(?:projects|notes)\/[a-z0-9-]+\/?/g)||[]).forEach(function(u){if(u.slice(-1)!=='/')u+='/';if(!seen[u]&&PAGES[u]){seen[u]=1;out.push(u)}});return out}
   var L={on:{{ i18n "chatOn" }},off:{{ i18n "chatOff" }},wait:{{ i18n "chatWait" }},by:{{ i18n "chatAnsweredBy" }},
     node:{mac:{{ i18n "chatNodeMac" }},desktop:{{ i18n "chatNodeDesktop" }},claude:{{ i18n "chatNodeClaude" }}},
     err:{limit:{{ i18n "chatErrLimit" }},global:{{ i18n "chatErrGlobal" }},too_long:{{ i18n "chatErrLong" }},upstream:{{ i18n "chatErrUpstream" }}}};
@@ -68,7 +69,7 @@
     log.appendChild(box);log.scrollTop=log.scrollHeight;return p}
   function ask(q){
     q=q.trim();if(!q||busy)return;busy=true;send.disabled=true;
-    var a=$('chat-asks');if(a)a.remove();var h=panel.querySelector('.chat-how');if(h)h.remove();
+    var h=panel.querySelector('.chat-how');if(h)h.remove();
     bubble('me',q);input.value='';
     var out=bubble('ai',L.wait+'…');out.classList.add('wait');panel.classList.add('busy');
     var t0=Date.now(),node='';
@@ -80,18 +81,18 @@
       if(left!==null)$('chat-left').textContent=left+' / '+$('chat-left').textContent.split('/ ').pop();
       var rd=r.body.getReader(),dec=new TextDecoder(),txt='';out.textContent='';out.classList.remove('wait');panel.classList.remove('busy');
       return(function pump(){return rd.read().then(function(c){
-        if(c.done)return txt;txt+=dec.decode(c.value,{stream:true});out.textContent=txt;log.scrollTop=log.scrollHeight;return pump()})})();
+        if(c.done)return txt;txt+=dec.decode(c.value,{stream:true});out.textContent=clean(txt);log.scrollTop=log.scrollHeight;return pump()})})();
     })
     .then(function(txt){
       history.push({role:'user',content:q},{role:'assistant',content:txt});history=history.slice(-6);
+      var ls=links(txt);if(ls.length){var nav=document.createElement('div');nav.className='chat-links';ls.slice(0,3).forEach(function(u){var a=document.createElement('a');a.href=u;a.textContent=PAGES[u]+' '+OPEN;nav.appendChild(a)});out.parentNode.after(nav)}
       var m=document.createElement('p');m.className='chat-by';
-      m.textContent=L.by+': '+(L.node[node]||node)+' · '+((Date.now()-t0)/1000).toFixed(1)+'s';out.parentNode.after(m);
+      m.textContent=L.by+': '+(L.node[node]||node)+' · '+((Date.now()-t0)/1000).toFixed(1)+'s';(out.parentNode.nextElementSibling&&out.parentNode.nextElementSibling.className==='chat-links'?out.parentNode.nextElementSibling:out.parentNode).after(m);
     })
     .catch(function(k){out.classList.remove('wait');out.classList.add('err');out.textContent=L.err[k]||L.err.upstream})
     .then(function(){panel.classList.remove('busy');busy=false;send.disabled=false;log.scrollTop=log.scrollHeight});
   }
   form.addEventListener('submit',function(e){e.preventDefault();ask(input.value)});
   input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(input.value)}});
-  log.addEventListener('click',function(e){if(e.target.closest('.chat-asks button'))ask(e.target.textContent)});
 })();
 </script>

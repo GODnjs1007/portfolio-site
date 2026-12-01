@@ -246,13 +246,13 @@ other = "모두 접기"
 
 # ── 챗봇 ─────────────────────────────
 [chatOpen]
-other = "해원봇에게 물어보기"
+other = "포트폴리오에 대해 물어보기"
 [chatClose]
 other = "닫기"
 [chatTitle]
-other = "해원봇"
+other = "포트폴리오 챗봇"
 [chatIntro]
-other = "안녕하세요, 해원봇이에요. 이해원 님의 프로젝트와 경력을 사이트에 적힌 내용으로 안내해요. 사이트에 없는 건 모른다고 할게요."
+other = "이해원 님의 프로젝트와 경력에 대해 물어보세요. 사이트에 적힌 내용으로만 답해요."
 [chatHowTitle]
 other = "이 챗봇은 어디서 돌아가나요?"
 [chatHowBody]
@@ -262,7 +262,7 @@ other = "구조와 기록 보기 →"
 [chatNow]
 other = "지금 켜진 장비"
 [chatSub]
-other = "이해원 포트폴리오 안내"
+other = "이해원"
 [chatOn]
 other = "켜짐"
 [chatOff]
@@ -279,6 +279,8 @@ other = "Claude API"
 other = "답한 곳"
 [chatPlaceholder]
 other = "질문을 입력하세요 (300자 이내)"
+[chatOpenPage]
+other = "보기 →"
 [chatSend]
 other = "보내기"
 [chatLeft]
@@ -293,9 +295,3 @@ other = "오늘 사이트 전체 질문 수가 다 찼어요. 내일 다시 물�
 other = "질문은 300자 이내로 써 주세요."
 [chatErrUpstream]
 other = "지금은 답할 수 없어요. 잠시 뒤 다시 시도해 주세요."
-[chatAsk1]
-other = "어떤 프로젝트를 했나요?"
-[chatAsk2]
-other = "인프라 운영 경험을 알려주세요"
-[chatAsk3]
-other = "수상 이력이 있나요?"
