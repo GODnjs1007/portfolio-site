@@ -7,6 +7,10 @@ category: "인프라"
 stack: ["LiteLLM", "Ollama", "MLX", "Tailscale", "Docker", "Proxmox LXC", "FastAPI", "Claude API"]
 weight: 4
 mapLabel: "로컬 AI"
+diagram:
+  src: "diagram-localai.webp"
+  alt: "로컬 AI 게이트웨이 요청 흐름"
+  oneline: "맥북 → 데스크톱 → Claude 순서로 자동 전환하는 게이트웨이를 새 장비 없이 만들었고, 헬스체크로 노드가 꺼졌을 때 전환 시간을 30초에서 0.35초로 줄였습니다."
 brief:
   why: "내 서비스(커리어 내비 등)에 로컬 AI를 실제로 붙여서 정확도·지연·비용을 재 보려고 시작했습니다. 개인 AI 채팅은 외부로 넘기지 않고, 서비스용은 로컬을 먼저 쓰되 외부 API로 가용성을 지키는 구조입니다."
   did:
@@ -31,13 +35,3 @@ next: "커리어 내비 공고 역량 추출을 게이트웨이로 옮기고, Op
 draft: false
 ---
 
-## 개요
-
-```plain text
- [ihaewon.com 챗봇]   [커리어 내비 · hairnote]   [개인 채팅]
-          \                  |                  /
-   [미니PC LXC 108 gateway: LiteLLM + 헬스체크]   ← 24시간 켜짐
-          |  살아 있는 노드만, 순서대로 시도
- ① 맥북 Ollama (qwen3.5:9b, MLX) → ② 데스크톱 Ollama (qwen3:8b, RTX 3050) → ③ Claude API
- (개인 채팅은 ③ 없이 실패로 끝남)
-```

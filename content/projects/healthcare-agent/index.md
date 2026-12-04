@@ -9,6 +9,10 @@ stack: ["NestJS", "TypeORM", "React", "Vite", "FastAPI", "RAG", "Docker Compose"
 period: "2026.07"
 weight: 28
 mapLabel: "부트캠프 수업"
+diagram:
+  src: "diagram-healthcare.webp"
+  alt: "서비스 구조와 배포 파이프라인"
+  oneline: "수업에서 만든 세 서비스를 GitHub Actions로 각각 배포하고, 헬스체크가 실패하면 로그를 남기고 배포를 실패로 처리하게 했습니다."
 brief:
   why: "시뮬레이터가 보내는 실시간 건강정보(심박수·혈압·혈당 등)를 저장하고, 웹에서 모니터링하며, AI로 분석하는 서비스를 수업에서 만들었습니다."
   did:
@@ -30,11 +34,3 @@ draft: false
 
 AI부트캠프 의료버티컬AI에이전트 수업에서 만든 교육용 서비스입니다. 시뮬레이터가 건강 수치를 보내면 백엔드가 저장하고 웹으로 실시간 전달하며, AI 서버가 문서를 찾아 질문에 답합니다. 세 서비스는 GitHub Actions가 각각 서버에 배포합니다.
 
-```plain text
-시뮬레이터 → health-backend (NestJS) → DB
-                 │  WebSocket
-                 ▼
-            health-web (React)          health-ai (FastAPI · RAG)
-
-main에 push → GitHub Actions → SSH로 소스 복사 → docker compose up --build → 헬스체크
-```

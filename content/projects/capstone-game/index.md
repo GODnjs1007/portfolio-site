@@ -13,6 +13,10 @@ alsoOn:
   label: "vm 106"
   title: "플레이 기록 수집 서버"
 weight: 26
+diagram:
+  src: "diagram-frozenstiff.webp"
+  alt: "플레이 기록 수집 서버와 Steam 접속 검증"
+  oneline: "플레이 기록 수집 서버를 포트 개방 없이 공개하고, 기획자가 브라우저 주소창만으로 CSV·zip·요약을 받게 만들었습니다."
 brief:
   why: "게임 로직은 팀원들이 맡고, 저는 접속·기록 수집·빌드처럼 게임 밖에서 서비스를 받쳐주는 인프라를 맡았습니다."
   did:
