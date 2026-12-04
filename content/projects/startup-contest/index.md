@@ -3,9 +3,9 @@ title: "미용실 AI 사전 상담 서비스"
 summary: "예약 후 3분, 고객의 모발 상태와 원하는 스타일을 디자이너에게 미리 전달하는 사전 상담 서비스입니다. 중소벤처기업부 「모두의 창업」 2차 1라운드에 선정됐고, 팀장으로 기획과 백엔드·서버를 맡습니다."
 role: "팀장 · 기획, 백엔드·서버"
 status: "1라운드 · MVP 배포 (12.1 2라운드 제출)"
-live:
-  url: "https://hairnote.ihaewon.com"
-  label: "체험해 보기"
+# live: 디자이너 체험용 링크(/d/{slug})가 생기면 url을 그 주소로 넣고 다시 켠다
+#   url: "https://hairnote.ihaewon.com/d/<slug>"
+#   label: "체험해 보기"
 category: "서비스"
 stack: ["FastAPI", "PostgreSQL", "Caddy", "Docker", "자체 서버(Proxmox)", "Cloudflare Tunnel"]
 period: "2026.09 ~"
