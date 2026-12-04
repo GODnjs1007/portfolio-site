@@ -10,6 +10,10 @@ featured: true
 weight: 1
 mapLabel: "aws"
 relations: ["다음 단계 → 홈랩"]
+diagram:
+  src: "diagram-aws.webp"
+  alt: "AWS 최종 구성도"
+  oneline: "EC2 1대에서 시작해 9단계에 걸쳐 2개 AZ·ALB·ECS Fargate·프라이빗 RDS 구조로 넓히고, Terraform 코드와 CloudWatch 메일 알림까지 붙였습니다."
 brief:
   why: "콘솔에서 서버 한 대를 띄우는 것부터 시작해, 서버를 늘리고 코드로 만들고 컨테이너로 옮기고 감시하는 과정을 한 단계씩 해봤습니다."
   did:
@@ -38,11 +42,5 @@ steps:
 next: "10단계 비용·보안 최적화를 진행합니다."
 draft: false
 ---
-
-## 개요
-
-![AWS 최종 구성도 (눌러서 크게 보기)](diagram-aws.webp)
-
-단계마다 앞 단계의 구조를 그대로 이어받아 한 가지씩 바꿨습니다. 서버 1대 → 네트워크 정리 → 여러 대 → 코드화 → DB 분리 → 컨테이너 → 감시 순서입니다. 각 단계의 진행 과정과 트러블슈팅은 진행 단계 목록에 연결된 기록에 있습니다.
 
 <!-- 작성 틀: 선택한 이유 / 배운 점 은 직접 작성 -->

@@ -16,6 +16,10 @@ alsoOn:
   title: "산학 테스트 서버"
   off: true
 relations: ["산학 논문"]
+diagram:
+  src: "diagram-sanhak.webp"
+  alt: "부하테스트 구조와 워커 수별 판정 지연"
+  oneline: "서버 1대로 환자 100명을 1초마다 판정할 때 워커 6개(= 물리 코어 수)에서 판정 지연 p95 150ms(목표 2초의 7.5%), 21개 조건 모두 유실 0이었습니다."
 brief:
   why: "서버 1대가 환자 몇 명까지 지연 없이 버티는지 숫자로 재고, 병목을 찾아 개선하려고 생성기와 부하테스트를 맡았습니다."
   did:
@@ -57,13 +61,7 @@ draft: false
 
 ## 개요
 
-![부하테스트 구조와 워커 수별 판정 지연 (눌러서 크게 보기)](diagram-sanhak.webp)
-
 팀 5명(서버 2, AI 3) 중 팀장이자 서버 담당입니다. 공개 데이터셋(PhysioNet)만 사용했고, 기업 데이터와 기업 정보는 이 페이지에 쓰지 않습니다.
-
-```plain text
-생성기(나) → TCP·MQTT → 수신부 → Redis Streams → 워커 → R파 검출 → AI 판정 → 화면
-```
 
 관련 논문: [산학 실시간 심전도 서버 논문](/projects/sanhak-paper/)
 

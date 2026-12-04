@@ -14,7 +14,24 @@
 
 <div class="layout">
   <div class="project-main">
-    {{ with .Params.brief }}
+    {{ with .Params.diagram }}
+    <figure class="hero-diagram">
+      {{ $img := $.Resources.GetMatch .src }}
+      <a href="{{ with $img }}{{ .RelPermalink }}{{ end }}" target="_blank" rel="noopener" aria-label="{{ i18n "diagramZoom" }}"><img src="{{ with $img }}{{ .RelPermalink }}{{ end }}" alt="{{ .alt }}" loading="eager"></a>
+      <figcaption>{{ i18n "diagramZoom" }}</figcaption>
+    </figure>
+    {{ with .oneline }}<p class="oneline">{{ . }}</p>{{ end }}
+    {{ end }}
+    {{ if and .Params.diagram .Params.brief }}{{ with .Params.brief }}
+    <details class="brief-fold">
+      <summary>{{ i18n "briefFold" }}</summary>
+      {{ with .why }}<p class="why">{{ . }}</p>{{ end }}
+      <div class="cols">
+        {{ with .did }}<div><h3>{{ i18n "briefDid" }}</h3><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}
+        {{ with .verified }}<div class="verified"><h3>{{ i18n "briefVerified" }}</h3><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}
+      </div>
+    </details>
+    {{ end }}{{ else }}{{ with .Params.brief }}
     <section class="brief" aria-labelledby="h-brief">
       <h2 id="h-brief">{{ i18n "briefTitle" }}</h2>
       {{ with .why }}<p class="why">{{ . }}</p>{{ end }}
@@ -23,7 +40,7 @@
         {{ with .verified }}<div class="verified"><h3>{{ i18n "briefVerified" }}</h3><ul>{{ range first 3 . }}<li>{{ . }}</li>{{ end }}</ul>{{ if gt (len .) 3 }}<details class="more"><summary>{{ i18n "briefMore" (dict "n" (sub (len .) 3)) }}</summary><ul>{{ range after 3 . }}<li>{{ . }}</li>{{ end }}</ul></details>{{ end }}</div>{{ end }}
       </div>
     </section>
-    {{ end }}
+    {{ end }}{{ end }}
 
     {{ with .Params.servers }}
     <section aria-labelledby="h-arch">
