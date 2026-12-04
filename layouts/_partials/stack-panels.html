@@ -2,7 +2,7 @@
 {{- with .Params.profile.stack }}
 <div class="bom-grid">
   {{- range . }}
-  <div class="bom-panel"><h3>{{ .group }}</h3><ul>{{ range .items }}{{ $svg := "" }}{{ with resources.Get (printf "icons/%s.svg" .i) }}{{ $svg = .Content }}{{ end }}<li{{ with index site.Data.brand .i }} style="--brand:{{ . }}"{{ end }}><span class="ico" aria-hidden="true">{{ $svg | safeHTML }}</span>{{ .n }}</li>{{ end }}</ul></div>
+  <div class="bom-panel"><h3>{{ .group }}</h3><ul>{{ range .items }}{{ $svg := "" }}{{ with resources.Get (printf "icons/%s.svg" .i) }}{{ $svg = .Content }}{{ end }}<li{{ with index hugo.Data.brand .i }} style="--brand:{{ . }}"{{ end }}><span class="ico" aria-hidden="true">{{ $svg | safeHTML }}</span>{{ .n }}</li>{{ end }}</ul></div>
   {{- end }}
 </div>
 {{- end }}
