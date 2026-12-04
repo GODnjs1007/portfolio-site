@@ -299,3 +299,9 @@ other = "오늘 사이트 전체 질문 수가 다 찼어요. 내일 다시 물�
 other = "질문은 300자 이내로 써 주세요."
 [chatErrUpstream]
 other = "지금은 답할 수 없어요. 잠시 뒤 다시 시도해 주세요."
+
+[diagramZoom]
+other = "그림을 누르면 크게 볼 수 있어요"
+
+[briefFold]
+other = "자세히 · 왜 했는지 · 내가 한 일 · 확인한 결과"

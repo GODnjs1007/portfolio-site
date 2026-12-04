@@ -792,3 +792,25 @@ html{scroll-padding-top:84px}
 .lcard,.lcard *{min-width:0}
 .lcard h3,.lcard blockquote{overflow-wrap:anywhere}
 .lcard blockquote{overflow:hidden}
+
+/* 대표 그림: 30초 요약 대신 그림 한 장 + 한 줄 요약, 상세는 접기 */
+.hero-diagram{margin:0 0 14px;border:2px solid var(--ink);background:#fff}
+.hero-diagram a{display:block;line-height:0}
+.hero-diagram img{display:block;width:100%;height:auto}
+.hero-diagram figcaption{padding:6px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--hair);background:var(--node)}
+.oneline{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(--accent);background:var(--node);font-size:17px;font-weight:600;line-height:1.6}
+.brief-fold{border:2px solid var(--ink);background:var(--node);margin-bottom:32px}
+.brief-fold>summary{cursor:pointer;padding:10px 20px;font-size:14px;font-weight:700;list-style:none}
+.brief-fold>summary::-webkit-details-marker{display:none}
+.brief-fold>summary::before{content:"+ ";color:var(--accent)}
+.brief-fold[open]>summary::before{content:"− "}
+.brief-fold[open]>summary{border-bottom:1px solid var(--hair)}
+.brief-fold .why{margin:0;padding:16px 20px;font-size:16px;border-bottom:1px solid var(--hair)}
+.brief-fold .cols{display:grid;grid-template-columns:1fr 1fr}
+.brief-fold .cols>div{padding:16px 20px}
+.brief-fold .cols>div+div{border-left:1px solid var(--hair)}
+.brief-fold h3{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:700}
+.brief-fold ul{margin:0;padding-left:1.1em;font-size:15px}
+.brief-fold li{margin-bottom:4px}
+.brief-fold .verified li::marker{content:"✓  ";color:var(--accent);font-weight:700}
+@media (max-width:720px){.brief-fold .cols{grid-template-columns:1fr}.brief-fold .cols>div+div{border-left:0;border-top:1px solid var(--hair)}.oneline{font-size:15px}}

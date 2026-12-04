@@ -11,6 +11,10 @@ weight: 2
 mapLabel: "homelab"
 isHost: true
 aliases: ["/posts/proxmox-homelab/"]
+diagram:
+  src: "diagram-homelab.webp"
+  alt: "홈랩 구성도"
+  oneline: "미니PC 한 대에 VM 8대(2대 중지)와 LXC 1대를 올려, 공유기 포트를 하나도 열지 않고 서비스 6개를 공개하고 관리는 Tailscale로만 접속합니다."
 brief:
   why: "AWS에서 매니지드 서비스가 대신 해주던 서버, 네트워크, 접속 관리, 배포를 직접 구성해보면서 그 서비스들이 무엇을 대신하는지 확인하려고 시작했습니다."
   did:
@@ -52,11 +56,5 @@ steps:
 next: "정전 후 자동 부팅을 BIOS에서 켜고, 외부에 열린 포트(3000·9090·8000)를 127.0.0.1로 묶고, careernavi Guest Agent를 켠 뒤(11/16 발표 이후), 알림을 메일이나 메신저로 보내도록 붙이고 k3s로 서비스를 옮길 계획입니다."
 draft: false
 ---
-
-## 개요
-
-![홈랩 구성도 (눌러서 크게 보기)](diagram-homelab.webp)
-
-최종 목표는 코드를 push하면 홈서버의 서비스까지 자동으로 갱신되는 구조입니다. 지금은 4단계(도메인·HTTPS 외부 공개), 7단계(통합 모니터링), 8단계(운영 점검)를 마쳤고, 5·6단계(k3s, 자동 배포)가 남았습니다.
 
 <!-- 작성 틀: 선택한 이유 / 배운 점(호스트·VM별) 은 직접 작성. 서버별 배운 점은 front matter servers.*.learn 에 넣으면 펼치기 칸에 표시됨 -->
