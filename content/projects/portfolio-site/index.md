@@ -11,6 +11,10 @@ weight: 3
 mapLabel: "vm 100"
 runsOn: "homelab"
 here: true
+diagram:
+  src: "diagram-portfolio.webp"
+  alt: "사이트 배포 흐름과 챗봇 구성"
+  oneline: "Markdown 파일 하나만 추가하면 반영되는 정적 사이트를 홈랩에서 운영하고, 홈랩 AI 게이트웨이에 연결된 챗봇을 붙였습니다."
 brief:
   why: "만든 것과 겪은 문제를 한곳에 쌓아두고, 그 사이트도 홈랩 서버에서 운영하려고 만들었습니다."
   did:
