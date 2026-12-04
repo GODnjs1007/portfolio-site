@@ -2,7 +2,7 @@
 title: "MiCAL · 학사·학과·장학금 일정 통합 캘린더"
 summary: "학교·학과 학사일정, 장학금, 비교과, 공모전, 런어스 과제처럼 여러 홈페이지에 흩어진 일정을 한 캘린더로 모아 보여주는 웹 서비스입니다. 웹프로그래밍 5인 조별 과제로 백엔드·DB·서버를 맡았고, 홈랩 VM 105에서 calendar.ihaewon.com으로 공개했습니다."
 role: "조원 · 백엔드·DB·서버"
-status: "1차 기획 제출 · 2차 구현 완료"
+status: "12.3 발표 · 서비스 운영 중"
 live:
   url: "https://calendar.ihaewon.com/demo/"
   label: "체험해 보기"
