@@ -46,6 +46,8 @@ draft: false
 
 ## 개요
 
+![장애 기록: 자동 수집이 7일 동안 멈춘 걸 몰랐던 일 (눌러서 크게 보기)](diagram-incident.webp)
+
 ```plain text
 cron(10분마다) → probe.py → 1차 호출·재시도 대용 → Gemini API
                           → 동시 호출(전환 대용) → OpenAI API
