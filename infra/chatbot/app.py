@@ -7,6 +7,7 @@
   기다리지 않고 바로 Claude로 보낸다.
 - 질문 수 제한: 방문자(IP)당 하루 PER_IP_DAILY개, 사이트 전체 하루 GLOBAL_DAILY개.
 """
+import asyncio
 import json
 import os
 import re
@@ -30,6 +31,13 @@ MAX_INPUT = 300          # 질문 글자 수
 MAX_HISTORY = 6          # 이전 대화 몇 개까지 같이 보낼지
 MAX_TOKENS = 600         # 답 길이
 HEALTH_TTL = 15          # 헬스체크 결과를 몇 초 동안 재사용할지
+RESULT_TTL = 600         # 페이지를 옮긴 방문자가 답을 다시 받아갈 수 있는 시간(초)
+ID_RE = re.compile(r"^[A-Za-z0-9-]{8,64}$")
+
+# 질문 id → 답. 방문자가 답을 기다리다 다른 페이지로 가도 서버는 끝까지 받아 두고,
+# 새 페이지가 /api/chat/result/{id} 로 가져간다 (메모리에만 두고 10분 뒤 지움)
+RESULTS: dict = {}
+TASKS: set = set()  # 백그라운드 작업이 GC로 사라지지 않게 잡아 둠
 KST = timezone(timedelta(hours=9))
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -162,6 +170,20 @@ async def status(req: Request):
     return {"nodes": n, "remaining": max(remaining(client_ip(req)), 0), "limit": PER_IP_DAILY}
 
 
+@app.get("/api/chat/result/{qid}")
+async def result(qid: str):
+    r = RESULTS.get(qid)
+    if not ID_RE.match(qid) or not r:
+        return JSONResponse({"error": "not_found"}, 404)
+    return {k: r[k] for k in ("text", "node", "done", "sec", "error")}
+
+
+def sweep():
+    now = time.time()
+    for k in [k for k, v in RESULTS.items() if now - v["at"] > RESULT_TTL]:
+        RESULTS.pop(k, None)
+
+
 @app.post("/api/chat")
 async def chat(req: Request):
     try:
@@ -205,8 +227,16 @@ async def chat(req: Request):
         return JSONResponse({"error": "upstream", "status": upstream.status_code}, 502)
 
     answered_by = node_name(upstream.headers.get("x-litellm-model-api-base", ""))
+    qid = str(body.get("id", ""))
+    if not ID_RE.match(qid):
+        qid = f"anon-{time.time_ns()}"
+    sweep()
+    rec = RESULTS[qid] = {"text": "", "node": answered_by, "done": False, "sec": None, "error": False,
+                          "at": time.time()}
+    queue: asyncio.Queue = asyncio.Queue()
 
-    async def relay():
+    async def pump():
+        # 방문자 연결이 끊겨도(페이지 이동) 이 작업은 끝까지 돌아서 답을 RESULTS에 남긴다
         try:
             async for line in upstream.aiter_lines():
                 if not line.startswith("data: ") or line == "data: [DONE]":
@@ -216,12 +246,28 @@ async def chat(req: Request):
                 except (ValueError, KeyError, IndexError):
                     continue
                 if delta:
-                    yield delta
+                    rec["text"] += delta
+                    queue.put_nowait(delta)
+        except Exception:
+            rec["error"] = True
         finally:
             await upstream.aclose()
             await client.aclose()
+            rec.update(done=True, sec=round(time.time() - started, 1))
+            queue.put_nowait(None)
             print(json.dumps({"t": datetime.now(KST).isoformat(timespec="seconds"), "node": answered_by,
-                              "sec": round(time.time() - started, 1)}), flush=True)
+                              "sec": rec["sec"]}), flush=True)
+
+    task = asyncio.create_task(pump())
+    TASKS.add(task)
+    task.add_done_callback(TASKS.discard)
+
+    async def relay():
+        while True:
+            delta = await queue.get()
+            if delta is None:
+                break
+            yield delta
 
     return StreamingResponse(relay(), media_type="text/plain; charset=utf-8", headers={
         "X-Answered-By": answered_by, "X-Remaining": str(left), "Cache-Control": "no-store",

@@ -49,7 +49,11 @@
   var launch=$('chat-launch'),panel=$('chat-panel'),log=$('chat-log'),form=$('chat-form'),input=$('chat-input'),send=$('chat-send');
   if(!launch||!window.fetch)return;
   launch.hidden=false;document.body.classList.add('has-chat');setTimeout(function(){launch.classList.add('quiet')},6000);
-  var history=[],busy=false;
+  // 대화는 sessionStorage에 남겨서 다른 페이지로 가도 이어진다 (탭을 닫으면 사라짐)
+  var KEY='ihw-chat-v1',st={open:false,items:[],history:[],pending:null},busy=false;
+  try{var saved=JSON.parse(sessionStorage.getItem(KEY)||'null');if(saved&&saved.items)st=saved}catch(e){}
+  function save(){try{sessionStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  var leaving=false;addEventListener('pagehide',function(){leaving=true});addEventListener('beforeunload',function(){leaving=true});
 
   function status(){
     fetch('/api/chat/status').then(function(r){return r.json()}).then(function(s){
@@ -59,7 +63,8 @@
       $('chat-fb').hidden=any;$('chat-left').textContent=s.remaining+' / '+s.limit;
     }).catch(function(){});
   }
-  function open(o){panel.hidden=!o;launch.setAttribute('aria-expanded',o?'true':'false');if(o){status();input.focus()}else launch.focus()}
+  function open(o,quiet){panel.hidden=!o;launch.setAttribute('aria-expanded',o?'true':'false');st.open=o;save();
+    if(o){status();if(!quiet)input.focus()}else if(!quiet)launch.focus()}
   launch.addEventListener('click',function(){open(panel.hidden)});
   $('chat-close').addEventListener('click',function(){open(false)});
   panel.addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
@@ -67,13 +72,42 @@
   function bubble(cls,text){var p=document.createElement('p');p.className='chat-msg '+cls;p.textContent=text;var box=p;
     if(cls==='ai'){box=document.createElement('div');box.className='chat-row-ai';var a=document.createElement('span');a.className='chat-mini';a.appendChild($('chat-mini').content.cloneNode(true));box.appendChild(a);box.appendChild(p)}
     log.appendChild(box);log.scrollTop=log.scrollHeight;return p}
+  function finish(out,txt,node,sec){
+    out.classList.remove('wait');out.textContent=clean(txt);
+    var after=out.parentNode,ls=links(txt);
+    if(ls.length){var nav=document.createElement('div');nav.className='chat-links';ls.slice(0,3).forEach(function(u){var a=document.createElement('a');a.href=u;a.textContent=PAGES[u]+' '+OPEN;nav.appendChild(a)});after.after(nav);after=nav}
+    if(node){var m=document.createElement('p');m.className='chat-by';m.textContent=L.by+': '+(L.node[node]||node)+' · '+sec+'s';after.after(m)}
+    log.scrollTop=log.scrollHeight}
+  function fail(out,k){out.classList.remove('wait');out.classList.add('err');out.textContent=L.err[k]||L.err.upstream}
+  function done(){panel.classList.remove('busy');busy=false;send.disabled=false;log.scrollTop=log.scrollHeight}
+  function record(q,txt,node,sec){
+    st.items.push({who:'ai',text:txt,node:node,sec:sec});st.pending=null;
+    st.history.push({role:'user',content:q},{role:'assistant',content:txt});st.history=st.history.slice(-6);save()}
+
+  // 이전 페이지에서 나눈 대화 다시 그리기
+  if(st.items.length){var h0=panel.querySelector('.chat-how');if(h0)h0.remove()}
+  st.items.forEach(function(it){if(it.who==='me')bubble('me',it.text);else if(it.err)fail(bubble('ai',''),it.err);else finish(bubble('ai',''),it.text,it.node,it.sec)});
+  if(st.open)open(true,true);
+
+  // 답을 기다리는 중에 페이지를 옮겼으면, 서버에 남아 있는 답을 받아온다
+  function poll(p,out,tries){
+    fetch('/api/chat/result/'+p.id).then(function(r){if(!r.ok)throw 'upstream';return r.json()}).then(function(j){
+      if(j.done){if(j.error)throw 'upstream';finish(out,j.text,j.node,j.sec);record(p.q,j.text,j.node,j.sec);done();return}
+      if(j.text){out.classList.remove('wait');out.textContent=clean(j.text)}
+      if(tries>80)throw 'upstream';setTimeout(function(){poll(p,out,tries+1)},1500);
+    }).catch(function(k){fail(out,k);st.items.push({who:'ai',err:'upstream'});st.pending=null;save();done()});
+  }
+  if(st.pending){busy=true;send.disabled=true;panel.classList.add('busy');var po=bubble('ai',L.wait+'…');po.classList.add('wait');poll(st.pending,po,0)}
+
   function ask(q){
     q=q.trim();if(!q||busy)return;busy=true;send.disabled=true;
     var h=panel.querySelector('.chat-how');if(h)h.remove();
     bubble('me',q);input.value='';
+    var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
+    st.items.push({who:'me',text:q});st.pending={id:id,q:q};save();
     var out=bubble('ai',L.wait+'…');out.classList.add('wait');panel.classList.add('busy');
     var t0=Date.now(),node='';
-    fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,history:history})})
+    fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,history:st.history,id:id})})
     .then(function(r){
       if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){
         var k=j.error==='limit'?(j.scope==='global'?'global':'limit'):(j.error==='too_long'?'too_long':'upstream');throw k});
@@ -83,14 +117,9 @@
       return(function pump(){return rd.read().then(function(c){
         if(c.done)return txt;txt+=dec.decode(c.value,{stream:true});out.textContent=clean(txt);log.scrollTop=log.scrollHeight;return pump()})})();
     })
-    .then(function(txt){
-      history.push({role:'user',content:q},{role:'assistant',content:txt});history=history.slice(-6);
-      var ls=links(txt);if(ls.length){var nav=document.createElement('div');nav.className='chat-links';ls.slice(0,3).forEach(function(u){var a=document.createElement('a');a.href=u;a.textContent=PAGES[u]+' '+OPEN;nav.appendChild(a)});out.parentNode.after(nav)}
-      var m=document.createElement('p');m.className='chat-by';
-      m.textContent=L.by+': '+(L.node[node]||node)+' · '+((Date.now()-t0)/1000).toFixed(1)+'s';(out.parentNode.nextElementSibling&&out.parentNode.nextElementSibling.className==='chat-links'?out.parentNode.nextElementSibling:out.parentNode).after(m);
-    })
-    .catch(function(k){out.classList.remove('wait');out.classList.add('err');out.textContent=L.err[k]||L.err.upstream})
-    .then(function(){panel.classList.remove('busy');busy=false;send.disabled=false;log.scrollTop=log.scrollHeight});
+    .then(function(txt){var sec=((Date.now()-t0)/1000).toFixed(1);finish(out,txt,node,sec);record(q,txt,node,sec)})
+    .catch(function(k){if(leaving)return;if(typeof k!=='string')k='upstream';fail(out,k);st.items.push({who:'ai',err:k});st.pending=null;save()})
+    .then(function(){if(!leaving)done()});
   }
   form.addEventListener('submit',function(e){e.preventDefault();ask(input.value)});
   input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(input.value)}});
