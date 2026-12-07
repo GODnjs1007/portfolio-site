@@ -1,23 +1,121 @@
 {{ define "main" }}
-{{ $about := site.GetPage "/about" }}
-<div class="sheet">
-  <section class="cover">
-    <div class="cover-text">
-      <h1>{{ i18n "homeIntro" }}</h1>
-      <p>{{ i18n "homeIntroSub" }}</p>
-      <p class="cover-go"><a class="btn" href="#h-map">{{ i18n "homeGoMap" }}</a><a href="{{ "/notes/" | relURL }}">{{ i18n "homeGoNotes" }}</a></p>
+{{- /* 홈: 한 화면에 "무엇을 했고 어디까지 왔는지". 숫자·스택·진행 상황은 content/_index.md,
+     대표 사례는 각 프로젝트 front matter의 case, VM 목록은 homelab의 servers.vms에서 가져온다.
+     전체 프로젝트 지도는 /projects/ 에 있다 */ -}}
+{{- $about := site.GetPage "/about" -}}
+{{- $homelab := site.GetPage "/projects/homelab" -}}
+{{- $projects := where (where site.RegularPages "Section" "projects") "Draft" false -}}
+{{- $cases := sort (where $projects "Params.case" "!=" nil) "Params.case.n" -}}
+<div class="home">
+
+<section class="h-hero">
+  <div class="h-hero-text">
+    <p class="h-eyebrow"><span class="h-dot" aria-hidden="true"></span>{{ i18n "homeLive" }}</p>
+    <h1>{{ i18n "homeHead1" }}<br><em>{{ i18n "homeHead2" }}</em></h1>
+    <p class="h-lead">{{ i18n "homeLead" }}</p>
+    <p class="h-go">
+      <a class="h-btn h-btn-p" href="#h-cases">{{ i18n "homeGoCases" }} <span aria-hidden="true">↓</span></a>
+      <a class="h-btn" href="{{ "/projects/" | relURL }}">{{ i18n "homeGoMap" }}</a>
+      {{ with site.Params.github }}<a class="h-btn" href="{{ . }}">GitHub</a>{{ end }}
+    </p>
+  </div>
+
+  <div class="h-topo h-beam" role="img" aria-label="{{ i18n "homeTopoAlt" }}">
+    <svg width="600" height="440" viewBox="0 0 600 440" aria-hidden="true">
+      <path d="M 80 74 V 150" class="w"/><path d="M 140 172 H 190" class="w"/>
+      <path d="M 80 330 V 294" class="w ts"/><path d="M 140 272 H 190" class="w ts"/>
+    </svg>
+    <span class="h-node" style="top:30px">{{ i18n "homeVisitor" }}</span>
+    <span class="h-node cf" style="top:150px">Cloudflare</span>
+    <span class="h-node tsn" style="top:250px">Tailscale</span>
+    <span class="h-node" style="top:330px">{{ i18n "homeMe" }}</span>
+    <div class="h-host"></div>
+    {{ with $homelab }}
+    <p class="h-host-label">pve · Proxmox · {{ i18n "homeMiniPC" }}</p>
+    <ul class="h-vms">
+      {{ range $i, $v := .Params.servers.vms }}
+      <li style="--i:{{ $i }}"{{ if $v.off }} class="off"{{ end }}><span><i aria-hidden="true"></i>{{ replace $v.id "VM " "" }} {{ $v.name }}</span><small>{{ if $v.off }}{{ i18n "homeVmOff" }}{{ else if $v.here }}{{ i18n "homeVmHere" }}{{ else }}{{ i18n "homeVmOn" }}{{ end }}</small></li>
+      {{ end }}
+    </ul>
+    {{ end }}
+    <span class="h-pk p1"></span><span class="h-pk p2"></span><span class="h-pk p3"></span>
+  </div>
+</section>
+
+{{ with .Params.stack }}
+<div class="h-marquee" aria-label="{{ i18n "homeStack" }}">
+  <div class="h-track">{{ range . }}<span class="h-chip">{{ . }}</span>{{ end }}</div>
+  <div class="h-track" aria-hidden="true">{{ range . }}<span class="h-chip">{{ . }}</span>{{ end }}</div>
+</div>
+{{ end }}
+
+{{ with .Params.stats }}
+<div class="h-grid">
+  {{ range $i, $s := . }}
+  <div class="h-card h-stat" style="--i:{{ $i }}">
+    {{ if $s.show }}<p class="h-num">{{ $s.show }}</p>{{ else }}<p class="h-num cu" style="--to:{{ $s.v }}" aria-label="{{ $s.v }}"></p>{{ end }}
+    <p class="h-k">{{ $s.k }}</p>
+  </div>
+  {{ end }}
+</div>
+{{ end }}
+
+<div class="h-sec"><h2 id="h-cases">{{ i18n "homeCases" }}</h2><p>{{ i18n "homeCasesSub" }}</p></div>
+<div class="h-grid h-cases">
+  {{ range $i, $p := $cases }}
+  {{ $c := .Params.case }}
+  {{ $img := "" }}{{ with .Params.diagram }}{{ with $p.Resources.Get .src }}{{ $img = . }}{{ end }}{{ end }}
+  <a class="h-card h-case{{ if eq $i 0 }} big h-beam{{ end }}" href="{{ .RelPermalink }}" style="--i:{{ add $i 4 }}">
+    <div class="h-case-text">
+      <p class="h-case-top">
+        {{ if $c.live }}<span class="h-tag"><span class="h-dot" aria-hidden="true"></span>{{ i18n "homeStillRunning" }}</span>
+        {{ else }}<span class="h-badge">{{ if $c.award }}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>{{ end }}{{ $c.badge }}</span>{{ end }}
+        <span class="h-idx">{{ $c.n }}</span>
+      </p>
+      <h3>{{ .Title }}</h3>
+      <dl class="h-pdr">
+        <dt>{{ i18n "homeProblem" }}</dt><dd>{{ $c.problem }}</dd>
+        <dt>{{ i18n "homeJudge" }}</dt><dd>{{ $c.judge }}</dd>
+        <dt class="r">{{ i18n "homeResult" }}</dt><dd>{{ $c.result }}</dd>
+      </dl>
+      {{ if eq $i 0 }}<span class="h-more">{{ i18n "homeMore" }} <span aria-hidden="true">→</span></span>{{ end }}
     </div>
-    {{ with $about }}{{ partial "title-block.html" . }}{{ end }}
-  </section>
+    {{ with $img }}{{ $s := .Resize (cond (eq $i 0) "900x webp" "400x webp") }}
+    <div class="h-img"><img src="{{ $s.RelPermalink }}" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="{{ $p.Params.diagram.alt }}" loading="lazy"></div>
+    {{ end }}
+  </a>
+  {{ end }}
+</div>
 
-  <section class="sheet-sec" aria-labelledby="h-map">
-    <div class="sec-head"><h2 id="h-map">{{ i18n "homeMap" }}</h2>
-      <p class="legend"><span>{{ i18n "legendProject" }}</span><span class="l-here">{{ i18n "legendHere" }}</span><span class="l-draft">{{ i18n "legendPreview" }}</span></p></div>
-    {{ partial "map.html" . }}
-  </section>
+{{ with .Params.lanes }}
+<div class="h-sec"><h2>{{ i18n "homeLanes" }}</h2><p>{{ i18n "homeLanesSub" }}</p></div>
+<div class="h-grid">
+  <div class="h-card h-lanes" style="--i:7">
+    <div class="done"><h3>{{ i18n "homeDone" }}</h3><ul>{{ range .done }}<li>{{ . }}</li>{{ end }}</ul></div>
+    <div class="run"><h3>{{ i18n "homeRunning" }}</h3><ul>{{ range .running }}<li>{{ . }}</li>{{ end }}</ul></div>
+    <div class="next"><h3>{{ i18n "homeNext" }}</h3><ul>{{ range .next }}<li>{{ . }}</li>{{ end }}</ul></div>
+  </div>
+</div>
+{{ end }}
 
-  {{ partial "learned-home.html" . }}
+<div class="h-sec"><h2>{{ i18n "homeOthers" }}</h2><a href="{{ "/projects/" | relURL }}">{{ i18n "homeGoMapAll" }} →</a></div>
+<ul class="h-others">
+  {{ range $projects.ByWeight }}{{ if not .Params.case }}{{ if not .Params.runsOn }}
+  <li><a class="h-chip" href="{{ .RelPermalink }}">{{ .Title }}{{ with .Params.award }}<span class="h-award" title="{{ . }}">★</span>{{ end }}</a></li>
+  {{ end }}{{ end }}{{ end }}
+</ul>
 
-  {{ with $about }}{{ partial "bom.html" . }}{{ end }}
+{{ with $about }}
+{{ $pr := .Params.profile }}
+<section class="h-card h-about" aria-label="{{ i18n "homeAbout" }}">
+  {{ with resources.Get "img/profile.jpg" }}{{ $s := .Resize "200x webp" }}<img src="{{ $s.RelPermalink }}" width="96" height="{{ div (mul $s.Height 96) $s.Width }}" alt="{{ i18n "profilePhotoAlt" }}">{{ end }}
+  <div>
+    <p class="h-name">{{ $pr.name }} <span>{{ $pr.role }}</span></p>
+    <ul>{{ range $pr.facts }}<li>{{ .value }}</li>{{ end }}</ul>
+  </div>
+  <p class="h-go"><a class="h-btn h-btn-p" href="{{ .RelPermalink }}">{{ i18n "homeAboutLink" }}</a></p>
+</section>
+{{ end }}
+
 </div>
 {{ end }}

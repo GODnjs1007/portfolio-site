@@ -54,6 +54,12 @@ steps:
   - { name: "통합 모니터링 (먼저 진행)", status: "완료", note: "homelab-07-monitoring" }
   - { name: "홈랩 운영 점검", status: "완료", note: "homelab-08-ops-check" }
 next: "정전 후 자동 부팅을 BIOS에서 켜고, 외부에 열린 포트(3000·9090·8000)를 127.0.0.1로 묶고, careernavi Guest Agent를 켠 뒤(11/16 발표 이후), 알림을 메일이나 메신저로 보내도록 붙이고 k3s로 서비스를 옮길 계획입니다."
+case:
+  n: "01"
+  live: true
+  problem: "팀 프로젝트 서버 여러 개를 집에서 공개해야 하는데, 공유기 포트를 열면 외부에 그대로 노출됨"
+  judge: "공개는 Cloudflare Tunnel, 관리는 Tailscale로만. SSH는 키 인증, 비밀번호 로그인 차단"
+  result: "포트 0개 개방으로 서비스 6개 공개 · Prometheus로 서버 4대 UP 확인"
 draft: false
 ---
 
