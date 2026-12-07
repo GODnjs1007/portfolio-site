@@ -17,9 +17,9 @@
 <meta property="og:image:height" content="{{ .Height }}">
 <meta name="twitter:card" content="summary_large_image">{{ end }}
 <link rel="canonical" href="{{ .Permalink }}">
-<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-<link rel="icon" href="{{ "favicon-32.png" | relURL }}" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}?v=2" type="image/svg+xml">
+<link rel="icon" href="{{ "favicon-32.png" | relURL }}?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}?v=2">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
