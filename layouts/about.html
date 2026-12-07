@@ -1,12 +1,11 @@
 {{ define "main" }}
-{{- /* 이력서 PDF: 이 페이지를 인쇄용 스타일로 바꿔 브라우저의 "PDF로 저장"을 띄운다. ?print=1 로 오면 바로 띄운다 */ -}}
 {{ $notes := where site.RegularPages "Section" "notes" }}
 {{ $ts := 0 }}{{ range $notes }}{{ with .Params.troubleshooting }}{{ $ts = add $ts (len .) }}{{ end }}{{ end }}
 {{ $projects := where (where (where site.RegularPages "Section" "projects") "Draft" false) "Params.preview" "!=" true }}
 <section class="intro">
   <h1>{{ .Title }}</h1>
   <p>{{ .Params.intro }}</p>
-  <p class="resume-go"><button type="button" class="resume-btn" id="resume-btn" hidden>{{ i18n "resumePdf" }}</button><span class="resume-hint">{{ i18n "resumeHint" }}</span></p>
+  <p class="resume-go"><a class="resume-btn" href="{{ "/resume/" | relURL }}">{{ i18n "resumePdf" }}</a><span class="resume-hint">{{ i18n "resumeLinkHint" }}</span></p>
 </section>
 <div class="about-page">
   {{ partial "profile-card.html" (dict "page" . "detail" true) }}
@@ -42,9 +41,4 @@
     <p class="links" style="display:flex;gap:20px;font-weight:700">{{ range .Params.links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</p>
   </section>
 </div>
-<script>
-(function(){var b=document.getElementById('resume-btn');if(!b||!window.print)return;b.hidden=false;
-b.addEventListener('click',function(){window.print()});
-if(/[?&]print=1/.test(location.search)){setTimeout(function(){window.print()},400)}})();
-</script>
 {{ end }}

@@ -1,0 +1,61 @@
+{{ define "main" }}
+{{- /* A4 한 장 이력서. 소개(about)의 profile과 프로젝트의 case를 모아 보여주고, 버튼은 브라우저 인쇄로 PDF 저장.
+     ?print=1 로 오면 바로 인쇄 창을 띄운다 */ -}}
+{{- $about := site.GetPage "/about" -}}
+{{- $pr := $about.Params.profile -}}
+{{- $projects := where (where site.RegularPages "Section" "projects") "Draft" false -}}
+{{- $cases := sort (where $projects "Params.case" "!=" nil) "Params.case.n" -}}
+<p class="resume-go cv-go"><button type="button" class="resume-btn" id="resume-btn" hidden>{{ i18n "resumeSave" }}</button><span class="resume-hint">{{ i18n "resumeHint" }}</span></p>
+<article class="cv">
+  <header class="cv-head">
+    {{ with resources.Get "img/profile.jpg" }}{{ $s := .Resize "240x webp q85" }}<img src="{{ $s.RelPermalink }}" width="84" height="{{ div (mul $s.Height 84) $s.Width }}" alt="{{ i18n "profilePhotoAlt" }}">{{ end }}
+    <div>
+      <h1>{{ $pr.name }} <span>{{ $pr.role }}</span></h1>
+      <p class="cv-line">{{ .Params.headline }}</p>
+      <p class="cv-contact"><a href="{{ site.BaseURL }}">{{ strings.TrimSuffix "/" (strings.TrimPrefix "https://" site.BaseURL) }}</a>{{ with site.Params.github }} · <a href="{{ . }}">{{ strings.TrimPrefix "https://" . }}</a>{{ end }}</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>{{ i18n "cvCases" }}</h2>
+    {{ range $cases }}{{ $c := .Params.case }}
+    <div class="cv-case">
+      <h3><a href="{{ .Permalink }}">{{ .Title }}</a>{{ with $c.badge }} <small>{{ . }}</small>{{ end }}</h3>
+      <dl><dt>{{ i18n "homeProblem" }}</dt><dd>{{ $c.problem }}</dd><dt>{{ i18n "homeJudge" }}</dt><dd>{{ $c.judge }}</dd><dt>{{ i18n "homeResult" }}</dt><dd>{{ $c.result }}</dd></dl>
+    </div>
+    {{ end }}
+  </section>
+
+  <div class="cv-cols">
+    <section>
+      <h2>{{ i18n "cvSkills" }}</h2>
+      <ul class="cv-skills">{{ range $pr.stack }}<li><b>{{ .group }}</b> {{ range $i, $it := .items }}{{ if $i }}, {{ end }}{{ $it.n }}{{ end }}</li>{{ end }}</ul>
+    </section>
+    <section>
+      <h2>{{ i18n "cvEdu" }}</h2>
+      <ul class="cv-list">{{ range $pr.facts }}<li>{{ .value }}</li>{{ end }}</ul>
+    </section>
+  </div>
+
+  <section>
+    <h2>{{ i18n "cvActs" }}</h2>
+    <ul class="cv-list cv-dated">{{ range $pr.activities }}<li><time>{{ .period }}</time><span><b>{{ .title }}</b> · {{ .note }}</span></li>{{ end }}</ul>
+  </section>
+
+  <div class="cv-cols">
+    <section>
+      <h2>{{ i18n "aboutAwards" }}</h2>
+      <ul class="cv-list cv-dated">{{ range $pr.awards }}<li><time>{{ .period }}</time><span>{{ .title }}</span></li>{{ end }}</ul>
+    </section>
+    <section>
+      <h2>{{ i18n "aboutPapers" }}</h2>
+      <ul class="cv-list cv-dated">{{ range $pr.papers }}<li><time>{{ .period }}</time><span>{{ .title }}</span></li>{{ end }}</ul>
+    </section>
+  </div>
+</article>
+<script>
+(function(){var b=document.getElementById('resume-btn');if(!b||!window.print)return;b.hidden=false;
+b.addEventListener('click',function(){window.print()});
+if(/[?&]print=1/.test(location.search)){setTimeout(function(){window.print()},400)}})();
+</script>
+{{ end }}
