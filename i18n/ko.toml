@@ -361,3 +361,7 @@ other = "운영 중"
 other = "다음"
 [homeOthers]
 other = "그 밖의 프로젝트"
+[resumePdf]
+other = "이력서 PDF"
+[resumeHint]
+other = "누르면 인쇄 창이 열려요. 대상에서 'PDF로 저장'을 고르면 됩니다."

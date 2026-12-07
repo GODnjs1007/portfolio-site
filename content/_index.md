@@ -1,11 +1,11 @@
 ---
 title: "홈"
-# 홈 첫 화면 숫자. 실제 기록에 있는 숫자만 둔다
+# 홈 첫 화면 숫자. 실제 기록에 있는 숫자만 둔다. auto: projects 는 공개 프로젝트 수를 자동으로 센다
 stats:
   - { v: 6, k: "운영 중인 서비스" }
-  - { v: 0, k: "공유기 포트 개방" }
-  - { v: 1528, k: "API 장애 실측 건수", show: "1,528" }
-  - { v: 3, k: "학회 논문" }
+  - { v: 0, k: "외부에 연 포트" }
+  - { auto: "projects", k: "공개 프로젝트" }
+  - { v: 3, k: "학회 논문 (2편 수상)" }
 # 흐르는 띠에 나오는 기술
 stack: ["Proxmox VE", "Ubuntu Server", "Docker", "Nginx", "Cloudflare Tunnel", "Tailscale", "Prometheus", "Grafana", "Redis Streams", "MQTT", "AWS", "Terraform", "cron"]
 # 어디까지 했나: 완료 / 운영 중 / 다음
