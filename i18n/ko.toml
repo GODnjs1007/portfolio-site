@@ -305,3 +305,59 @@ other = "그림을 누르면 크게 볼 수 있어요"
 
 [briefFold]
 other = "자세히 · 왜 했는지 · 내가 한 일 · 확인한 결과"
+
+# 홈 (벤토 리디자인)
+[homeLive]
+other = "홈랩 서비스 6개 정상 운영 중"
+[homeHead1]
+other = "서버를 띄우고,"
+[homeHead2]
+other = "지켜보고, 고칩니다."
+[homeLead]
+other = "클라우드·인프라 운영 엔지니어를 준비하는 이해원입니다. 미니PC 한 대로 서비스를 운영하고, 부하테스트와 장애 기록으로 결과를 숫자로 남깁니다."
+[homeGoCases]
+other = "대표 사례 보기"
+[homeGoMapAll]
+other = "프로젝트 지도 전체 보기"
+[homeTopoAlt]
+other = "홈랩 구성: 방문자는 Cloudflare 터널을 거쳐 미니PC의 VM으로, 관리는 Tailscale로만 접속"
+[homeVisitor]
+other = "방문자"
+[homeMe]
+other = "나 (관리)"
+[homeMiniPC]
+other = "미니PC 1대"
+[homeVmOff]
+other = "중지"
+[homeVmOn]
+other = "운영 중"
+[homeVmHere]
+other = "이 사이트"
+[homeStack]
+other = "다뤄 본 기술"
+[homeCases]
+other = "대표 사례"
+[homeCasesSub]
+other = "문제 → 판단 → 결과, 실제 기록에 있는 숫자만"
+[homeStillRunning]
+other = "지금도 운영 중"
+[homeProblem]
+other = "문제"
+[homeJudge]
+other = "판단"
+[homeResult]
+other = "결과"
+[homeMore]
+other = "자세히 보기"
+[homeLanes]
+other = "어디까지 했나"
+[homeLanesSub]
+other = "끝낸 것, 운영 중인 것, 다음 할 일"
+[homeDone]
+other = "완료"
+[homeRunning]
+other = "운영 중"
+[homeNext]
+other = "다음"
+[homeOthers]
+other = "그 밖의 프로젝트"
