@@ -16,7 +16,7 @@
     <p class="h-go">
       <a class="h-btn h-btn-p" href="#h-cases">{{ i18n "homeGoCases" }} <span aria-hidden="true">↓</span></a>
       <a class="h-btn" href="{{ "/projects/" | relURL }}">{{ i18n "homeGoMap" }}</a>
-      <a class="h-btn" href="{{ "/about/" | relURL }}?print=1">{{ i18n "resumePdf" }}</a>
+      <a class="h-btn" href="{{ "/resume/" | relURL }}">{{ i18n "resumePdf" }}</a>
     </p>
   </div>
 
@@ -34,7 +34,7 @@
     <p class="h-host-label">pve · Proxmox · {{ i18n "homeMiniPC" }}</p>
     <ul class="h-vms">
       {{ range $i, $v := .Params.servers.vms }}
-      <li style="--i:{{ $i }}"{{ if $v.off }} class="off"{{ end }}><span><i aria-hidden="true"></i>{{ replace $v.id "VM " "" }} {{ $v.name }}</span><small>{{ if $v.off }}{{ i18n "homeVmOff" }}{{ else if $v.here }}{{ i18n "homeVmHere" }}{{ else }}{{ i18n "homeVmOn" }}{{ end }}</small></li>
+      <li style="--i:{{ $i }}"{{ if $v.off }} class="off"{{ end }}><span><i aria-hidden="true"></i>{{ replace (replace $v.id "VM " "") "LXC " "" }} {{ $v.name }}</span><small>{{ if $v.off }}{{ i18n "homeVmOff" }}{{ else if $v.here }}{{ i18n "homeVmHere" }}{{ else }}{{ i18n "homeVmOn" }}{{ end }}</small></li>
       {{ end }}
     </ul>
     {{ end }}
@@ -114,7 +114,7 @@
     <p class="h-name">{{ $pr.name }} <span>{{ $pr.role }}</span></p>
     <ul>{{ range $pr.facts }}<li>{{ .value }}</li>{{ end }}</ul>
   </div>
-  <p class="h-go"><a class="h-btn h-btn-p" href="{{ .RelPermalink }}?print=1">{{ i18n "resumePdf" }}</a><a class="h-btn" href="{{ .RelPermalink }}">{{ i18n "homeAboutLink" }}</a></p>
+  <p class="h-go"><a class="h-btn h-btn-p" href="{{ "/resume/" | relURL }}">{{ i18n "resumePdf" }}</a><a class="h-btn" href="{{ .RelPermalink }}">{{ i18n "homeAboutLink" }}</a></p>
 </section>
 {{ end }}
 

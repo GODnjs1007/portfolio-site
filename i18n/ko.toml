@@ -365,3 +365,15 @@ other = "그 밖의 프로젝트"
 other = "이력서 PDF"
 [resumeHint]
 other = "누르면 인쇄 창이 열려요. 대상에서 'PDF로 저장'을 고르면 됩니다."
+[resumeSave]
+other = "PDF로 저장"
+[cvCases]
+other = "대표 사례"
+[cvSkills]
+other = "기술"
+[cvEdu]
+other = "학력·교육"
+[cvActs]
+other = "활동"
+[resumeLinkHint]
+other = "A4 한 장으로 정리한 이력서를 PDF로 받을 수 있어요."
