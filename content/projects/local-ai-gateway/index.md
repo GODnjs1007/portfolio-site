@@ -27,10 +27,10 @@ brief:
     - "로컬 모델 비교 (커리어 내비 공고 역량 추출, Claude Sonnet 5.5 기준): 맥북 qwen3.5:9b 평균 24.5초 · 원문 일치 95% · 필수/우대 일치 87%, 데스크톱 qwen3:8b 35.0초 · 100% · 76%, Claude 5.4~6.5초"
     - "자동 전환: 맥북 Ollama가 꺼진 상태에서 요청하면 0.35초 만에 데스크톱이 답함 (헬스체크 적용 전에는 약 30초 대기)"
 steps:
-  - { name: "연산 노드 구축 (데스크톱 재부팅 자동 시작 확인만 남음)", status: "완료" }
-  - { name: "맥북 추론 엔진 선정 (Ollama 유지)", status: "완료" }
-  - { name: "AI 게이트웨이 구축 (LiteLLM·노드 3개·자동 전환·헬스체크 완료, Open WebUI 남음)", status: "진행 중" }
-  - { name: "실서비스 적용 (로컬 모델 비교 완료 → 사이트 챗봇 → 커리어 내비 연결 → Grafana)", status: "진행 중" }
+  - { name: "연산 노드 구축 (데스크톱 재부팅 자동 시작 확인만 남음)", status: "완료", note: "localai-01-nodes" }
+  - { name: "맥북 추론 엔진 선정 (Ollama 유지)", status: "완료", note: "localai-02-engine" }
+  - { name: "AI 게이트웨이 구축 (LiteLLM·노드 3개·자동 전환·헬스체크 완료, Open WebUI 남음)", status: "진행 중", note: "localai-03-gateway" }
+  - { name: "실서비스 적용 (로컬 모델 비교 완료 → 사이트 챗봇 → 커리어 내비 연결 → Grafana)", status: "진행 중", note: "localai-04-service" }
 next: "커리어 내비 공고 역량 추출을 게이트웨이로 옮기고, Open WebUI와 Grafana(노드별 요청 수·응답 시간·전환 횟수)를 붙입니다."
 draft: false
 ---
