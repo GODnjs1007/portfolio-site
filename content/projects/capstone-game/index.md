@@ -2,7 +2,8 @@
 title: "Frozen Stiff · 융합캡스톤디자인 게임"
 summary: "팀 게임 프로젝트 Frozen Stiff에서 게임 로직 밖의 인프라를 맡았습니다. 멀티플레이 접속 솔루션 검증, 플레이 기록 수집 서버, 빌드·배포 자동화가 범위입니다."
 role: "팀원 · 게임 밖 인프라"
-status: "진행 중"
+status: "12.7 최종 발표 · 종료"
+done: true
 category: "서비스"
 stack: ["Godot 4.6", "GodotSteam", "Steamworks", "FastAPI", "Python", "systemd", "Cloudflare Tunnel"]
 period: "2026 2학기"
@@ -11,6 +12,7 @@ alsoOn:
   host: "homelab"
   via: "서버"
   label: "vm 106"
+  off: true
   title: "플레이 기록 수집 서버"
 weight: 26
 diagram:
@@ -36,8 +38,9 @@ steps:
   - { name: "GodotSteam 검증", status: "완료", note: "capstone-01-godotsteam" }
   - { name: "플레이 기록 수집 서버", status: "완료", note: "capstone-02-telemetry" }
   - { name: "플레이 기록 서버 개선 1차", status: "완료", note: "capstone-03-playlog-upgrade" }
-  - { name: "빌드·배포 자동화", status: "예정" }
-next: "다음은 빌드·배포 자동화입니다."
+  - { name: "플레이테스트 운영 지원·최종 보고 (1·2회차, 2회차 전송 831건 전부 정상 처리)", status: "완료" }
+  - { name: "빌드·배포 자동화", status: "이번 학기 미진행" }
+next: "1·2회차 플레이테스트 동안 수집 서버를 운영했고, 12.7 최종 발표로 학기를 마쳤습니다. 빌드·배포 자동화는 Steamworks 등록이 늦어져 진행하지 못했습니다. 수집 서버(VM 106)는 기록을 팀에 넘기고 종료했습니다."
 draft: false
 ---
 
