@@ -3,8 +3,8 @@ title: "커리어 내비 3단계 · 웹 서비스 MVP"
 date: 2026-10-31
 projects: ["career-navi"]
 step: 3
-summary: "(진행 중) 팀원 엔진을 서버에 연결하고, 계획서 그림 3 수준의 진단 리포트 화면(적합도·역량 카드·What-If·학기별 로드맵)을 만든다. Claude API 비용이 새지 않게 서버를 잠근다."
-tags: ["FastAPI", "React", "보안", "진행 중"]
+summary: "팀원 엔진을 서버에 연결하고 진단 리포트 화면(적합도·역량 카드·What-If·로드맵)을 만들었다. Claude API 비용이 새지 않게 서버를 잠그고, 직무 선택·파일 업로드 입력, 페이지 나누기·관리자·역량 레이더, AI 티를 걷어낸 디자인 개편까지 붙였다."
+tags: ["FastAPI", "React", "보안", "Nginx"]
 draft: false
 ---
 
@@ -285,15 +285,118 @@ docker run --rm -v ~/career-navi/frontend:/app -w /app node:22 sh -c "npm instal
 docker restart web
 ```
 
+## C. 입력 확장: 직무 선택·파일 업로드 (11/6~8)
+
+- 팀원 엔진 PR #15~#29 서버 반영 : `git pull` → `docker restart api` → 워밍업 로그 확인
+  - 점수 규칙 변경 : 필수 70% · 우대·직무 30% 묶음, 필수 미충족은 점수와 따로 표시
+- `docker logs api | grep warmup`이 안 걸러짐 → 서버 로그는 stderr로 나오는데 파이프는 stdout만 넘김. `2>&1`로 해결
+
+### 입력 라우트 (PR #30)
+
+- `/api/diagnose`는 그대로 두고, 파일·직무 선택을 **텍스트로 바꿔 입력칸에 채워주는 라우트**만 추가 → 진단 경로가 하나로 유지됨
+
+| 라우트 | 하는 일 |
+| --- | --- |
+| `GET /api/roles` | 직무 목록 (`ready=false`면 준비 중) |
+| `GET /api/roles/{role}/posting` | 직무 대표 공고 텍스트 |
+| `POST /api/posting-file` | 공고 PDF·이미지 → 텍스트 |
+| `POST /api/experience-file` | 이력서 PDF·워드·이미지 → 텍스트 (저장 안 함) |
+
+```py
+async def _read_file(file: UploadFile, reader, label: str) -> dict:
+    data = await file.read()
+    try:
+        text = reader(data, file.content_type or "")
+    except ValueError as e:                   # 형식·크기·공고 아님
+        raise HTTPException(400, str(e))
+    except Exception:                         # Claude API 실패 등
+        log.exception("%s 실패", label)
+        raise HTTPException(502, "파일을 읽는 중 문제가 생겼어요.")
+    if len(text) > TEXT_LIMIT_FILE:           # 6,000자 초과
+        raise HTTPException(400, "파일 내용이 너무 길어요.")
+    return {"text": text}
+```
+
+- 파일 읽기도 Claude API를 써서 진단처럼 횟수 제한. 직무 목록·대표 공고는 제한 없음
+- 입력 상한 : 직접 입력 3,000자, 파일에서 읽은 텍스트 6,000자
+
+### Nginx 업로드 한도
+
+- Nginx 기본 한도 1MB라 큰 이력서 PDF가 엔진까지 못 감(413) → `client_max_body_size 10m`
+- `docker exec web nginx -t`로 문법 검사 먼저 → `docker restart web` (틀린 채 재시작하면 사이트 전체가 죽음)
+
+### 입력 화면 (PR #31)
+
+- 직무 버튼 : 누르면 대표 공고가 공고 칸에 채워짐
+- 칸마다 "파일로 올리기", 글자 수 표시, 추천 1·2순위 배지와 수강신청 실패 시 대안 학기
+- 확인 : 백엔드 대표 공고 + 예시 경험 → 31%, 필수 미충족 4개 / 내 이력서 PDF → 5,629자로 채워짐
+
+## E. 프론트 개편 · 관리자 · 개인화 화면 (11/9, PR #41)
+
+### 페이지 나누기
+
+- 한 파일(`App.jsx` 약 940줄)에 몰려 있던 화면을 페이지로 나눔
+
+| 주소 | 페이지 |
+| --- | --- |
+| `/` | 홈 (새 진단 + 최근 진단) |
+| `/diagnose` | 입력 (단계형) |
+| `/result` | 결과 리포트 |
+| `/history` | 내 기록 (성장 그래프 + 저장한 진단) |
+| `/login` · `/signup` · `/account` | 로그인 · 회원가입 · 비밀번호 변경 |
+| `/admin` | 관리자 |
+| `/demo` | 체험 (QR용) |
+
+```javascript
+// 라이브러리 없이 주소만 보고 페이지를 고르는 작은 라우터
+export function go(path) {
+  window.history.pushState(null, '', path)
+  window.dispatchEvent(new PopStateEvent('popstate'))
+}
+```
+
+### 첫 화면 로그인 · 비회원 기록
+
+- 아이디·비번 → 구글 → 카카오 → **비회원으로 하기**
+- 비회원 진단은 **이력서 문장을 빼고** 브라우저(localStorage)에 저장 → 로그인하면 계정으로 옮길지 물음 (기존 `POST /api/diagnoses`로 하나씩)
+
+### 관리자 · 비밀번호 변경
+
+- 관리자 = `.env`의 `ADMIN_USERNAMES`에 적은 아이디 계정. 화면·API로는 관리자가 될 방법 없음
+- 관리자 페이지 : 회원 수·가입 방식별 수·저장된 진단 수, 계정 삭제. 진단 **내용**은 관리자도 안 봄
+- 비밀번호 변경 : 지금 비밀번호 확인 → 저장 → 다른 기기 세션은 끊고 지금 기기는 유지
+
+### 개인화 화면
+
+- 역량 레이더 : 공고가 요구하는 모양 vs 내 모양, 추천을 체크하면 충족으로 바꾼 모양 (What-If). 차트 라이브러리 없이 SVG `polygon`
+- 다른 직무와 비교 : `POST /api/roles/compare` → 직무별 적합도 순
+- 성장 그래프 : 같은 공고를 2번 이상 진단하면 적합도 꺾은선 + 바뀐 역량 (역량 id가 진단마다 달라서 이름으로 맞춤)
+
+## F. 디자인 개편 (11/9 밤, PR #46~#63)
+
+- 문제 : 색만 바꿔서는 계속 어색했음. 원인은 화면 구성 자체가 「AI가 만든 서비스」 틀(남색 띠 + 점무늬, 큰 숫자 카드, 번호 카드 3개, 카드 옆 색줄)
+- 해결 : impeccable 스킬 검사기로 AI 티 패턴을 찾아 0건까지 걷어내고, 정석 위에 개성은 **지하철 노선도** 하나에만
+- 결과 화면이 「취업 노선」 하나로 합쳐짐 : 못 채운 역량 = 역, 추천을 고르면 도착역(목표 공고)에 가까워짐
+
+### 디자인 기준
+
+1. AI 티 검사 0건
+2. 글자 대비 4.5:1 이상 (WCAG AA), 다크모드도 같은 기준
+3. 색은 할 일이 있을 때만. 파랑은 버튼·선택, 빨강·노랑·초록은 상태에만
+4. 상태 = 색 + 글자 + 모양 (미충족 빈 원 / 부분충족 반 원 / 충족 꽉 찬 원)
+5. 개성은 한 군데에만
+
+### 고친 것
+
+- 부분충족 원이 갈색으로 보임 → 글자 색(`#A16207`, 4.9:1)과 그래픽 색(`#F5B400`, 3:1 기준)을 토큰으로 분리. WCAG 기준이 글자 4.5:1, 그래픽 3:1로 다름
+- 문의하기가 반응 없음 → `mailto:`는 메일 앱이 없으면 아무 일도 안 일어남. 네이티브 `<dialog>`로 주소 복사·메일 앱 열기 창
+- 이력서 파일 미리보기 : 날짜로 시작하는 줄은 `기간 | 내용` 표로, 자기소개서부터는 접기. 진단에는 원문 그대로
+
 ## 남은 작업
 
-- [x] 엔진 실패 처리 (PR #6)
-- [x] 체험 모드 `/demo` + 체험용 QR (PR #7)
-- [ ] 팀원과 `docs/api.md` JSON 형식 확정 (`ncs_code`·`score_gain` 계산 가능 여부, 11/3까지): 2단계에서 넘어옴
-- [ ] `/demo` 서버 반영 → 핸드폰으로 체험 QR 찍어서 확인
-- [ ] 팀원 PR #3(공고 역량 추출 Claude API) 리뷰·merge → 서버 반영(`git pull` + `docker restart api`) → Nginx `proxy_read_timeout 120s` → 동작 확인
-  - 팀원에게 확인할 것: 모델이 Opus(고가). 역량 추출은 Sonnet으로 충분한지
-  - merge 후 매칭·추천은 아직 가짜라 판단보류·빈 추천이 나오는 게 정상
-- [ ] 팀원 인수인계 문서(`docs/handoff/`) 요청
-- [ ] 진단 결과 DB 저장 (팀원의 교내 자원 표 초안 받은 뒤)
-- [ ] 시연 시나리오 점수 맞추기 (팀원의 샘플 데이터)
+- [x] 엔진 실패 처리 (PR #6), 체험 모드 `/demo` + QR (PR #7)
+- [x] 팀원 엔진 PR 서버 반영, 모델 Sonnet으로
+- [x] 직무 선택·파일 업로드 (PR #30, #31), Nginx 업로드 한도 10MB
+- [x] 페이지 나누기·관리자·비밀번호 변경·디자인 개편 (PR #41~#63)
+- [x] 진단 결과 DB 저장 → 4단계
+- [x] 시연 준비 → 5단계

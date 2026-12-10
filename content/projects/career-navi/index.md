@@ -44,8 +44,8 @@ steps:
   - { name: "신청서 작성과 제출", status: "완료", note: "careernavi-01-application" }
   - { name: "개발 환경과 프로젝트 뼈대 (GitHub 레포, API 형식, 서버·도메인)", status: "완료", note: "careernavi-02-dev-env" }
   - { name: "웹 서비스 MVP (엔진 연결, 진단 리포트, What-If, 로드맵)", status: "완료", note: "careernavi-03-web-mvp" }
-  - { name: "데이터 연동 (진단 결과 DB 저장, 교내 자원 pgvector)", status: "완료" }
-  - { name: "시연 준비와 검증 (시연 시나리오, 사용성 테스트, 발표)", status: "완료" }
+  - { name: "데이터 연동 (진단 결과 DB 저장, 교내 자원 pgvector)", status: "완료", note: "careernavi-04-data" }
+  - { name: "시연 준비와 검증 (시연 시나리오, 사용성 테스트, 발표)", status: "완료", note: "careernavi-05-demo" }
 next: "발표 후에도 서비스를 계속 띄워 둡니다. 두 직무 노선이 같은 역량을 함께 지나가는 환승역, 진단 기록이 없는 학생을 위한 학과별 예시 노선, 폰 화면에서 노선 곡선이 잘리는 문제를 이어서 고칩니다."
 draft: false
 ---
