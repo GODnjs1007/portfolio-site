@@ -38,7 +38,7 @@ steps:
   - { name: "GodotSteam 검증", status: "완료", note: "capstone-01-godotsteam" }
   - { name: "플레이 기록 수집 서버", status: "완료", note: "capstone-02-telemetry" }
   - { name: "플레이 기록 서버 개선 1차", status: "완료", note: "capstone-03-playlog-upgrade" }
-  - { name: "플레이테스트 운영 지원·최종 보고 (1·2회차, 2회차 전송 831건 전부 정상 처리)", status: "완료" }
+  - { name: "플레이테스트 운영 지원·최종 보고 (1·2회차, 2회차 전송 831건 전부 정상 처리)", status: "완료", note: "capstone-04-playtest-report" }
   - { name: "빌드·배포 자동화", status: "이번 학기 미진행" }
 next: "1·2회차 플레이테스트 동안 수집 서버를 운영했고, 12.7 최종 발표로 학기를 마쳤습니다. 빌드·배포 자동화는 Steamworks 등록이 늦어져 진행하지 못했습니다. 수집 서버(VM 106)는 기록을 팀에 넘기고 종료했습니다."
 draft: false

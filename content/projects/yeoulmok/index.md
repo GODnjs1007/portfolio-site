@@ -48,10 +48,10 @@ steps:
   - { name: "깃허브 세팅 (조직, 서버 저장소, VM 연결)", status: "완료", note: "yeoulmok-01-github-setup" }
   - { name: "기능 정의와 API 명세 (앱 API v0.7)", status: "완료", note: "yeoulmok-02-api-spec" }
   - { name: "관측 데이터 수집과 DB", status: "완료", note: "yeoulmok-03-data-collect" }
-  - { name: "경보 판정 (5분 자동 판정, 푸시, AI 설명·질문 답변)", status: "완료" }
-  - { name: "기준값 근거 분석 (일괄 재현 놓침 0, 계곡별 수위 기준)", status: "완료" }
-  - { name: "계곡 확대와 자동 선정 (126곳)", status: "완료" }
-  - { name: "시연 영상·App Store 출시(12.2)·결과보고서 제출(12.7)", status: "완료" }
+  - { name: "경보 판정 (5분 자동 판정, 푸시, AI 설명·질문 답변)", status: "완료", note: "yeoulmok-04-judge" }
+  - { name: "기준값 근거 분석 (일괄 재현 놓침 0, 계곡별 수위 기준)", status: "완료", note: "yeoulmok-05-threshold-basis" }
+  - { name: "계곡 확대와 자동 선정 (126곳)", status: "완료", note: "yeoulmok-06-valley-expansion" }
+  - { name: "시연 영상·App Store 출시(12.2)·결과보고서 제출(12.7)", status: "완료", note: "yeoulmok-07-demo-submit" }
 next: "12.7 결과보고서를 제출했고, 계곡 126곳 5분 자동 판정·푸시는 계속 운영합니다. 외부 사용자 테스트는 제출 전에 하지 못해 한계로 적었고, 다음 비 때 알림 반복 막기(1시간에 1번)를 확인하는 것이 다음 일입니다."
 draft: false
 ---
