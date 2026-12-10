@@ -2,10 +2,11 @@
 title: "산학 실시간 심전도 처리 서버"
 summary: "환자 여러 명의 심전도가 실시간으로 들어오는 서버를 팀으로 만들고, 그중 가상 환자 스트림 생성기와 부하테스트를 맡았습니다. 홈랩 VM 101에 팀 테스트 서버를 구축해 운영했고, 공개 데이터로 기준 AI 모델을 학습해 정확도와 판정 속도를 비교했습니다."
 role: "팀장 · 서버 (스트림 생성기·부하테스트) · 기준 AI 모델"
-status: "진행 중"
+status: "12.8 최종 PPT·포스터 제출"
+done: true
 category: "서비스"
 stack: ["Python", "TCP", "MQTT", "Redis Streams", "Docker", "Prometheus", "Grafana", "PyTorch", "PhysioNet"]
-period: "2026.09 ~"
+period: "2026.09 ~ 2026.12"
 tone: "#5B84B1"
 weight: 20
 mapLabel: "산학"
@@ -53,9 +54,10 @@ steps:
   - { name: "MQTT 송신 추가", status: "완료", note: "sanhak-06-mqtt" }
   - { name: "기준 AI 모델 학습과 모델 비교", status: "완료", note: "sanhak-07-base-model" }
   - { name: "실제 기기 조건(1리드)으로 재학습과 외부 평가", status: "완료" }
-  - { name: "병목 찾기와 최적화", status: "진행 중" }
+  - { name: "병목 찾기와 최적화", status: "완료" }
+  - { name: "최종 3클래스 모델(정상·심방세동·PVC)로 재측정, 최종 PPT·포스터 (12.8)", status: "완료" }
   - { name: "산학 논문 작성 (11.13 투고) · 우수 발표 논문상", status: "완료", note: "/projects/sanhak-paper" }
-next: "앙상블 모델로 1시간 동시 송신 600명까지 유실 0을 확인했고, 배치 추론으로 처리 가능 환자를 800명까지 늘렸습니다. 남은 것은 최종 모델(CNN+LSTM) 재측정, MQTT·TCP 비교, 신호 품질 검사를 넣은 워커로 시나리오 재생입니다."
+next: "최종 모델(CNN+LSTM, 정상·심방세동·PVC 3클래스)을 워커에 넣고 다시 쟀습니다. 1시간 동시 송신에서 100명 판정 p95 156ms, 600명 884ms로 적체 0이었고, 깨진 메시지 3,021건은 수신부가 모두 걸러 워커 에러 0이었습니다. 12.8 최종 PPT·포스터 제출로 학기를 마쳤고, MQTT·TCP 비교는 하지 못했습니다."
 case:
   n: "02"
   badge: "우수 발표 논문상"

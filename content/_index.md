@@ -10,7 +10,7 @@ stats:
 stack: ["Proxmox VE", "Ubuntu Server", "Docker", "Nginx", "Cloudflare Tunnel", "Tailscale", "Prometheus", "Grafana", "Redis Streams", "MQTT", "AWS", "Terraform", "cron"]
 # 어디까지 했나: 완료 / 운영 중 / 다음
 lanes:
-  done: ["홈랩 구축 · 도메인 HTTPS 외부 공개", "Prometheus·Grafana 통합 모니터링", "산학 부하테스트 · 논문 투고", "LLM API 실측 · 학회 게재"]
-  running: ["홈랩 서비스 6개 상시 공개", "산학 서버 병목 찾기와 최적화"]
+  done: ["홈랩 구축 · 도메인 HTTPS 외부 공개", "Prometheus·Grafana 통합 모니터링", "산학 서버 최종 측정 · 논문 투고", "LLM API 실측 · 학회 게재"]
+  running: ["홈랩 서비스 5개 상시 공개", "로컬 AI 게이트웨이 서비스 연결"]
   next: ["k3s로 서비스 이전", "GitHub Actions 자동 배포", "알림을 메일·메신저로 연결"]
 ---
