@@ -43,11 +43,12 @@ steps:
   - { name: "저장소와 서버 구축 (시안 배포까지)", status: "완료", note: "mical-01-repo-server" }
   - { name: "백엔드 배포와 데이터 적재 (DB 설계, 로그인·일정 API, 크롤링 데이터)", status: "완료", note: "mical-02-backend-data" }
   - { name: "화면과 API 연결", status: "완료", note: "mical-03-frontend-api" }
-  - { name: "로그인과 관리 화면 (아이디·구글·카카오, 비밀번호 찾기)", status: "완료" }
-  - { name: "런어스 iCal 연동·크롤러 주기 실행·새로고침 버튼", status: "완료" }
-  - { name: "AI 비서 MiCA (공지 추천, 말로 일정 넣기, 요금제)", status: "완료" }
-  - { name: "친구 기능 (공개 범위, 바쁜 시간)", status: "완료" }
-  - { name: "포트폴리오 체험판, 코드 주석·문서 정리", status: "완료" }
+  - { name: "로그인과 관리 화면 (아이디·구글·카카오, 비밀번호 찾기)", status: "완료", note: "mical-04-login-admin" }
+  - { name: "런어스 iCal 연동·크롤러 주기 실행·새로고침 버튼", status: "완료", note: "mical-05-crawl-learnus" }
+  - { name: "AI 비서 MiCA (공지 추천, 말로 일정 넣기, 요금제)", status: "완료", note: "mical-06-mica" }
+  - { name: "친구 기능 (공개 범위, 바쁜 시간)", status: "완료", note: "mical-07-friends" }
+  - { name: "시연 점검·비밀번호 찾기·최종 배포", status: "완료", note: "mical-08-check-reset" }
+  - { name: "포트폴리오 체험판, 코드 주석·문서 정리", status: "완료", note: "mical-09-demo-wrapup" }
   - { name: "2차 과제 발표 (12.3)", status: "완료" }
 next: "12.3 발표로 1차를 마무리했고 서비스는 계속 운영합니다. 학기가 끝나면 팀과 기능을 넓힐 예정입니다. 부하 테스트를 하지 않은 것, 캘린더가 날짜 범위 없이 일정을 전부 받아오는 것은 확장 때 먼저 손볼 부분입니다."
 draft: false
