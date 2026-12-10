@@ -53,8 +53,8 @@ steps:
   - { name: "환자 수별 부하테스트와 모니터링", status: "완료", note: "sanhak-05-loadtest" }
   - { name: "MQTT 송신 추가", status: "완료", note: "sanhak-06-mqtt" }
   - { name: "기준 AI 모델 학습과 모델 비교", status: "완료", note: "sanhak-07-base-model" }
-  - { name: "실제 기기 조건(1리드)으로 재학습과 외부 평가", status: "완료" }
-  - { name: "병목 찾기와 최적화", status: "완료" }
+  - { name: "실제 기기 조건(1리드)으로 재학습과 외부 평가", status: "완료", note: "sanhak-08-1lead-external" }
+  - { name: "병목 찾기와 최적화", status: "완료", note: "sanhak-09-bottleneck" }
   - { name: "최종 3클래스 모델(정상·심방세동·PVC)로 재측정, 최종 PPT·포스터 (12.8)", status: "완료" }
   - { name: "산학 논문 작성 (11.13 투고) · 우수 발표 논문상", status: "완료", note: "/projects/sanhak-paper" }
 next: "최종 모델(CNN+LSTM, 정상·심방세동·PVC 3클래스)을 워커에 넣고 다시 쟀습니다. 1시간 동시 송신에서 100명 판정 p95 156ms, 600명 884ms로 적체 0이었고, 깨진 메시지 3,021건은 수신부가 모두 걸러 워커 에러 0이었습니다. 12.8 최종 PPT·포스터 제출로 학기를 마쳤고, MQTT·TCP 비교는 하지 못했습니다."
