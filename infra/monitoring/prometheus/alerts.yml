@@ -1,13 +1,21 @@
-# 알림 규칙. 지금은 Prometheus 화면(:9090/alerts)에서 확인만 하고, 알림 전송은 다음 단계
+# 알림 규칙. 울리면 Alertmanager가 디스코드 #alerts로 보낸다
+# 다운 알림은 1분 지속 + Alertmanager 30초 대기 → 약 2분 안에 폰 도착이 목표
 groups:
   - name: homelab
     rules:
       - alert: 서버다운
         expr: up{job="node"} == 0
-        for: 2m
+        for: 1m
         labels: { severity: critical }
         annotations:
-          summary: "{{ $labels.name }} 응답 없음 2분 이상"
+          summary: "{{ $labels.name }} 서버 응답 없음 1분 이상"
+
+      - alert: 사이트다운
+        expr: probe_success{job="site"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: "{{ $labels.name }} 사이트 접속 실패 ({{ $labels.instance }})"
 
       - alert: 디스크부족
         expr: 100 * (1 - node_filesystem_avail_bytes{mountpoint="/",fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{mountpoint="/",fstype!~"tmpfs|overlay"}) > 85

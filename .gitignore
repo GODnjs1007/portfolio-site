@@ -7,3 +7,4 @@ infra/chatbot/data/
 infra/chatbot/__pycache__/
 Claude outputs/
 infra/monitoring/textfile/
+infra/monitoring/alertmanager/discord_webhook

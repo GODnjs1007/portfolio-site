@@ -68,6 +68,17 @@ services:
     container_name: hl-blackbox
     restart: unless-stopped
 
+  # 알림 전송: Prometheus 알림 → 디스코드. 포트는 밖으로 안 연다 (Prometheus만 alertmanager:9093으로 접근)
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    container_name: hl-alertmanager
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml", "--storage.path=/alertmanager"]
+    volumes:
+      - ./alertmanager:/etc/alertmanager:ro
+      - alertmanager-data:/alertmanager
+    restart: unless-stopped
+
 volumes:
   prometheus-data:
   grafana-data:
+  alertmanager-data:
