@@ -40,10 +40,12 @@ services:
   node-exporter:
     image: prom/node-exporter:v1.8.2
     container_name: hl-node-exporter
-    command: ["--path.rootfs=/host"]
+    # textfile: container_names.sh가 1분마다 쓰는 컨테이너 ID↔이름 대응표 (Grafana 컨테이너 패널 범례용)
+    command: ["--path.rootfs=/host", "--collector.textfile.directory=/textfile"]
     pid: host
     volumes:
       - /:/host:ro,rslave
+      - ./textfile:/textfile:ro
     restart: unless-stopped
 
   # portfolio VM의 컨테이너별 CPU·메모리 (사이트 Nginx 등)

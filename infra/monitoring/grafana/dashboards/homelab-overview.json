@@ -325,7 +325,7 @@
     {
       "id": 8,
       "type": "timeseries",
-      "title": "portfolio 컨테이너 CPU (코어 수, 컨테이너 ID 앞 12자리)",
+      "title": "portfolio 컨테이너 CPU (코어 수)",
       "datasource": {
         "type": "prometheus",
         "uid": "prom"
@@ -345,8 +345,8 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (cid) (label_replace(rate(container_cpu_usage_seconds_total{id=~\"/system.slice/docker-.+[.]scope\"}[1m]), \"cid\", \"$1\", \"id\", \"/system.slice/docker-(.{12}).*\"))",
-          "legendFormat": "{{cid}}"
+          "expr": "sum by (cname) (sum by (cid) (label_replace(rate(container_cpu_usage_seconds_total{id=~\"/system.slice/docker-.+[.]scope\"}[1m]), \"cid\", \"$1\", \"id\", \"/system.slice/docker-(.{12}).*\")) * on (cid) group_left (cname) container_name_info)",
+          "legendFormat": "{{cname}}"
         }
       ]
     },
@@ -373,8 +373,8 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (cid) (label_replace(container_memory_working_set_bytes{id=~\"/system.slice/docker-.+[.]scope\"}, \"cid\", \"$1\", \"id\", \"/system.slice/docker-(.{12}).*\"))",
-          "legendFormat": "{{cid}}"
+          "expr": "sum by (cname) (sum by (cid) (label_replace(container_memory_working_set_bytes{id=~\"/system.slice/docker-.+[.]scope\"}, \"cid\", \"$1\", \"id\", \"/system.slice/docker-(.{12}).*\")) * on (cid) group_left (cname) container_name_info)",
+          "legendFormat": "{{cname}}"
         }
       ]
     }
