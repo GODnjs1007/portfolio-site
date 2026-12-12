@@ -5,6 +5,10 @@ global:
 rule_files:
   - /etc/prometheus/alerts.yml
 
+alerting:
+  alertmanagers:
+    - static_configs: [{ targets: ["alertmanager:9093"] }]
+
 scrape_configs:
   - job_name: prometheus
     static_configs: [{ targets: ["localhost:9090"], labels: { name: monitoring } }]
@@ -17,3 +21,20 @@ scrape_configs:
 
   - job_name: cadvisor
     static_configs: [{ targets: ["cadvisor:8080"], labels: { name: portfolio } }]
+
+  # 사이트 감시 (blackbox). 홈랩 → 인터넷 → Cloudflare → 홈랩 경로 전체를 1분마다 확인
+  # probe_success 1=성공 0=실패, probe_duration_seconds=응답 시간
+  - job_name: site
+    scrape_interval: 1m
+    metrics_path: /probe
+    params: { module: [http_2xx] }
+    static_configs:
+      - { targets: ["https://ihaewon.com"], labels: { name: portfolio } }
+      - { targets: ["https://calendar.ihaewon.com"], labels: { name: calendar } }
+      - { targets: ["https://careernavi.ihaewon.com"], labels: { name: careernavi } }
+      - { targets: ["https://hairnote.ihaewon.com"], labels: { name: hairnote } }
+      - { targets: ["https://yeoulmok.ihaewon.com/api/health"], labels: { name: yeoulmok } }
+    relabel_configs:
+      - { source_labels: [__address__], target_label: __param_target }
+      - { source_labels: [__param_target], target_label: instance }
+      - { target_label: __address__, replacement: "blackbox:9115" }

@@ -1,0 +1,19 @@
+# Prometheus가 보낸 알림을 디스코드 #alerts 채널로 보낸다
+# 웹훅 주소는 같은 폴더의 discord_webhook 파일에만 (깃 X)
+# webhook_url_file은 v0.28부터 디스코드에서 됨 (v0.27은 "no discord webhook URL provided"로 실패, 12/12 확인)
+route:
+  receiver: discord
+  group_by: [alertname, name]   # 같은 알림·같은 서버끼리 묶어서 한 번에
+  group_wait: 30s               # 첫 알림은 30초 모아서 보냄
+  group_interval: 5m            # 같은 묶음에 새 알림이 생기면 5분 뒤
+  repeat_interval: 4h           # 안 고쳐지면 4시간마다 다시 알림
+
+receivers:
+  - name: discord
+    discord_configs:
+      - webhook_url_file: /etc/alertmanager/discord_webhook
+        send_resolved: true     # 복구되면 "RESOLVED"도 보냄
+        # 기본 양식은 제목에 instance(Tailscale IP)가 나오고, Source 링크도 컨테이너 주소라 안 열림
+        # → 제목은 [장애]/[복구] + 알림 이름 + 서버 이름만, 본문은 요약 한 줄씩
+        title: '[{{ if eq .Status "firing" }}장애{{ else }}복구{{ end }}] {{ .CommonLabels.alertname }} {{ .CommonLabels.name }}'
+        message: '{{ range .Alerts }}• {{ .Annotations.summary }}{{ "\n" }}{{ end }}'
