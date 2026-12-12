@@ -6,4 +6,5 @@ COPY . .
 RUN hugo --destination /out
 
 FROM nginx:1.31.6
+LABEL org.opencontainers.image.source=https://github.com/GODnjs1007/portfolio-site
 COPY --from=build /out /usr/share/nginx/html
