@@ -1,0 +1,110 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: portfolio
+---
+apiVersion: v1
+data:
+  default.conf: |
+    # 포트폴리오 사이트 Nginx 설정 (portfolio VM의 site 컨테이너에 붙임)
+    # Cloudflare Tunnel 안쪽에선 http로만 받기 때문에, Nginx가 주소를 고쳐 돌려보낼 때
+    # http://ihaewon.com/... 처럼 http를 붙이면 자물쇠가 사라진다.
+    # absolute_redirect off → "/projects/" 처럼 경로만 돌려보내서 브라우저가 https를 유지한다.
+    server {
+        listen 80;
+        server_name _;
+        root /usr/share/nginx/html;
+        index index.html;
+
+        absolute_redirect off;
+
+        location / {
+            try_files $uri $uri/ =404;
+        }
+
+        # 챗봇: 같은 VM의 중계 서버(infra/chatbot)로 넘김. 172.17.0.1 = 도커 기본 브리지의 호스트 쪽 주소
+        # 답을 글자 단위로 흘려보내야 하므로 버퍼링을 끈다
+        location /api/chat {
+            proxy_pass http://172.17.0.1:8787;
+            proxy_http_version 1.1;
+            proxy_buffering off;
+            proxy_read_timeout 120s;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header CF-Connecting-IP $http_cf_connecting_ip;
+            client_max_body_size 16k;
+        }
+
+        error_page 404 /404.html;
+    }
+kind: ConfigMap
+metadata:
+  name: site-nginx-gh9cm69tc8
+  namespace: portfolio
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: site
+  namespace: portfolio
+spec:
+  clusterIP: 10.43.0.80
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: site
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: site
+  namespace: portfolio
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: site
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: site
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - image: ghcr.io/godnjs1007/portfolio-site:af7a687d176e2530c1f06dae9ed61b9d633b97fe
+        lifecycle:
+          preStop:
+            sleep:
+              seconds: 5
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          periodSeconds: 10
+        name: nginx
+        ports:
+        - containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          periodSeconds: 5
+        resources:
+          limits:
+            memory: 128Mi
+          requests:
+            cpu: 10m
+            memory: 16Mi
+        volumeMounts:
+        - mountPath: /etc/nginx/conf.d
+          name: conf
+          readOnly: true
+      volumes:
+      - configMap:
+          name: site-nginx-gh9cm69tc8
+        name: conf
