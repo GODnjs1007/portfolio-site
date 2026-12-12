@@ -1,3 +1,20 @@
+# 권한 묶음: 이 저장소의 내용을 portfolio 네임스페이스에만 반영할 수 있게 제한
+# (최소 버전은 화면 서버가 없어서 default 프로젝트가 자동으로 안 생김)
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: portfolio
+  namespace: argocd
+spec:
+  sourceRepos:
+    - https://github.com/GODnjs1007/portfolio-site.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: portfolio
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+---
 # Argo CD: deploy 브랜치를 몇 분마다 보고, 바뀌면 k3s에 반영한다
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -5,7 +22,7 @@ metadata:
   name: site
   namespace: argocd
 spec:
-  project: default
+  project: portfolio
   source:
     repoURL: https://github.com/GODnjs1007/portfolio-site.git
     targetRevision: deploy

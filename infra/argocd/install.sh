@@ -16,6 +16,7 @@ k -n argocd rollout status deploy/argocd-repo-server --timeout=300s
 k -n argocd rollout status sts/argocd-application-controller --timeout=300s
 
 echo "3/4 deploy 브랜치를 보게 연결"
+echo "연결 전 오류:"; k -n argocd get application site -o jsonpath='{range .status.conditions[*]}{.type}: {.message}{"\n"}{end}' 2>/dev/null || true
 k apply -f site-app.yaml
 for _ in $(seq 36); do
   S=$(k -n argocd get application site -o jsonpath='{.status.sync.status}/{.status.health.status}')
@@ -25,6 +26,7 @@ done
 
 echo "4/4 결과"
 echo "Argo CD: $S"
+k -n argocd get application site -o jsonpath='{range .status.conditions[*]}{.type}: {.message}{"\n"}{end}'
 k -n argocd get pods
 k -n portfolio get pods -o custom-columns=NAME:.metadata.name,READY:.status.containerStatuses[0].ready,IMAGE:.spec.containers[0].image
 curl -s -m 10 -o /dev/null -w "ihaewon.com %{http_code}\n" https://ihaewon.com/ || true
