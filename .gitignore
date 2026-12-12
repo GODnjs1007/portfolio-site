@@ -9,3 +9,5 @@ Claude outputs/
 infra/monitoring/.env
 infra/monitoring/textfile/
 infra/monitoring/alertmanager/discord_webhook
+infra/monitoring/prometheus/litellm_key
+infra/monitoring/prometheus/litellm.local.yml

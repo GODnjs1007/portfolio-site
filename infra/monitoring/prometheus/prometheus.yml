@@ -22,6 +22,19 @@ scrape_configs:
   - job_name: cadvisor
     static_configs: [{ targets: ["cadvisor:8080"], labels: { name: portfolio } }]
 
+  # 로컬 AI 게이트웨이(LiteLLM). 누가 몇 번 답했는지, 몇 초 걸렸는지
+  # 키와 주소는 VM에만 둔다 (깃 제외): litellm_key = 게이트웨이 키, litellm.local.yml = gateway의 Tailscale IP
+  - job_name: litellm
+    metrics_path: /metrics
+    authorization: { credentials_file: /etc/prometheus/litellm_key }
+    file_sd_configs:
+      - files: [/etc/prometheus/litellm.local.yml]
+        refresh_interval: 30s
+    metric_relabel_configs:   # 패널에 쓰는 지표만 저장 (전체는 수백 줄이라 용량만 차지)
+      - source_labels: [__name__]
+        regex: litellm_deployment_(success_responses|failure_responses|successful_fallbacks)_total|litellm_deployment_state|litellm_request_total_latency_metric_(sum|count)
+        action: keep
+
   # 사이트 감시 (blackbox). 홈랩 → 인터넷 → Cloudflare → 홈랩 경로 전체를 1분마다 확인
   # probe_success 1=성공 0=실패, probe_duration_seconds=응답 시간
   - job_name: site

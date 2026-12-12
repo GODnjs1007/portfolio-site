@@ -175,6 +175,205 @@
       ]
     },
     {
+      "id": 10,
+      "type": "stat",
+      "title": "AI: 누가 답했나 (횟수)",
+      "description": "LiteLLM이 마지막으로 켜진 뒤부터 센 값. 재시작하면 0부터. Open WebUI는 대화 제목도 AI로 지어서 질문 하나에 2번 이상 셀 수 있음",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 8,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (node) (label_replace(label_replace(label_replace(litellm_deployment_success_responses_total{api_key_alias!=\"litellm-internal-health-check\"}, \"node\", \"맥북\", \"litellm_model_name\", \"qwen3.5:9b\"), \"node\", \"데스크톱\", \"litellm_model_name\", \"qwen3:8b\"), \"node\", \"Claude\", \"litellm_model_name\", \"claude.*\"))",
+          "instant": true,
+          "legendFormat": "{{node}}"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "stat",
+      "title": "AI: 평균 응답 시간",
+      "description": "LiteLLM이 마지막으로 켜진 뒤부터 센 값. 재시작하면 0부터",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 5,
+        "w": 8,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "decimals": 1,
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (node) (label_replace(label_replace(label_replace(litellm_request_total_latency_metric_sum{api_key_alias!=\"litellm-internal-health-check\"}, \"node\", \"맥북\", \"model\", \"qwen3.5:9b\"), \"node\", \"데스크톱\", \"model\", \"qwen3:8b\"), \"node\", \"Claude\", \"model\", \"claude.*\")) / sum by (node) (label_replace(label_replace(label_replace(litellm_request_total_latency_metric_count{api_key_alias!=\"litellm-internal-health-check\"}, \"node\", \"맥북\", \"model\", \"qwen3.5:9b\"), \"node\", \"데스크톱\", \"model\", \"qwen3:8b\"), \"node\", \"Claude\", \"model\", \"claude.*\"))",
+          "instant": true,
+          "legendFormat": "{{node}}"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "type": "stat",
+      "title": "Claude로 간 횟수",
+      "description": "맥북·데스크톱 대신 Claude가 답한 횟수. LiteLLM이 마지막으로 켜진 뒤부터 센 값. 재시작하면 0부터",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 5,
+        "w": 4,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(litellm_deployment_success_responses_total{litellm_model_name=~\"claude.*\",api_key_alias!=\"litellm-internal-health-check\"}) or vector(0)",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "stat",
+      "title": "AI 실패",
+      "description": "노드가 답을 못 한 횟수. LiteLLM이 마지막으로 켜진 뒤부터 센 값. 재시작하면 0부터",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 5,
+        "w": 4,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(litellm_deployment_failure_responses_total{api_key_alias!=\"litellm-internal-health-check\"}) or vector(0)",
+          "instant": true
+        }
+      ]
+    },
+    {
       "id": 4,
       "type": "timeseries",
       "title": "CPU 사용률",
@@ -184,7 +383,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 5,
+        "y": 10,
         "w": 12,
         "h": 8
       },
@@ -214,7 +413,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 5,
+        "y": 10,
         "w": 12,
         "h": 8
       },
@@ -244,7 +443,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 13,
+        "y": 18,
         "w": 12,
         "h": 8
       },
@@ -304,7 +503,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 13,
+        "y": 18,
         "w": 12,
         "h": 8
       },
@@ -332,7 +531,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 21,
+        "y": 26,
         "w": 12,
         "h": 8
       },
@@ -360,7 +559,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 21,
+        "y": 26,
         "w": 12,
         "h": 8
       },
