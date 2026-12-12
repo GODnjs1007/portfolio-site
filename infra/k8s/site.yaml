@@ -1,4 +1,4 @@
-# 포트폴리오 사이트 (Hugo가 만든 public/을 Nginx가 서빙)
+# 포트폴리오 사이트 (이미지 안에 Hugo 빌드 결과와 Nginx가 들어 있음, 저장소 루트 Dockerfile)
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -25,7 +25,7 @@ spec:
       automountServiceAccountToken: false   # 사이트는 k3s를 조작할 일이 없음
       containers:
         - name: nginx
-          image: nginx:1.31.6
+          image: ghcr.io/godnjs1007/portfolio-site
           ports:
             - containerPort: 80
           readinessProbe:      # 통과해야 요청을 받음
@@ -49,17 +49,10 @@ spec:
             limits:
               memory: 128Mi
           volumeMounts:
-            - name: public
-              mountPath: /usr/share/nginx/html
-              readOnly: true
             - name: conf
               mountPath: /etc/nginx/conf.d
               readOnly: true
       volumes:
-        - name: public
-          hostPath:            # VM에서 hugo로 빌드한 폴더를 그대로 씀
-            path: /home/haewonlee/portfolio-site/public
-            type: Directory
         - name: conf
           configMap:
             name: site-nginx

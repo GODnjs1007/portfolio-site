@@ -1,0 +1,7 @@
+.git
+.github
+public
+resources/_gen
+infra
+docs
+design-previews
