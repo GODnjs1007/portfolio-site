@@ -1,0 +1,72 @@
+# main에 push하면: 사이트 이미지 만들기 → 열리는지 확인 → deploy 브랜치에 새 버전 적기
+# 서버에는 접속하지 않는다. 홈랩의 Argo CD가 deploy 브랜치를 보고 스스로 가져간다
+name: 사이트 배포
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "design-previews/**"
+      - "infra/monitoring/**"
+      - "infra/chatbot/**"
+      - "infra/argocd/**"
+      - "*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write    # deploy 브랜치에 쓰기
+  packages: write    # ghcr.io에 이미지 올리기
+
+concurrency:
+  group: deploy      # 한 번에 하나씩
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IMAGE: ghcr.io/godnjs1007/portfolio-site
+      TAG: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: 이미지 만들기
+        run: docker build -t "$IMAGE:$TAG" .
+
+      - name: 첫 화면과 프로젝트 목록이 열리는지 확인
+        run: |
+          docker run -d --name site -p 8080:80 "$IMAGE:$TAG"
+          curl -sf --retry 10 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:8080/
+          curl -sf -o /dev/null http://localhost:8080/projects/
+          docker exec site test ! -e /usr/share/nginx/html/design-previews
+          docker exec site find /usr/share/nginx/html -type f ! -name 50x.html | wc -l
+
+      - name: 이미지 올리기
+        run: |
+          echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "$IMAGE:$TAG"
+
+      - name: deploy 브랜치에 새 버전 적기
+        run: |
+          sed -i "s/newTag: .*/newTag: \"$TAG\"/" infra/kustomization.yaml
+          kubectl kustomize infra > /tmp/site.yaml
+          grep -q "$IMAGE:$TAG" /tmp/site.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin deploy; then
+            git worktree add /tmp/deploy FETCH_HEAD
+          else
+            git worktree add --detach /tmp/deploy
+            git -C /tmp/deploy checkout --orphan deploy
+            git -C /tmp/deploy rm -rfq --cached .
+            find /tmp/deploy -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+          cp /tmp/site.yaml /tmp/deploy/site.yaml
+          cd /tmp/deploy
+          git add site.yaml
+          git diff --cached --quiet && exit 0
+          git commit -qm "배포: ${TAG::7}"
+          git push origin HEAD:refs/heads/deploy
