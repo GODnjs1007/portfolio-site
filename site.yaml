@@ -76,7 +76,7 @@ spec:
     spec:
       automountServiceAccountToken: false
       containers:
-      - image: ghcr.io/godnjs1007/portfolio-site:af7a687d176e2530c1f06dae9ed61b9d633b97fe
+      - image: ghcr.io/godnjs1007/portfolio-site:38c11689eb4ba7f7e99c495fe5c87e96cf978a29
         lifecycle:
           preStop:
             sleep:
