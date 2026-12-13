@@ -10,6 +10,8 @@ troubleshooting:
   - "No connected db. 에러"
   - "Claude로 폴백 실패 (invalid x-api-key)"
   - "장애 직후 첫 요청이 30초 걸림"
+  - "Open WebUI 첫 답이 37초"
+  - "아이패드에서 한글이 영어로 바뀜"
 draft: false
 ---
 
@@ -85,6 +87,15 @@ router_settings:
   - `local-only`: 외부로 안 넘어감
   - `claude`: 바로 Claude
 
+## E. Open WebUI 설치 (12/13)
+
+- Open WebUI : 내 서버의 AI 모델과 대화하는 채팅 화면. 아이패드 브라우저에서 접속
+- gateway LXC 메모리 1GB → 2GB로 늘리고 v0.14.0-slim 설치
+  - Tailscale 기기에서만 접속, 회원가입은 막음
+  - `local-only` 모델만 연결 → 대화가 외부 API로 안 넘어감
+- 설정은 화면이 아니라 설치 스크립트(`install.sh`)에서 관리
+- 아이패드에서 답변 확인. 메모리 사용 336MB
+
 ## 트러블슈팅
 
 ### 1. API로 부르면 생각 모드가 안 꺼짐
@@ -118,7 +129,18 @@ router_settings:
 - 해결 : 헬스체크로 죽은 노드를 미리 빼둠 → 0.35초 (D)
 - 재발 방지 : 노드를 추가하면 헬스체크 대상에도 넣음
 
+### 5. Open WebUI 첫 답이 37초
+
+- 확인한 것 : 맥북 로그에 짧은 질문인데 입력이 7,624토큰
+- 원인 : Open WebUI의 내장 도구 설명이 질문마다 같이 붙음
+- 해결 : 내장 도구 끔 → 36토큰, 1.6초
+
+### 6. 아이패드에서 한글이 영어로 바뀜
+
+- 해결 : 설정의 「다양한 텍스트 서식 사용」을 끔
+
 ## 남은 작업
 
-- [ ] Open WebUI (개인 채팅, local-only)
-- [ ] Claude 키 교체 (만료 전)
+- [x] Open WebUI (12.13, LXC 메모리 2GB로 늘려서 설치, E)
+- [x] Claude 키 교체 (12.12)
+- [ ] Claude 잔액 충전 후 실제 응답 확인 (지금은 잔액이 없어 호출 거절)

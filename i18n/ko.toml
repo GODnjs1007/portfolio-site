@@ -8,7 +8,7 @@ other = "본문으로 건너뛰기"
 [mainMenu]
 other = "주 메뉴"
 [footer]
-other = "Hugo로 만들어 Proxmox 홈랩 VM 100(Docker Nginx)에서 운영합니다. 상태 표시는 수동으로 갱신합니다."
+other = "Hugo로 만들어 Proxmox 홈랩 VM 100의 k3s에서 운영하고, push하면 자동으로 배포됩니다. 상태 표시는 수동으로 갱신합니다."
 
 # ── 홈 ───────────────────────────────
 [homeIntro]
@@ -308,7 +308,7 @@ other = "자세히 · 왜 했는지 · 내가 한 일 · 확인한 결과"
 
 # 홈 (벤토 리디자인)
 [homeLive]
-other = "홈랩 서비스 6개 정상 운영 중"
+other = "홈랩 서비스 5개 정상 운영 중"
 [homeHead1]
 other = "서버를 띄우고,"
 [homeHead2]
