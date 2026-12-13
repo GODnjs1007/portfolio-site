@@ -24,12 +24,15 @@
   > - "단계마다 증상·원인·해결을 기록하고, 배운 점은 제가 직접 씁니다. AI의 도움을 받은 부분도 제 말로 다시 정리해서 설명할 수 있는 상태로 남기고, 모아 둔 기록을 다시 읽으며 복습합니다."
 - `content/projects/homelab/index.md:19` — '직접' 반복. 정말 강조할 곳만 남기기
   > why: "AWS에서 매니지드 서비스가 대신 해주던 서버, 네트워크, 접속 관리, 배포를 직접 구성해보면서 그 서비스들이 무엇을 대신하는지 확인하려고 시작했습니다."
-- `content/projects/sanhak-ecg/index.md:43` — 영어식 줄표(em dash). 한국어 문장에선 쉼표나 마침표로
+- `content/projects/sanhak-ecg/index.md:44` — 영어식 줄표(em dash). 한국어 문장에선 쉼표나 마침표로
   > - "외부 데이터(MIT-BIH 44개 기록) 그대로 적용: 민감도 0.978 · 특이도 0.428 — 정답 기준이 달라 오검출이 많았음"
 
 ## 4. [작성 필요] 남은 곳 (0건)
 
 없음
 
-## 5. 옮기지 못한 이미지 (0곳)
+## 5. 옮기지 못한 이미지 (7곳)
 
+- `content/notes/homelab-05-k3s/index.md` — 1곳
+- `content/notes/homelab-09-alerting/index.md` — 5곳
+- `content/notes/localai-04-service/index.md` — 1곳
