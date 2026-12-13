@@ -55,7 +55,7 @@ draft: false
 - Cloudflare Tunnel이 보내는 곳을 docker 사이트 → k3s Service로 변경. 실패하면 원래 설정으로 돌아가게 함
 - 밖에서 한 접속이 k3s 컨테이너 로그에 찍히는 것 확인
 
-<!-- 이미지: 5-1 주소를 k3s로 넘긴 결과 -->
+![5-1 주소를 k3s로 넘긴 결과](img-01.webp)
 
 ### F. 재부팅 확인
 

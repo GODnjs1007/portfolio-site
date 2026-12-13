@@ -31,8 +31,5 @@
 
 없음
 
-## 5. 옮기지 못한 이미지 (7곳)
+## 5. 옮기지 못한 이미지 (0곳)
 
-- `content/notes/homelab-05-k3s/index.md` — 1곳
-- `content/notes/homelab-09-alerting/index.md` — 5곳
-- `content/notes/localai-04-service/index.md` — 1곳
