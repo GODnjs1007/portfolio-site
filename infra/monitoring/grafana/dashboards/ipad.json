@@ -2,7 +2,7 @@
   "title": "아이패드 상황판",
   "uid": "homelab-ipad",
   "schemaVersion": 39,
-  "version": 6,
+  "version": 7,
   "refresh": "15s",
   "time": {
     "from": "now-3h",
@@ -21,7 +21,7 @@
         "x": 0,
         "y": 0,
         "w": 8,
-        "h": 9
+        "h": 10
       },
       "fieldConfig": {
         "defaults": {
@@ -57,12 +57,9 @@
         "displayMode": "basic",
         "orientation": "horizontal",
         "valueMode": "color",
-        "namePlacement": "top",
+        "namePlacement": "left",
         "showUnfilled": true,
-        "sizing": "manual",
-        "minVizHeight": 30,
-        "maxVizHeight": 34,
-        "minVizWidth": 8,
+        "sizing": "auto",
         "text": {
           "titleSize": 18,
           "valueSize": 28
@@ -95,7 +92,13 @@
         {
           "refId": "D",
           "expr": "100 * max(windows_gpu_adapter_memory_dedicated_bytes{job=\"desktop\"}) / max(windows_gpu_dedicated_video_memory_size_bytes{job=\"desktop\"})",
-          "legendFormat": "그래픽 메모리",
+          "legendFormat": "VRAM",
+          "instant": true
+        },
+        {
+          "refId": "E",
+          "expr": "100 * (1 - sum(windows_logical_disk_free_bytes{job=\"desktop\",volume=\"C:\"}) / sum(windows_logical_disk_size_bytes{job=\"desktop\",volume=\"C:\"}))",
+          "legendFormat": "디스크",
           "instant": true
         }
       ]
@@ -112,7 +115,7 @@
         "x": 8,
         "y": 0,
         "w": 8,
-        "h": 9
+        "h": 10
       },
       "fieldConfig": {
         "defaults": {
@@ -148,12 +151,9 @@
         "displayMode": "basic",
         "orientation": "horizontal",
         "valueMode": "color",
-        "namePlacement": "top",
+        "namePlacement": "left",
         "showUnfilled": true,
-        "sizing": "manual",
-        "minVizHeight": 30,
-        "maxVizHeight": 34,
-        "minVizWidth": 8,
+        "sizing": "auto",
         "text": {
           "titleSize": 18,
           "valueSize": 28
@@ -197,7 +197,7 @@
         "x": 16,
         "y": 0,
         "w": 8,
-        "h": 9
+        "h": 10
       },
       "fieldConfig": {
         "defaults": {
@@ -233,12 +233,9 @@
         "displayMode": "basic",
         "orientation": "horizontal",
         "valueMode": "color",
-        "namePlacement": "top",
+        "namePlacement": "left",
         "showUnfilled": true,
-        "sizing": "manual",
-        "minVizHeight": 30,
-        "maxVizHeight": 34,
-        "minVizWidth": 8,
+        "sizing": "auto",
         "text": {
           "titleSize": 18,
           "valueSize": 28
@@ -287,14 +284,14 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 9,
+        "y": 10,
         "w": 24,
         "h": 4
       },
       "fieldConfig": {
         "defaults": {
           "unit": "s",
-          "decimals": 2,
+          "decimals": 0,
           "color": {
             "mode": "thresholds"
           },
@@ -333,10 +330,6 @@
           "calcs": [
             "lastNotNull"
           ]
-        },
-        "text": {
-          "titleSize": 18,
-          "valueSize": 32
         }
       },
       "targets": [
@@ -358,7 +351,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 13,
+        "y": 14,
         "w": 24,
         "h": 3
       },
@@ -406,10 +399,6 @@
           "calcs": [
             "lastNotNull"
           ]
-        },
-        "text": {
-          "titleSize": 16,
-          "valueSize": 26
         }
       },
       "targets": [
@@ -432,9 +421,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 16,
-        "w": 16,
-        "h": 4
+        "y": 17,
+        "w": 14,
+        "h": 3
       },
       "fieldConfig": {
         "defaults": {
@@ -485,10 +474,6 @@
           "calcs": [
             "lastNotNull"
           ]
-        },
-        "text": {
-          "titleSize": 18,
-          "valueSize": 34
         }
       },
       "targets": [
@@ -509,10 +494,10 @@
         "uid": "prom"
       },
       "gridPos": {
-        "x": 16,
-        "y": 16,
-        "w": 8,
-        "h": 4
+        "x": 14,
+        "y": 17,
+        "w": 10,
+        "h": 3
       },
       "fieldConfig": {
         "defaults": {
@@ -542,9 +527,6 @@
           "calcs": [
             "lastNotNull"
           ]
-        },
-        "text": {
-          "valueSize": 44
         }
       },
       "targets": [
