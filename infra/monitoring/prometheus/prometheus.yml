@@ -27,7 +27,7 @@ scrape_configs:
         refresh_interval: 30s
     metric_relabel_configs:   # 패널에 쓰는 지표만 저장
       - source_labels: [__name__]
-        regex: windows_cpu_time_total|windows_memory_(available|physical_total)_bytes|windows_gpu_engine_time_seconds|windows_gpu_adapter_memory_dedicated_bytes|windows_gpu_dedicated_video_memory_size_bytes|windows_logical_disk_(free|size)_bytes
+        regex: windows_cpu_time(_seconds)?_total|windows_memory_(available|physical_total)_bytes|windows_gpu_engine_time_seconds(_total)?|windows_gpu_adapter_memory_dedicated_bytes|windows_gpu_dedicated_video_memory_size_bytes|windows_logical_disk_(free|size)_bytes
         action: keep
 
   # 맥북 (node_exporter, 9100). 덮으면 꺼지는 기기라 이것도 따로 둔다. 주소는 macbook.local.yml에만 (깃 제외)

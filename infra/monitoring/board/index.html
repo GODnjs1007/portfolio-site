@@ -46,15 +46,15 @@ th,td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}td .bar{width
 <script>
 const $=i=>document.getElementById(i),N='job="node",name="proxmox"',V='job="node",name!="proxmox"',FS='mountpoint="/",fstype!~"tmpfs|overlay"';
 const DEV=[
- {id:'desk',name:'데스크톱',cpu:'100*(1-avg(rate(windows_cpu_time_total{job="desktop",mode="idle"}[1m])))',
+ {id:'desk',name:'데스크톱',up:'up{job="desktop"}',cpu:'100*(1-avg(rate({__name__=~"windows_cpu_time(_seconds)?_total",job="desktop",mode="idle"}[1m])))',
   rows:[['메모리','100*(1-sum(windows_memory_available_bytes{job="desktop"})/sum(windows_memory_physical_total_bytes{job="desktop"}))'],
-  ['GPU','clamp_max(100*max(sum by(luid,phys,eng)(rate(windows_gpu_engine_time_seconds{job="desktop"}[1m]))),100)'],
+  ['GPU','clamp_max(100*max(sum by(luid,phys,eng)(rate({__name__=~"windows_gpu_engine_time_seconds(_total)?",job="desktop"}[1m]))),100)'],
   ['VRAM','100*max(windows_gpu_adapter_memory_dedicated_bytes{job="desktop"})/max(windows_gpu_dedicated_video_memory_size_bytes{job="desktop"})'],
   ['디스크','100*(1-sum(windows_logical_disk_free_bytes{job="desktop",volume="C:"})/sum(windows_logical_disk_size_bytes{job="desktop",volume="C:"}))']]},
- {id:'mac',name:'맥북',cpu:'100*(1-avg(rate(mac_cpu_seconds_total{mode="idle"}[1m])))',
+ {id:'mac',name:'맥북',up:'up{job="macbook"}',cpu:'100*(1-avg(rate(mac_cpu_seconds_total{mode="idle"}[1m])))',
   rows:[['메모리','100*(sum(mac_memory_internal_bytes)-sum(mac_memory_purgeable_bytes)+sum(mac_memory_wired_bytes)+sum(mac_memory_compressed_bytes))/sum(mac_memory_total_bytes)'],
   ['디스크','100*(1-max(mac_filesystem_avail_bytes{mountpoint="/"})/max(mac_filesystem_size_bytes{mountpoint="/"}))']]},
- {id:'mini',name:'미니PC',cpu:`100*(1-avg(rate(node_cpu_seconds_total{${N},mode="idle"}[1m])))`,
+ {id:'mini',name:'미니PC',up:`up{${N}}`,cpu:`100*(1-avg(rate(node_cpu_seconds_total{${N},mode="idle"}[1m])))`,
   rows:[['메모리',`100*(1-sum(node_memory_MemAvailable_bytes{${N}})/sum(node_memory_MemTotal_bytes{${N}}))`],
   ['스왑',`100*(1-sum(node_memory_SwapFree_bytes{${N}})/(sum(node_memory_SwapTotal_bytes{${N}})>0))`],
   ['디스크',`100*(1-max(node_filesystem_avail_bytes{${N},mountpoint="/"})/max(node_filesystem_size_bytes{${N},mountpoint="/"}))`]]}];
@@ -70,9 +70,9 @@ function tick(){const d=new Date();$('clock').textContent=String(d.getHours()).p
 async function spark(d){const t=Math.floor(Date.now()/1e3),r=await get('/api/v1/query_range?',{query:d.cpu,start:t-3600,end:t,step:60}),el=$(d.id).querySelector('svg');
  if(!r[0]){el.innerHTML='';return}const seg=[];let last=0;for(const[ts,v]of r[0].values){const x=(ts-(t-3600))/12,y=98-Math.min(100,Math.max(0,+v))*.96;if(!last||ts-last>90)seg.push([]);seg.at(-1).push([x,y]);last=ts}
  el.innerHTML='<line x1="0" x2="300" y1="98" y2="98" stroke="#2b2c2f" vector-effect="non-scaling-stroke"/>'+seg.map(s=>{const p=s.map(a=>a.map(n=>n.toFixed(1)).join(',')).join(' ');return`<polygon points="${s[0][0]},98 ${p} ${s.at(-1)[0]},98" fill="#c9c5bb" opacity=".09"/><polyline points="${p}" fill="none" stroke="#c9c5bb" stroke-width="1.75" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`}).join('')}
-async function dev(d,issue){const el=$(d.id),[c,...v]=await Promise.all([d.cpu,...d.rows.map(r=>r[1])].map(one));el.classList.toggle('off',c===null);
+async function dev(d,issue){const el=$(d.id),[on,c,...v]=await Promise.all([d.up,d.cpu,...d.rows.map(r=>r[1])].map(one));el.classList.toggle('off',!on);
  el.querySelector('.cpu b').innerHTML=c===null?'–':Math.round(c)+'<small>%</small>';
- el.querySelectorAll('.row').forEach((r,i)=>{const n=d.rows[i][0],x=v[i],k=x===null?'':lv(n,x);r.className='row '+k;r.querySelector('u').style.width=(x||0)+'%';r.querySelector('b').textContent=x===null?'–':Math.round(x)+'%';if(k&&c!==null)issue.push([k,`${d.name} ${n} ${Math.round(x)}%`])});await spark(d)}
+ el.querySelectorAll('.row').forEach((r,i)=>{const n=d.rows[i][0],x=v[i],k=x===null?'':lv(n,x);r.className='row '+k;r.querySelector('u').style.width=(x||0)+'%';r.querySelector('b').textContent=x===null?'–':Math.round(x)+'%';if(k&&on)issue.push([k,`${d.name} ${n} ${Math.round(x)}%`])});await spark(d)}
 const gb=b=>(b/2**30).toFixed(b<2**34?1:0)+'GB';
 let busy=false;
 async function load(){if(busy)return;busy=true;try{const is=[],[ok,ms,up,key]=await Promise.all([map('probe_success{job="site"}'),map('probe_duration_seconds{job="site"}'),map('up{job="node"}'),map('(api_key_expiry_timestamp_seconds-time())/86400')]);
