@@ -2,13 +2,386 @@
   "title": "아이패드 상황판",
   "uid": "homelab-ipad",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "refresh": "15s",
   "time": {
     "from": "now-3h",
     "to": "now"
   },
   "panels": [
+    {
+      "id": 20,
+      "type": "gauge",
+      "title": "데스크톱 CPU",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          },
+          "noValue": "꺼짐"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "showThresholdMarkers": false,
+        "showThresholdLabels": false
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * (1 - avg(rate(windows_cpu_time_total{job=\"desktop\",mode=\"idle\"}[1m])))",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "type": "gauge",
+      "title": "데스크톱 메모리",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          },
+          "noValue": "꺼짐"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "showThresholdMarkers": false,
+        "showThresholdLabels": false
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * (1 - sum(windows_memory_available_bytes{job=\"desktop\"}) / sum(windows_memory_physical_total_bytes{job=\"desktop\"}))",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "type": "gauge",
+      "title": "데스크톱 GPU",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          },
+          "noValue": "꺼짐"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "showThresholdMarkers": false,
+        "showThresholdLabels": false
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "clamp_max(100 * max(sum by (luid, phys, eng) (rate(windows_gpu_engine_time_seconds{job=\"desktop\"}[1m]))), 100)",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "type": "gauge",
+      "title": "데스크톱 그래픽 메모리",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          },
+          "noValue": "꺼짐"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "showThresholdMarkers": false,
+        "showThresholdLabels": false
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * max(windows_gpu_adapter_memory_dedicated_bytes{job=\"desktop\"}) / max(windows_gpu_dedicated_video_memory_size_bytes{job=\"desktop\"})",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "type": "timeseries",
+      "title": "데스크톱 최근 1시간",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 5,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "right"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * (1 - avg(rate(windows_cpu_time_total{job=\"desktop\",mode=\"idle\"}[1m])))",
+          "legendFormat": "CPU"
+        },
+        {
+          "refId": "B",
+          "expr": "100 * (1 - sum(windows_memory_available_bytes{job=\"desktop\"}) / sum(windows_memory_physical_total_bytes{job=\"desktop\"}))",
+          "legendFormat": "메모리"
+        },
+        {
+          "refId": "C",
+          "expr": "clamp_max(100 * max(sum by (luid, phys, eng) (rate(windows_gpu_engine_time_seconds{job=\"desktop\"}[1m]))), 100)",
+          "legendFormat": "GPU"
+        },
+        {
+          "refId": "D",
+          "expr": "100 * max(windows_gpu_adapter_memory_dedicated_bytes{job=\"desktop\"}) / max(windows_gpu_dedicated_video_memory_size_bytes{job=\"desktop\"})",
+          "legendFormat": "그래픽 메모리"
+        }
+      ],
+      "timeFrom": "1h"
+    },
+    {
+      "id": 25,
+      "type": "stat",
+      "title": "내 사이트 (응답 시간)",
+      "description": "1분마다 인터넷 주소로 직접 접속해서 잰 값",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 24,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 2,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 2
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "안 열림",
+                  "color": "red"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "probe_duration_seconds{job=\"site\"} * probe_success{job=\"site\"}",
+          "legendFormat": "{{name}}",
+          "instant": true
+        }
+      ]
+    },
     {
       "id": 1,
       "type": "stat",
@@ -19,9 +392,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 0,
+        "y": 13,
         "w": 24,
-        "h": 6
+        "h": 3
       },
       "fieldConfig": {
         "defaults": {
@@ -79,6 +452,81 @@
       ]
     },
     {
+      "id": 26,
+      "type": "stat",
+      "title": "API 키 남은 날",
+      "description": "keys.local.txt에 적은 만료일 기준. 키를 바꾸면 날짜를 고치고 key_expiry.sh를 다시 실행",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 16,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:일",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 3
+              },
+              {
+                "color": "green",
+                "value": 7
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "range",
+              "options": {
+                "from": -100000,
+                "to": -1,
+                "result": {
+                  "text": "만료됨",
+                  "color": "red"
+                }
+              }
+            }
+          ],
+          "noValue": "목록 없음"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "floor((api_key_expiry_timestamp_seconds - time()) / 86400)",
+          "legendFormat": "{{key}}",
+          "instant": true
+        }
+      ]
+    },
+    {
       "id": 3,
       "type": "stat",
       "title": "울리는 알림",
@@ -87,9 +535,9 @@
         "uid": "prom"
       },
       "gridPos": {
-        "x": 0,
-        "y": 6,
-        "w": 24,
+        "x": 16,
+        "y": 16,
+        "w": 8,
         "h": 4
       },
       "fieldConfig": {
@@ -126,205 +574,6 @@
         {
           "refId": "A",
           "expr": "count(ALERTS{alertstate=\"firing\"}) or vector(0)",
-          "instant": true
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "type": "stat",
-      "title": "AI: 누가 답했나 (횟수)",
-      "description": "LiteLLM이 마지막으로 켜진 뒤부터 센 값. 재시작하면 0부터. Open WebUI는 대화 제목도 AI로 지어서 질문 하나에 2번 이상 셀 수 있음",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prom"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 10,
-        "w": 24,
-        "h": 5
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "green"
-          },
-          "decimals": 0
-        },
-        "overrides": []
-      },
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "textMode": "value_and_name",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "sum by (node) (label_replace(label_replace(label_replace(litellm_deployment_success_responses_total{api_key_alias!=\"litellm-internal-health-check\"}, \"node\", \"맥북\", \"litellm_model_name\", \"qwen3.5:9b\"), \"node\", \"데스크톱\", \"litellm_model_name\", \"qwen3:8b\"), \"node\", \"Claude\", \"litellm_model_name\", \"claude.*\"))",
-          "instant": true,
-          "legendFormat": "{{node}}"
-        }
-      ]
-    },
-    {
-      "id": 11,
-      "type": "stat",
-      "title": "AI: 평균 응답 시간",
-      "description": "LiteLLM이 마지막으로 켜진 뒤부터 센 값. 재시작하면 0부터",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prom"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 15,
-        "w": 24,
-        "h": 5
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "blue"
-          },
-          "decimals": 1,
-          "unit": "s"
-        },
-        "overrides": []
-      },
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "textMode": "value_and_name",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "sum by (node) (label_replace(label_replace(label_replace(litellm_request_total_latency_metric_sum{api_key_alias!=\"litellm-internal-health-check\"}, \"node\", \"맥북\", \"model\", \"qwen3.5:9b\"), \"node\", \"데스크톱\", \"model\", \"qwen3:8b\"), \"node\", \"Claude\", \"model\", \"claude.*\")) / sum by (node) (label_replace(label_replace(label_replace(litellm_request_total_latency_metric_count{api_key_alias!=\"litellm-internal-health-check\"}, \"node\", \"맥북\", \"model\", \"qwen3.5:9b\"), \"node\", \"데스크톱\", \"model\", \"qwen3:8b\"), \"node\", \"Claude\", \"model\", \"claude.*\"))",
-          "instant": true,
-          "legendFormat": "{{node}}"
-        }
-      ]
-    },
-    {
-      "id": 12,
-      "type": "stat",
-      "title": "Claude로 간 횟수",
-      "description": "맥북·데스크톱 대신 Claude가 답한 횟수. LiteLLM이 마지막으로 켜진 뒤부터 센 값. 재시작하면 0부터",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prom"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 20,
-        "w": 24,
-        "h": 4
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "orange",
-                "value": 1
-              }
-            ]
-          },
-          "decimals": 0
-        },
-        "overrides": []
-      },
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "textMode": "value",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "sum(litellm_deployment_success_responses_total{litellm_model_name=~\"claude.*\",api_key_alias!=\"litellm-internal-health-check\"}) or vector(0)",
-          "instant": true
-        }
-      ]
-    },
-    {
-      "id": 13,
-      "type": "stat",
-      "title": "AI 실패",
-      "description": "노드가 답을 못 한 횟수. LiteLLM이 마지막으로 켜진 뒤부터 센 값. 재시작하면 0부터",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prom"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 24,
-        "w": 24,
-        "h": 4
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "red",
-                "value": 1
-              }
-            ]
-          },
-          "decimals": 0
-        },
-        "overrides": []
-      },
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "textMode": "value",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "sum(litellm_deployment_failure_responses_total{api_key_alias!=\"litellm-internal-health-check\"}) or vector(0)",
           "instant": true
         }
       ]

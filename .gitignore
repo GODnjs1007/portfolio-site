@@ -11,3 +11,5 @@ infra/monitoring/textfile/
 infra/monitoring/alertmanager/discord_webhook
 infra/monitoring/prometheus/litellm_key
 infra/monitoring/prometheus/litellm.local.yml
+infra/monitoring/prometheus/desktop.local.yml
+infra/monitoring/keys.local.txt
