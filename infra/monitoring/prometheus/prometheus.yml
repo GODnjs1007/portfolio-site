@@ -19,6 +19,17 @@ scrape_configs:
       - files: [/etc/prometheus/targets.local.yml]
         refresh_interval: 30s
 
+  # 윈도우 데스크톱 (windows_exporter, 9182). 서버가 아니라 꺼도 되는 PC라서 node와 따로 둔다
+  # → job이 달라서 "서버다운" 알림이 안 울림. 주소는 desktop.local.yml에만 (깃 제외)
+  - job_name: desktop
+    file_sd_configs:
+      - files: [/etc/prometheus/desktop.local.yml]
+        refresh_interval: 30s
+    metric_relabel_configs:   # 패널에 쓰는 지표만 저장
+      - source_labels: [__name__]
+        regex: windows_cpu_time_total|windows_memory_(available|physical_total)_bytes|windows_gpu_engine_time_seconds|windows_gpu_adapter_memory_dedicated_bytes|windows_gpu_dedicated_video_memory_size_bytes
+        action: keep
+
   - job_name: cadvisor
     static_configs: [{ targets: ["cadvisor:8080"], labels: { name: portfolio } }]
 

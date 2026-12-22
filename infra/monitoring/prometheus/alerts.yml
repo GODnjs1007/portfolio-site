@@ -37,3 +37,10 @@ groups:
         labels: { severity: warning }
         annotations:
           summary: "{{ $labels.name }} CPU {{ $value | printf \"%.0f\" }}% 10분 이상"
+
+      # 만료일은 key_expiry.sh가 textfile로 내보냄. 하루에 한 번만 보냄 (alertmanager.yml)
+      - alert: 키만료임박
+        expr: (api_key_expiry_timestamp_seconds - time()) / 86400 < 3
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.key }} API 키 {{ if gt $value 0.0 }}만료까지 {{ $value | printf \"%.1f\" }}일{{ else }}만료됨{{ end }}"
