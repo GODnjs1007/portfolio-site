@@ -2,7 +2,7 @@
   "title": "아이패드 상황판",
   "uid": "homelab-ipad",
   "schemaVersion": 39,
-  "version": 3,
+  "version": 4,
   "refresh": "15s",
   "time": {
     "from": "now-3h",
@@ -11,7 +11,7 @@
   "panels": [
     {
       "id": 20,
-      "type": "gauge",
+      "type": "stat",
       "title": "데스크톱",
       "datasource": {
         "type": "prometheus",
@@ -21,7 +21,7 @@
         "x": 0,
         "y": 0,
         "w": 24,
-        "h": 4
+        "h": 5
       },
       "fieldConfig": {
         "defaults": {
@@ -54,14 +54,20 @@
         "overrides": []
       },
       "options": {
+        "colorMode": "background_solid",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "orientation": "vertical",
+        "justifyMode": "center",
+        "text": {
+          "titleSize": 26,
+          "valueSize": 64
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
           ]
-        },
-        "showThresholdMarkers": false,
-        "showThresholdLabels": false,
-        "orientation": "vertical"
+        }
       },
       "targets": [
         {
@@ -92,7 +98,7 @@
     },
     {
       "id": 21,
-      "type": "gauge",
+      "type": "stat",
       "title": "맥북",
       "datasource": {
         "type": "prometheus",
@@ -100,9 +106,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 4,
+        "y": 5,
         "w": 24,
-        "h": 4
+        "h": 5
       },
       "fieldConfig": {
         "defaults": {
@@ -135,14 +141,20 @@
         "overrides": []
       },
       "options": {
+        "colorMode": "background_solid",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "orientation": "vertical",
+        "justifyMode": "center",
+        "text": {
+          "titleSize": 26,
+          "valueSize": 64
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
           ]
-        },
-        "showThresholdMarkers": false,
-        "showThresholdLabels": false,
-        "orientation": "vertical"
+        }
       },
       "targets": [
         {
@@ -167,7 +179,7 @@
     },
     {
       "id": 22,
-      "type": "gauge",
+      "type": "stat",
       "title": "미니PC (VM 전부 합친 값)",
       "datasource": {
         "type": "prometheus",
@@ -175,9 +187,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 8,
+        "y": 10,
         "w": 24,
-        "h": 4
+        "h": 5
       },
       "fieldConfig": {
         "defaults": {
@@ -210,14 +222,20 @@
         "overrides": []
       },
       "options": {
+        "colorMode": "background_solid",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "orientation": "vertical",
+        "justifyMode": "center",
+        "text": {
+          "titleSize": 26,
+          "valueSize": 64
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
           ]
-        },
-        "showThresholdMarkers": false,
-        "showThresholdLabels": false,
-        "orientation": "vertical"
+        }
       },
       "targets": [
         {
@@ -257,9 +275,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 12,
+        "y": 15,
         "w": 24,
-        "h": 3
+        "h": 4
       },
       "fieldConfig": {
         "defaults": {
@@ -303,6 +321,10 @@
           "calcs": [
             "lastNotNull"
           ]
+        },
+        "text": {
+          "titleSize": 22,
+          "valueSize": 40
         }
       },
       "targets": [
@@ -324,9 +346,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 15,
+        "y": 19,
         "w": 24,
-        "h": 3
+        "h": 4
       },
       "fieldConfig": {
         "defaults": {
@@ -372,6 +394,10 @@
           "calcs": [
             "lastNotNull"
           ]
+        },
+        "text": {
+          "titleSize": 22,
+          "valueSize": 34
         }
       },
       "targets": [
@@ -394,9 +420,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 18,
+        "y": 23,
         "w": 16,
-        "h": 3
+        "h": 4
       },
       "fieldConfig": {
         "defaults": {
@@ -447,6 +473,10 @@
           "calcs": [
             "lastNotNull"
           ]
+        },
+        "text": {
+          "titleSize": 24,
+          "valueSize": 44
         }
       },
       "targets": [
@@ -468,9 +498,9 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 18,
+        "y": 23,
         "w": 8,
-        "h": 3
+        "h": 4
       },
       "fieldConfig": {
         "defaults": {
@@ -500,6 +530,10 @@
           "calcs": [
             "lastNotNull"
           ]
+        },
+        "text": {
+          "titleSize": 22,
+          "valueSize": 60
         }
       },
       "targets": [
@@ -520,9 +554,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 21,
+        "y": 27,
         "w": 24,
-        "h": 5
+        "h": 7
       },
       "fieldConfig": {
         "defaults": {
