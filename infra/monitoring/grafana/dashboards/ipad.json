@@ -2,7 +2,7 @@
   "title": "아이패드 상황판",
   "uid": "homelab-ipad",
   "schemaVersion": 39,
-  "version": 2,
+  "version": 3,
   "refresh": "15s",
   "time": {
     "from": "now-3h",
@@ -12,7 +12,7 @@
     {
       "id": 20,
       "type": "gauge",
-      "title": "데스크톱 CPU",
+      "title": "데스크톱",
       "datasource": {
         "type": "prometheus",
         "uid": "prom"
@@ -20,250 +20,6 @@
       "gridPos": {
         "x": 0,
         "y": 0,
-        "w": 6,
-        "h": 5
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "min": 0,
-          "max": 100,
-          "decimals": 0,
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "orange",
-                "value": 70
-              },
-              {
-                "color": "red",
-                "value": 90
-              }
-            ]
-          },
-          "noValue": "꺼짐"
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "showThresholdMarkers": false,
-        "showThresholdLabels": false
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "100 * (1 - avg(rate(windows_cpu_time_total{job=\"desktop\",mode=\"idle\"}[1m])))",
-          "instant": true
-        }
-      ]
-    },
-    {
-      "id": 21,
-      "type": "gauge",
-      "title": "데스크톱 메모리",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prom"
-      },
-      "gridPos": {
-        "x": 6,
-        "y": 0,
-        "w": 6,
-        "h": 5
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "min": 0,
-          "max": 100,
-          "decimals": 0,
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "orange",
-                "value": 70
-              },
-              {
-                "color": "red",
-                "value": 90
-              }
-            ]
-          },
-          "noValue": "꺼짐"
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "showThresholdMarkers": false,
-        "showThresholdLabels": false
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "100 * (1 - sum(windows_memory_available_bytes{job=\"desktop\"}) / sum(windows_memory_physical_total_bytes{job=\"desktop\"}))",
-          "instant": true
-        }
-      ]
-    },
-    {
-      "id": 22,
-      "type": "gauge",
-      "title": "데스크톱 GPU",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prom"
-      },
-      "gridPos": {
-        "x": 12,
-        "y": 0,
-        "w": 6,
-        "h": 5
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "min": 0,
-          "max": 100,
-          "decimals": 0,
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "orange",
-                "value": 70
-              },
-              {
-                "color": "red",
-                "value": 90
-              }
-            ]
-          },
-          "noValue": "꺼짐"
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "showThresholdMarkers": false,
-        "showThresholdLabels": false
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "clamp_max(100 * max(sum by (luid, phys, eng) (rate(windows_gpu_engine_time_seconds{job=\"desktop\"}[1m]))), 100)",
-          "instant": true
-        }
-      ]
-    },
-    {
-      "id": 23,
-      "type": "gauge",
-      "title": "데스크톱 그래픽 메모리",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prom"
-      },
-      "gridPos": {
-        "x": 18,
-        "y": 0,
-        "w": 6,
-        "h": 5
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "min": 0,
-          "max": 100,
-          "decimals": 0,
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "orange",
-                "value": 70
-              },
-              {
-                "color": "red",
-                "value": 90
-              }
-            ]
-          },
-          "noValue": "꺼짐"
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "showThresholdMarkers": false,
-        "showThresholdLabels": false
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "100 * max(windows_gpu_adapter_memory_dedicated_bytes{job=\"desktop\"}) / max(windows_gpu_dedicated_video_memory_size_bytes{job=\"desktop\"})",
-          "instant": true
-        }
-      ]
-    },
-    {
-      "id": 24,
-      "type": "timeseries",
-      "title": "데스크톱 최근 1시간",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prom"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 5,
         "w": 24,
         "h": 4
       },
@@ -273,46 +29,222 @@
           "min": 0,
           "max": 100,
           "decimals": 0,
-          "custom": {
-            "lineWidth": 2,
-            "fillOpacity": 5,
-            "spanNulls": false
-          }
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          },
+          "noValue": "꺼짐"
         },
         "overrides": []
       },
       "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "right"
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
         },
-        "tooltip": {
-          "mode": "multi"
-        }
+        "showThresholdMarkers": false,
+        "showThresholdLabels": false,
+        "orientation": "vertical"
       },
       "targets": [
         {
           "refId": "A",
           "expr": "100 * (1 - avg(rate(windows_cpu_time_total{job=\"desktop\",mode=\"idle\"}[1m])))",
-          "legendFormat": "CPU"
+          "legendFormat": "CPU",
+          "instant": true
         },
         {
           "refId": "B",
           "expr": "100 * (1 - sum(windows_memory_available_bytes{job=\"desktop\"}) / sum(windows_memory_physical_total_bytes{job=\"desktop\"}))",
-          "legendFormat": "메모리"
+          "legendFormat": "메모리",
+          "instant": true
         },
         {
           "refId": "C",
           "expr": "clamp_max(100 * max(sum by (luid, phys, eng) (rate(windows_gpu_engine_time_seconds{job=\"desktop\"}[1m]))), 100)",
-          "legendFormat": "GPU"
+          "legendFormat": "GPU",
+          "instant": true
         },
         {
           "refId": "D",
           "expr": "100 * max(windows_gpu_adapter_memory_dedicated_bytes{job=\"desktop\"}) / max(windows_gpu_dedicated_video_memory_size_bytes{job=\"desktop\"})",
-          "legendFormat": "그래픽 메모리"
+          "legendFormat": "그래픽 메모리",
+          "instant": true
         }
-      ],
-      "timeFrom": "1h"
+      ]
+    },
+    {
+      "id": 21,
+      "type": "gauge",
+      "title": "맥북",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          },
+          "noValue": "꺼짐"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "showThresholdMarkers": false,
+        "showThresholdLabels": false,
+        "orientation": "vertical"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * (1 - avg(rate(mac_cpu_seconds_total{mode=\"idle\"}[1m])))",
+          "legendFormat": "CPU",
+          "instant": true
+        },
+        {
+          "refId": "B",
+          "expr": "100 * (sum(mac_memory_internal_bytes) - sum(mac_memory_purgeable_bytes) + sum(mac_memory_wired_bytes) + sum(mac_memory_compressed_bytes)) / sum(mac_memory_total_bytes)",
+          "legendFormat": "메모리",
+          "instant": true
+        },
+        {
+          "refId": "C",
+          "expr": "100 * (1 - max(mac_filesystem_avail_bytes{job=\"macbook\",mountpoint=\"/\"}) / max(mac_filesystem_size_bytes{job=\"macbook\",mountpoint=\"/\"}))",
+          "legendFormat": "디스크",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "type": "gauge",
+      "title": "미니PC (VM 전부 합친 값)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 24,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          },
+          "noValue": "꺼짐"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "showThresholdMarkers": false,
+        "showThresholdLabels": false,
+        "orientation": "vertical"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{job=\"node\",name=\"proxmox\",mode=\"idle\"}[1m])))",
+          "legendFormat": "CPU",
+          "instant": true
+        },
+        {
+          "refId": "B",
+          "expr": "100 * (1 - sum(node_memory_MemAvailable_bytes{job=\"node\",name=\"proxmox\"}) / sum(node_memory_MemTotal_bytes{job=\"node\",name=\"proxmox\"}))",
+          "legendFormat": "메모리",
+          "instant": true
+        },
+        {
+          "refId": "C",
+          "expr": "100 * (1 - sum(node_memory_SwapFree_bytes{job=\"node\",name=\"proxmox\"}) / (sum(node_memory_SwapTotal_bytes{job=\"node\",name=\"proxmox\"}) > 0))",
+          "legendFormat": "스왑",
+          "instant": true
+        },
+        {
+          "refId": "D",
+          "expr": "100 * (1 - max(node_filesystem_avail_bytes{job=\"node\",name=\"proxmox\",mountpoint=\"/\"}) / max(node_filesystem_size_bytes{job=\"node\",name=\"proxmox\",mountpoint=\"/\"}))",
+          "legendFormat": "디스크",
+          "instant": true
+        }
+      ]
     },
     {
       "id": 25,
@@ -325,9 +257,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 9,
+        "y": 12,
         "w": 24,
-        "h": 4
+        "h": 3
       },
       "fieldConfig": {
         "defaults": {
@@ -392,7 +324,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 13,
+        "y": 15,
         "w": 24,
         "h": 3
       },
@@ -462,9 +394,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 16,
+        "y": 18,
         "w": 16,
-        "h": 4
+        "h": 3
       },
       "fieldConfig": {
         "defaults": {
@@ -536,9 +468,9 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 16,
+        "y": 18,
         "w": 8,
-        "h": 4
+        "h": 3
       },
       "fieldConfig": {
         "defaults": {
@@ -577,6 +509,62 @@
           "instant": true
         }
       ]
+    },
+    {
+      "id": 24,
+      "type": "timeseries",
+      "title": "CPU 최근 1시간",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 24,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 5,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "right"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * (1 - avg(rate(windows_cpu_time_total{job=\"desktop\",mode=\"idle\"}[1m])))",
+          "legendFormat": "데스크톱"
+        },
+        {
+          "refId": "B",
+          "expr": "100 * (1 - avg(rate(mac_cpu_seconds_total{mode=\"idle\"}[1m])))",
+          "legendFormat": "맥북"
+        },
+        {
+          "refId": "C",
+          "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{job=\"node\",name=\"proxmox\",mode=\"idle\"}[1m])))",
+          "legendFormat": "미니PC"
+        }
+      ],
+      "timeFrom": "1h"
     }
   ]
 }
