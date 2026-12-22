@@ -1,0 +1,4 @@
+# 맥북 주소 예시. 실제 IP는 macbook.local.yml에 넣는다 (깃에 안 올라감)
+# 맥에서 node_exporter는 127.0.0.1에만 열고, tailscale serve --tcp 9100으로 Tailscale에만 연다
+- targets: ["<맥북 Tailscale IP>:9100"]
+  labels: { name: macbook }

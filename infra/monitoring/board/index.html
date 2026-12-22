@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="상황판">
+<title>상황판</title><link rel="icon" href="data:,">
+<style>
+:root{--bg:#141517;--ink:#f1efea;--sub:#9c9a94;--faint:#6f6d68;--line:#2b2c2f;--track:#2a2b2e;--fill:#c9c5bb;--warn:#e8a33d;--bad:#ef6a5b}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+ padding:max(26px,env(safe-area-inset-top)) max(36px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(36px,env(safe-area-inset-left))}
+.first{min-height:calc(100svh - max(26px,env(safe-area-inset-top)) - max(22px,env(safe-area-inset-bottom)));display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-bottom:26px}
+#clock{font-size:124px;line-height:.86;font-weight:300;letter-spacing:-.045em}
+#date{font-size:19px;color:var(--sub);margin-top:20px}
+#state{text-align:right;max-width:52%}
+#state h1{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+#state p{font-size:17px;color:var(--sub);margin-top:6px;line-height:1.5}
+#state.bad h1{color:var(--bad)}#state.warn h1{color:var(--warn)}
+main{flex:1;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dev{padding:22px 28px 24px;display:flex;flex-direction:column;min-width:0}
+.dev+.dev{border-left:1px solid var(--line)}.dev:first-child{padding-left:0}.dev:last-child{padding-right:0}
+.dev h2{font-size:18px;font-weight:600}
+.cpu{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.cpu b{font-size:72px;font-weight:300;letter-spacing:-.04em;line-height:1}.cpu b small{font-size:30px;letter-spacing:0;color:var(--sub);margin-left:3px}
+.cpu span{font-size:16px;color:var(--sub)}
+.spark{flex:1;min-height:90px;height:0;width:100%;display:block;margin:14px 0 20px}
+.rows{min-height:160px}
+.row{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:14px;font-size:18px;height:40px;line-height:24px}
+.row i{font-style:normal;color:var(--sub)}
+.bar{height:6px;border-radius:3px;background:var(--track);overflow:hidden}.bar u{display:block;height:100%;border-radius:3px;background:var(--fill);transition:width .6s}
+.row b{font-weight:500;min-width:48px;text-align:right}
+.w b{color:var(--warn)}.w u{background:var(--warn)}.r b{color:var(--bad)}.r u{background:var(--bad)}
+.off>*:not(h2){opacity:.22}.off h2::after{content:"꺼짐";margin-left:10px;color:var(--faint);font-weight:400;font-size:16px}
+footer{display:flex;justify-content:space-between;gap:28px;padding-top:18px;font-size:16px;line-height:24px;color:var(--sub);white-space:nowrap}
+footer div{display:flex;gap:22px}footer b{color:var(--ink);font-weight:500;margin-left:7px}footer .r,footer .r b{color:var(--bad)}footer .w b{color:var(--warn)}
+section{padding-top:44px}section h2{font-size:18px;font-weight:600;margin-bottom:4px}section p{color:var(--sub);font-size:16px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:17px}th{font-weight:400;color:var(--sub);text-align:left;font-size:15px}
+th,td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}td .bar{width:110px;display:inline-block;vertical-align:middle;margin-right:12px}td em{font-style:normal;color:var(--sub)}
+@media(max-width:960px){#clock{font-size:104px}main{grid-template-columns:1fr}.dev,.dev:first-child,.dev:last-child{padding:22px 0}.dev+.dev{border-left:0;border-top:1px solid var(--line)}footer{flex-direction:column;gap:12px}footer div{flex-wrap:wrap}td .bar{width:60px}}
+</style></head><body>
+<div class="first"><header><div><div id="clock">00:00</div><div id="date"></div></div><div id="state"><h1>불러오는 중</h1><p></p></div></header>
+<main id="devs"></main><footer><div id="sites"></div><div id="keys"></div></footer></div>
+<section><h2>미니PC 안의 VM</h2><p id="sum"></p><table><thead><tr><th>이름</th><th>CPU</th><th>메모리</th><th>디스크</th></tr></thead><tbody id="vms"></tbody></table></section>
+<script>
+const $=i=>document.getElementById(i),N='job="node",name="proxmox"',V='job="node",name!="proxmox"',FS='mountpoint="/",fstype!~"tmpfs|overlay"';
+const DEV=[
+ {id:'desk',name:'데스크톱',cpu:'100*(1-avg(rate(windows_cpu_time_total{job="desktop",mode="idle"}[1m])))',
+  rows:[['메모리','100*(1-sum(windows_memory_available_bytes{job="desktop"})/sum(windows_memory_physical_total_bytes{job="desktop"}))'],
+  ['GPU','clamp_max(100*max(sum by(luid,phys,eng)(rate(windows_gpu_engine_time_seconds{job="desktop"}[1m]))),100)'],
+  ['VRAM','100*max(windows_gpu_adapter_memory_dedicated_bytes{job="desktop"})/max(windows_gpu_dedicated_video_memory_size_bytes{job="desktop"})'],
+  ['디스크','100*(1-sum(windows_logical_disk_free_bytes{job="desktop",volume="C:"})/sum(windows_logical_disk_size_bytes{job="desktop",volume="C:"}))']]},
+ {id:'mac',name:'맥북',cpu:'100*(1-avg(rate(mac_cpu_seconds_total{mode="idle"}[1m])))',
+  rows:[['메모리','100*(sum(mac_memory_internal_bytes)-sum(mac_memory_purgeable_bytes)+sum(mac_memory_wired_bytes)+sum(mac_memory_compressed_bytes))/sum(mac_memory_total_bytes)'],
+  ['디스크','100*(1-max(mac_filesystem_avail_bytes{mountpoint="/"})/max(mac_filesystem_size_bytes{mountpoint="/"}))']]},
+ {id:'mini',name:'미니PC',cpu:`100*(1-avg(rate(node_cpu_seconds_total{${N},mode="idle"}[1m])))`,
+  rows:[['메모리',`100*(1-sum(node_memory_MemAvailable_bytes{${N}})/sum(node_memory_MemTotal_bytes{${N}}))`],
+  ['스왑',`100*(1-sum(node_memory_SwapFree_bytes{${N}})/(sum(node_memory_SwapTotal_bytes{${N}})>0))`],
+  ['디스크',`100*(1-max(node_filesystem_avail_bytes{${N},mountpoint="/"})/max(node_filesystem_size_bytes{${N},mountpoint="/"}))`]]}];
+const LIM={'메모리':[85,93],'스왑':[60,85],'디스크':[85,92],'VRAM':[90,97],GPU:[101,101]};
+const lv=(n,v)=>v>=LIM[n][1]?'r':v>=LIM[n][0]?'w':'';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function get(p,q){const r=await fetch(p+new URLSearchParams(q),{signal:AbortSignal.timeout(8000)});if(!r.ok)throw 0;return(await r.json()).data.result}
+const q=e=>get('/api/v1/query?',{query:e});
+const one=async e=>{const r=await q(e);return r[0]?+r[0].value[1]:null};
+const map=async e=>Object.fromEntries((await q(e)).map(r=>[r.metric.name||r.metric.key,+r.value[1]]));
+$('devs').innerHTML=DEV.map(d=>`<div class="dev" id="${d.id}"><h2>${d.name}</h2><div class="cpu"><b>–</b><span>CPU, 최근 1시간</span></div><svg class="spark" viewBox="0 0 300 100" preserveAspectRatio="none"></svg><div class="rows">${d.rows.map(r=>`<div class="row"><i>${r[0]}</i><div class="bar"><u style="width:0"></u></div><b>–</b></div>`).join('')}</div></div>`).join('');
+function tick(){const d=new Date();$('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');$('date').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`}
+async function spark(d){const t=Math.floor(Date.now()/1e3),r=await get('/api/v1/query_range?',{query:d.cpu,start:t-3600,end:t,step:60}),el=$(d.id).querySelector('svg');
+ if(!r[0]){el.innerHTML='';return}const seg=[];let last=0;for(const[ts,v]of r[0].values){const x=(ts-(t-3600))/12,y=98-Math.min(100,Math.max(0,+v))*.96;if(!last||ts-last>90)seg.push([]);seg.at(-1).push([x,y]);last=ts}
+ el.innerHTML='<line x1="0" x2="300" y1="98" y2="98" stroke="#2b2c2f" vector-effect="non-scaling-stroke"/>'+seg.map(s=>{const p=s.map(a=>a.map(n=>n.toFixed(1)).join(',')).join(' ');return`<polygon points="${s[0][0]},98 ${p} ${s.at(-1)[0]},98" fill="#c9c5bb" opacity=".09"/><polyline points="${p}" fill="none" stroke="#c9c5bb" stroke-width="1.75" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`}).join('')}
+async function dev(d,issue){const el=$(d.id),[c,...v]=await Promise.all([d.cpu,...d.rows.map(r=>r[1])].map(one));el.classList.toggle('off',c===null);
+ el.querySelector('.cpu b').innerHTML=c===null?'–':Math.round(c)+'<small>%</small>';
+ el.querySelectorAll('.row').forEach((r,i)=>{const n=d.rows[i][0],x=v[i],k=x===null?'':lv(n,x);r.className='row '+k;r.querySelector('u').style.width=(x||0)+'%';r.querySelector('b').textContent=x===null?'–':Math.round(x)+'%';if(k&&c!==null)issue.push([k,`${d.name} ${n} ${Math.round(x)}%`])});await spark(d)}
+const gb=b=>(b/2**30).toFixed(b<2**34?1:0)+'GB';
+let busy=false;
+async function load(){if(busy)return;busy=true;try{const is=[],[ok,ms,up,key]=await Promise.all([map('probe_success{job="site"}'),map('probe_duration_seconds{job="site"}'),map('up{job="node"}'),map('(api_key_expiry_timestamp_seconds-time())/86400')]);
+ await Promise.all(DEV.map(d=>dev(d,is)));
+ for(const n in up)if(!up[n])is.unshift(['r',`${n} 서버 꺼짐`]);for(const n in ok)if(!ok[n])is.unshift(['r',`${n} 사이트 안 열림`]);
+ for(const n in key)if(key[n]<7)is.push([key[n]<3?'r':'w',key[n]<0?`${n} API 키 만료됨`:`${n} API 키 ${Math.floor(key[n])}일 남음`]);
+ is.sort((a,b)=>(a[0]=='w')-(b[0]=='w'));const S=Object.keys(ok).length,U=Object.keys(up).length;
+ $('state').className=is[0]?(is[0][0]=='r'?'bad':'warn'):'';$('state').querySelector('h1').textContent=is[0]?is[0][1]:'모두 정상';
+ $('state').querySelector('p').textContent=is.length>1?is.slice(1,4).map(x=>x[1]).join(', ')+(is.length>4?` 외 ${is.length-4}건`:''):`사이트 ${S}개, 서버 ${U}대 확인함`;
+ $('sites').innerHTML=Object.keys(ok).sort().map(n=>`<span class="${ok[n]?'':'r'}">${esc(n)}<b>${ok[n]?Math.round(ms[n]*1e3)+'ms':'멈춤'}</b></span>`).join('');
+ $('keys').innerHTML=Object.entries(key).sort((a,b)=>a[1]-b[1]).map(([n,v])=>`<span class="${v<3?'r':v<7?'w':''}">${esc(n)} 키<b>${v<0?'만료':Math.floor(v)+'일'}</b></span>`).join('');
+ const [core,cu,mt,mu,ds,du,rc,rm]=await Promise.all([map(`count by(name)(node_cpu_seconds_total{${V},mode="idle"})`),map(`100*(1-avg by(name)(rate(node_cpu_seconds_total{${V},mode="idle"}[1m])))`),map(`sum by(name)(node_memory_MemTotal_bytes{${V}})`),map(`100*(1-sum by(name)(node_memory_MemAvailable_bytes{${V}})/sum by(name)(node_memory_MemTotal_bytes{${V}}))`),map(`max by(name)(node_filesystem_size_bytes{${V},${FS}})`),map(`100*(1-max by(name)(node_filesystem_avail_bytes{${V},${FS}})/max by(name)(node_filesystem_size_bytes{${V},${FS}}))`),one(`count(node_cpu_seconds_total{${N},mode="idle"})`),one(`sum(node_memory_MemTotal_bytes{${N}})`)]);
+ const sum=o=>Object.values(o).reduce((a,b)=>a+b,0),cell=(v,k,t)=>v===undefined?'<td>–</td>':`<td class="${k}"><span class="bar"><u style="width:${v}%"></u></span><b style="font-weight:500">${Math.round(v)}%</b> <em>${t}</em></td>`;
+ $('sum').textContent=`할당 합계: CPU ${sum(core)}코어 (실제 ${rc??'–'}스레드), 메모리 ${gb(sum(mt))} (실제 ${rm?gb(rm):'–'})`;
+ $('vms').innerHTML=Object.keys(mt).sort().map(n=>`<tr><td>${esc(n)}</td>${cell(cu[n],cu[n]>=90?'r':'',core[n]+'코어')}${cell(mu[n],lv('메모리',mu[n]),gb(mt[n]))}${cell(du[n],lv('디스크',du[n]),gb(ds[n]))}</tr>`).join('');
+}catch(e){$('state').className='bad';$('state').querySelector('h1').textContent='연결이 끊겼어';$('state').querySelector('p').textContent='숫자가 옛날 값일 수 있음. Tailscale을 확인해'}finally{busy=false}}
+tick();setInterval(tick,1000);load();setInterval(load,10000);document.addEventListener('visibilitychange',()=>document.hidden||load());
+</script></body></html>
