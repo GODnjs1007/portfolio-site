@@ -47,7 +47,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "time() * 1000",
+          "expr": "vector(time() * 1000)",
           "instant": true
         }
       ]
@@ -90,7 +90,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "time() * 1000",
+          "expr": "vector(time() * 1000)",
           "instant": true
         }
       ]
